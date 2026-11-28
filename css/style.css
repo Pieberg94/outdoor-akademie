@@ -275,7 +275,7 @@ a.karte:hover { border-color: var(--akzent); transform: translateY(-1px); }
   border-radius: 12px;
   background: var(--akzent-schwach);
 }
-.hinweis strong:first-child { display: block; margin-bottom: 3px; font-size: .9rem; letter-spacing: .01em; }
+.hinweis > strong:first-child { display: block; margin-bottom: 3px; font-size: .9rem; letter-spacing: .01em; }
 .hinweis p { margin: 0; }
 .hinweis.achtung { border-color: var(--warn); background: var(--warn-schwach); }
 .hinweis.praxis { border-color: var(--ok); background: var(--ok-schwach); }
@@ -393,6 +393,23 @@ tr:last-child td { border-bottom: 0; }
 .grafik .schnuerung { fill: none; stroke: var(--leise); stroke-width: 3; stroke-dasharray: 2 6; stroke-linecap: round; }
 .grafik .rand-gummi { fill: var(--leise); opacity: .35; }
 .grafik .kante { fill: var(--warn); }
+.grafik .fuss { fill: var(--rand); stroke: var(--leise); stroke-width: 1.5; opacity: .9; }
+.grafik .sohlen-umriss { fill: none; stroke: var(--akzent); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.grafik .mass { fill: none; stroke: var(--ok); stroke-width: 3; stroke-linecap: round; }
+.grafik .balken-marke { fill: var(--akzent); }
+.grafik .balken-marke.extra { fill: var(--warn); }
+.grafik .balken-marke.breit { fill: color-mix(in srgb, var(--warn) 55%, var(--akzent)); }
+.grafik .achse { fill: none; stroke: var(--leise); stroke-width: 1.5; }
+.grafik .eisen { fill: none; stroke: var(--leise); stroke-width: 3; stroke-linecap: round; }
+.grafik .eisen-zacken { fill: none; stroke: var(--leise); stroke-width: 2; stroke-linejoin: round; }
+.grafik .bindung { fill: none; stroke: var(--fehler); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.grafik .bindung-riemen { fill: none; stroke: var(--fehler); stroke-width: 2.5; stroke-dasharray: 5 3; stroke-linecap: round; }
+.grafik .zone-gruen { fill: var(--ok); opacity: .75; }
+.grafik .zone-gelb { fill: color-mix(in srgb, var(--warn) 45%, var(--flaeche)); }
+.grafik .zone-orange { fill: var(--warn); opacity: .8; }
+.grafik .zone-rot { fill: var(--fehler); opacity: .85; }
+.grafik .zone-blau { fill: color-mix(in srgb, #3b82c4 70%, var(--flaeche)); }
+.grafik .markierung { fill: none; stroke: var(--text); stroke-width: 2; }
 .grafik .sohle { fill: none; stroke: var(--akzent); stroke-width: 10; stroke-linecap: round; }
 
 /* ===== Quiz ===== */
@@ -431,7 +448,7 @@ tr:last-child td { border-bottom: 0; }
 .rueckmeldung { padding: 14px 18px; border-radius: 14px; margin-bottom: 10px; }
 .rueckmeldung.ok { background: var(--ok-schwach); }
 .rueckmeldung.nein { background: var(--fehler-schwach); }
-.rueckmeldung strong { display: block; }
+.rueckmeldung > strong { display: block; }
 .rueckmeldung p { margin: 4px 0 0; }
 
 .ergebnis { text-align: center; padding: 28px 20px; }

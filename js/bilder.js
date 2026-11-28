@@ -87,6 +87,182 @@ const bilder = {
 </svg>`,
   },
 
+  einlegesohle: {
+    titel: 'Einlegesohle als Maß: Kunde steht mit Socke auf der herausgenommenen Sohle (Ansicht von oben)',
+    svg: `
+<svg class="mittel" viewBox="0 0 360 244" role="img" aria-label="Drei Füße auf der Einlegesohle: passt mit einer Daumenbreite Platz vorn, zu schmal weil der Fuß seitlich übersteht, zu kurz weil die Zehen am Rand sind">
+  <g>
+    <path class="koerper" d="M60 10 C88 10 98 40 96 70 C94 100 86 120 86 150 C86 175 76 188 60 188 C44 188 34 175 34 150 C34 120 26 100 24 70 C22 40 32 10 60 10 Z"/>
+    <path class="fuss" d="M60 28 C83 28 91 51 89 75 C87 101 80 122 80 150 C80 171 71 181 60 181 C49 181 40 171 40 150 C40 122 33 101 31 75 C29 51 37 28 60 28 Z"/>
+    <path class="sohlen-umriss" d="M60 10 C88 10 98 40 96 70 C94 100 86 120 86 150 C86 175 76 188 60 188 C44 188 34 175 34 150 C34 120 26 100 24 70 C22 40 32 10 60 10 Z"/>
+    <path class="mass" d="M60 12 V26"/>
+    <text class="beschriftung ok" x="60" y="214">✓ passt</text>
+    <text class="beschriftung duenn" x="60" y="232">Daumenbreite frei</text>
+  </g>
+  <g transform="translate(120 0)">
+    <path class="koerper" d="M60 10 C88 10 98 40 96 70 C94 100 86 120 86 150 C86 175 76 188 60 188 C44 188 34 175 34 150 C34 120 26 100 24 70 C22 40 32 10 60 10 Z"/>
+    <path class="fuss" d="M60 26 C94 26 108 52 106 78 C104 104 92 124 90 152 C89 173 76 183 60 183 C44 183 31 173 30 152 C28 124 16 104 14 78 C12 52 26 26 60 26 Z"/>
+    <path class="sohlen-umriss" d="M60 10 C88 10 98 40 96 70 C94 100 86 120 86 150 C86 175 76 188 60 188 C44 188 34 175 34 150 C34 120 26 100 24 70 C22 40 32 10 60 10 Z"/>
+    <text class="beschriftung falsch" x="60" y="214">✗ zu schmal</text>
+    <text class="beschriftung duenn" x="60" y="232">Fuß steht seitlich über</text>
+  </g>
+  <g transform="translate(240 0)">
+    <path class="koerper" d="M60 10 C88 10 98 40 96 70 C94 100 86 120 86 150 C86 175 76 188 60 188 C44 188 34 175 34 150 C34 120 26 100 24 70 C22 40 32 10 60 10 Z"/>
+    <path class="fuss" d="M60 6 C84 6 92 32 90 60 C88 92 81 118 81 148 C81 172 72 184 60 184 C48 184 39 172 39 148 C39 118 32 92 30 60 C28 32 36 6 60 6 Z"/>
+    <path class="sohlen-umriss" d="M60 10 C88 10 98 40 96 70 C94 100 86 120 86 150 C86 175 76 188 60 188 C44 188 34 175 34 150 C34 120 26 100 24 70 C22 40 32 10 60 10 Z"/>
+    <text class="beschriftung falsch" x="60" y="214">✗ zu kurz</text>
+    <text class="beschriftung duenn" x="60" y="232">Zehen am Rand</text>
+  </g>
+</svg>`,
+  },
+
+  'leisten-breite': {
+    titel: 'Grobe Einordnung der Leistenbreite. Einzelne Modelle können abweichen.',
+    svg: `
+<svg class="mittel" viewBox="0 0 360 256" role="img" aria-label="Leistenbreite der Marken: La Sportiva schmal; Lowa, Scarpa und Hanwag mittel bis schmal; Hanwag Wide breiter, aber nicht so breit wie Meindl Comfort Fit; Meindl breit; Meindl Comfort Fit extra breit">
+  <path class="hilfslinie" d="M130 12 V222 M195 12 V222 M260 12 V222 M325 12 V222"/>
+
+  <text class="beschriftung links" x="6" y="31">La Sportiva</text>
+  <rect class="balken-marke" x="112" y="18" width="38" height="16" rx="8"/>
+
+  <text class="beschriftung links" x="6" y="61">Lowa</text>
+  <rect class="balken-marke" x="118" y="48" width="92" height="16" rx="8"/>
+
+  <text class="beschriftung links" x="6" y="91">Scarpa</text>
+  <rect class="balken-marke" x="118" y="78" width="92" height="16" rx="8"/>
+
+  <text class="beschriftung links" x="6" y="121">Hanwag</text>
+  <rect class="balken-marke" x="118" y="108" width="92" height="16" rx="8"/>
+
+  <text class="beschriftung links" x="6" y="151">Hanwag Wide</text>
+  <rect class="balken-marke breit" x="205" y="138" width="62" height="16" rx="8"/>
+
+  <text class="beschriftung links" x="6" y="181">Meindl</text>
+  <rect class="balken-marke" x="240" y="168" width="40" height="16" rx="8"/>
+
+  <text class="beschriftung links" x="6" y="211">Meindl Comfort Fit</text>
+  <rect class="balken-marke extra" x="302" y="198" width="44" height="16" rx="8"/>
+
+  <path class="achse" d="M112 226 H348"/>
+  <text class="beschriftung duenn" x="130" y="246">schmal</text>
+  <text class="beschriftung duenn" x="195" y="246">mittel</text>
+  <text class="beschriftung duenn" x="260" y="246">breit</text>
+  <text class="beschriftung duenn" x="322" y="246">extra breit</text>
+</svg>`,
+  },
+
+  steigeisen: {
+    titel: 'Steigeisen-Bindungen im Vergleich (vereinfacht). Rot: Bindung, Orange am Schuh: Kanten.',
+    svg: `
+<svg class="mittel" viewBox="0 0 360 346" role="img" aria-label="Drei Steigeisen-Bindungen: Riemenbindung mit Körbchen vorn und hinten für Schuhe ohne Kanten, halbautomatisch mit Körbchen vorn und Kipphebel an der Fersenkante, automatisch mit Drahtbügel an der Zehenkante und Kipphebel an der Fersenkante">
+  <g transform="translate(4 -22)">
+    <path class="polster" d="M16 92 L13 40 Q14 33 21 33 L38 34 Q41 51 52 61 L90 79 Q108 84 110 92 Z"/>
+    <rect class="koerper" x="12" y="92" width="100" height="9" rx="4"/>
+    <path class="eisen" d="M14 106 H106"/>
+    <path class="eisen-zacken" d="M20 106 l3 9 l3 -9 M40 106 l3 9 l3 -9 M62 106 l3 9 l3 -9 M84 106 l3 9 l3 -9 M100 106 l3 9 l3 -9 M106 104 l10 2 l-10 3"/>
+    <path class="bindung" d="M94 104 Q95 83 110 87 Q116 91 113 104"/>
+    <path class="bindung" d="M15 104 Q7 88 21 84"/>
+    <path class="bindung-riemen" d="M21 84 Q40 62 58 65 Q80 70 100 86"/>
+    <text class="beschriftung links" x="134" y="62">Riemenbindung</text>
+    <text class="beschriftung links duenn" x="134" y="82">Körbchen vorn und hinten</text>
+    <text class="beschriftung links duenn" x="134" y="100">für Schuhe ohne Kanten</text>
+  </g>
+  <g transform="translate(4 98)">
+    <path class="polster" d="M16 92 L13 40 Q14 33 21 33 L38 34 Q41 51 52 61 L90 79 Q108 84 110 92 Z"/>
+    <rect class="koerper" x="12" y="92" width="100" height="9" rx="4"/>
+    <rect class="kante" x="5" y="90" width="10" height="5" rx="1.5"/>
+    <path class="eisen" d="M14 106 H106"/>
+    <path class="eisen-zacken" d="M20 106 l3 9 l3 -9 M40 106 l3 9 l3 -9 M62 106 l3 9 l3 -9 M84 106 l3 9 l3 -9 M100 106 l3 9 l3 -9 M106 104 l10 2 l-10 3"/>
+    <path class="bindung" d="M94 104 Q95 83 110 87 Q116 91 113 104"/>
+    <path class="bindung-riemen" d="M100 86 Q80 70 56 64 Q36 62 20 72"/>
+    <path class="bindung" d="M8 106 V96 Q8 89 15 89"/>
+    <path class="bindung" d="M8 98 L2 82"/>
+    <text class="beschriftung links" x="134" y="62">Halbautomatisch</text>
+    <text class="beschriftung links duenn" x="134" y="82">Körbchen vorn, Kipphebel hinten</text>
+    <text class="beschriftung links duenn" x="134" y="100">braucht eine Fersenkante</text>
+  </g>
+  <g transform="translate(4 218)">
+    <path class="polster" d="M16 92 L13 40 Q14 33 21 33 L38 34 Q41 51 52 61 L90 79 Q108 84 110 92 Z"/>
+    <rect class="koerper" x="12" y="92" width="100" height="9" rx="4"/>
+    <rect class="kante" x="5" y="90" width="10" height="5" rx="1.5"/>
+    <rect class="kante" x="109" y="90" width="9" height="5" rx="1.5"/>
+    <path class="eisen" d="M14 106 H106"/>
+    <path class="eisen-zacken" d="M20 106 l3 9 l3 -9 M40 106 l3 9 l3 -9 M62 106 l3 9 l3 -9 M84 106 l3 9 l3 -9 M100 106 l3 9 l3 -9 M106 104 l10 2 l-10 3"/>
+    <path class="bindung" d="M104 106 L104 96 Q106 86 116 90"/>
+    <path class="bindung" d="M8 106 V96 Q8 89 15 89"/>
+    <path class="bindung" d="M8 98 L2 82"/>
+    <text class="beschriftung links" x="134" y="62">Automatisch</text>
+    <text class="beschriftung links duenn" x="134" y="82">Drahtbügel vorn, Kipphebel hinten</text>
+    <text class="beschriftung links duenn" x="134" y="100">braucht Kanten vorn und hinten</text>
+  </g>
+</svg>`,
+  },
+
+  'gas-kaelte': {
+    titel: 'Bis zu welcher Temperatur die Gase noch verdampfen (Siedepunkt). Je weiter rechts der Balken beginnt, desto früher schwächelt das Gas bei Kälte.',
+    svg: `
+<svg class="mittel" viewBox="0 0 360 172" role="img" aria-label="Butan verdampft nur bis etwa minus 0,5 Grad, Isobutan bis etwa minus 12 Grad, Propan bis etwa minus 42 Grad">
+  <path class="hilfslinie" d="M131.8 12 V138 M219.1 12 V138 M306.4 12 V138"/>
+  <text class="beschriftung links" x="6" y="30">Butan</text>
+  <text class="beschriftung links duenn" x="6" y="46">ca. −0,5 °C</text>
+  <rect class="balken-marke extra" x="304" y="22" width="46" height="18" rx="9"/>
+  <text class="beschriftung links" x="6" y="76">Isobutan</text>
+  <text class="beschriftung links duenn" x="6" y="92">ca. −12 °C</text>
+  <rect class="balken-marke breit" x="254" y="68" width="96" height="18" rx="9"/>
+  <text class="beschriftung links" x="6" y="122">Propan</text>
+  <text class="beschriftung links duenn" x="6" y="138">ca. −42 °C</text>
+  <rect class="balken-marke" x="123" y="114" width="227" height="18" rx="9"/>
+  <path class="achse" d="M110 146 H350"/>
+  <text class="beschriftung duenn" x="131.8" y="164">−40 °C</text>
+  <text class="beschriftung duenn" x="219.1" y="164">−20 °C</text>
+  <text class="beschriftung duenn" x="306.4" y="164">0 °C</text>
+</svg>`,
+  },
+
+  'schlafsack-temperatur': {
+    titel: 'Beispiel: Schlafsack mit Komfort 5 °C, Limit 0 °C und Extrem −15 °C. Grün: angenehm, Gelb: kühl, Orange: kalt, nur im Notfall, Rot: Lebensgefahr.',
+    svg: `
+<svg class="mittel" viewBox="0 0 360 132" role="img" aria-label="Temperaturskala eines Schlafsacks: oberhalb des Komfortwerts angenehm, zwischen Komfort und Limit kühl, zwischen Limit und Extrem kalt, unterhalb des Extremwerts lebensgefährlich">
+  <rect class="zone-rot" x="20" y="48" width="46" height="26" rx="6"/>
+  <rect class="zone-orange" x="62" y="48" width="141" height="26"/>
+  <rect class="zone-gelb" x="203" y="48" width="46" height="26"/>
+  <rect class="zone-gruen" x="249" y="48" width="91" height="26" rx="6"/>
+  <rect class="zone-gruen" x="249" y="48" width="20" height="26"/>
+  <path class="markierung" d="M248.6 40 V82 M202.9 40 V82 M65.7 40 V82"/>
+  <text class="beschriftung ok" x="248.6" y="18">Komfort</text>
+  <text class="beschriftung duenn" x="248.6" y="34">5 °C</text>
+  <text class="beschriftung falsch" x="65.7" y="18">Extrem</text>
+  <text class="beschriftung duenn" x="65.7" y="34">−15 °C</text>
+  <text class="beschriftung" x="202.9" y="100">Limit</text>
+  <text class="beschriftung duenn" x="202.9" y="116">0 °C</text>
+</svg>`,
+  },
+
+  'r-wert-skala': {
+    titel: 'Grobe Orientierung: welcher R-Wert für welche Jahreszeit. Wer schnell friert, wählt eher etwas mehr.',
+    svg: `
+<svg class="mittel" viewBox="0 0 360 112" role="img" aria-label="R-Wert-Skala: Sommer bis etwa 2, drei Jahreszeiten etwa 2 bis 4, Winter ab etwa 4">
+  <rect class="zone-gelb" x="20" y="30" width="90" height="30" rx="6"/>
+  <rect class="zone-gelb" x="96" y="30" width="14" height="30"/>
+  <rect class="zone-gruen" x="110" y="30" width="90" height="30"/>
+  <rect class="zone-blau" x="200" y="30" width="135" height="30" rx="6"/>
+  <rect class="zone-blau" x="200" y="30" width="14" height="30"/>
+  <text class="beschriftung" x="65" y="50">Sommer</text>
+  <text class="beschriftung" x="155" y="50">3 Jahreszeiten</text>
+  <text class="beschriftung" x="267" y="50">Winter</text>
+  <path class="achse" d="M20 70 H335"/>
+  <text class="beschriftung duenn" x="20" y="90">0</text>
+  <text class="beschriftung duenn" x="65" y="90">1</text>
+  <text class="beschriftung duenn" x="110" y="90">2</text>
+  <text class="beschriftung duenn" x="155" y="90">3</text>
+  <text class="beschriftung duenn" x="200" y="90">4</text>
+  <text class="beschriftung duenn" x="245" y="90">5</text>
+  <text class="beschriftung duenn" x="290" y="90">6</text>
+  <text class="beschriftung duenn" x="335" y="90">7</text>
+  <text class="beschriftung duenn" x="178" y="108">R-Wert (je höher, desto wärmer)</text>
+</svg>`,
+  },
+
   'sohlen-biegung': {
     titel: 'Wie stark sich die Sohle im Vorfuß biegen lässt',
     svg: `

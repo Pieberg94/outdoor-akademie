@@ -113,7 +113,8 @@ function zeigeModul(m) {
     ${s.quizFrei ? `
     <div class="karte">
       <h2>Quiz</h2>
-      <p class="leise">${m.quiz.length} Fragen · bestanden ab ${prozent(fortschritt.BESTEHEN_AB)}</p>
+      <p class="leise">${fragenProDurchgang(m)} Fragen${m.quiz.length > fragenProDurchgang(m)
+        ? `, jedes Mal neu gemischt aus ${m.quiz.length}` : ''} · bestanden ab ${prozent(fortschritt.BESTEHEN_AB)}</p>
       <div class="meta" style="margin:0 0 14px">${quizStatus}</div>
       <a class="knopf breit" href="#/modul/${m.id}/quiz">${s.besteQuote != null ? 'Quiz wiederholen' : 'Quiz starten'}</a>
     </div>` : gesperrtKarte(m, s)}
@@ -175,10 +176,13 @@ function zeigeLektion(m, i) {
 
 // ---------- Quiz ----------
 
+const STANDARD_FRAGEN_PRO_DURCHGANG = 10;
+const fragenProDurchgang = (m) => Math.min(m.quizAnzahl ?? STANDARD_FRAGEN_PRO_DURCHGANG, m.quiz.length);
+
 function starteQuiz(m) {
   quiz = {
     modul: m,
-    fragen: mischen(m.quiz).map((f) => ({
+    fragen: mischen(m.quiz).slice(0, fragenProDurchgang(m)).map((f) => ({
       ...f,
       antworten: mischen(f.antworten.map((text, idx) => ({ text, richtig: idx === f.richtig }))),
     })),

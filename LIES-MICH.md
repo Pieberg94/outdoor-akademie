@@ -2,7 +2,7 @@
 
 Schulungs-App für die Fachberatung im Outdoor-Handel. Läuft im Browser auf PC und Smartphone, lässt sich wie eine App installieren und funktioniert offline.
 
-Stand: 2026-11-28 – erster Prototyp mit zwei Modulen (Inhalte sind ein **Entwurf** und noch nicht fachlich geprüft).
+Stand: 2026-11-28 – sechs Module: Wanderschuhe, Regenjacken, Rucksäcke, Schlafsäcke, Schlafmatten, Kocher (Inhalte sind ein **Entwurf** und noch nicht vollständig fachlich geprüft). Jedes Modul hat einen Fragenpool mit mehr als 10 Fragen.
 
 **Online:** <https://pieberg94.github.io/outdoor-akademie/> (öffentlich)
 **Code:** <https://github.com/Pieberg94/outdoor-akademie>
@@ -46,6 +46,9 @@ Es muss nichts installiert werden: kein Node.js, kein Python. Der Server ist ein
 | `inhalte/wanderschuhe.js` | Modul „Wanderschuhe beraten“ |
 | `inhalte/regenjacken.js` | Modul „Regenjacken und Schichtenprinzip“ |
 | `inhalte/rucksaecke.js` | Modul „Rucksäcke beraten“ |
+| `inhalte/schlafsaecke.js` | Modul „Schlafsäcke beraten“ |
+| `inhalte/schlafmatten.js` | Modul „Schlafmatten beraten“ |
+| `inhalte/kocher.js` | Modul „Kocher beraten“ |
 | `js/app.js` | Seiten, Navigation, Quiz |
 | `js/text.js` | Wandelt den Lektionstext in HTML um |
 | `js/bilder.js` | Grafiken für die Lektionen |
@@ -123,6 +126,8 @@ Nach dem Speichern die Seite im Browser neu laden.
 Oder einfach Claude fragen: „Leg ein Modul zu Rucksäcken an.“
 
 ## Bestehen
+
+Pro Durchgang werden 10 zufällige Fragen aus allen Fragen des Moduls gezogen. So lohnt es sich, das Quiz mehrmals zu machen. Für ein einzelnes Modul lässt sich die Zahl mit `quizAnzahl: 12,` (neben `titel`) ändern.
 
 Ein Quiz wird erst freigeschaltet, wenn mindestens 75 % der Lektionen eines Moduls gelesen sind (aufgerundet, z. B. 3 von 4 oder 5 von 6). Es gilt ab 80 % richtigen Antworten als bestanden. Beide Werte stehen in `js/fortschritt.js` (`FREISCHALTEN_AB`, `BESTEHEN_AB`).
 
