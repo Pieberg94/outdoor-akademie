@@ -1,9 +1,10 @@
 // Hauptlogik der App: Seiten anzeigen, Quiz steuern, Offline-Modus starten.
 
-import { alleModule } from '../inhalte/index.js';
+import { alleModule, gruppen } from '../inhalte/index.js';
 import { textZuHtml, esc } from './text.js';
 import * as fortschritt from './fortschritt.js';
 import { pruefcode, normalisiereCode } from './nachweis.js';
+import { topoSvg } from './topo.js';
 
 const app = document.getElementById('app');
 let quiz = null; // Zustand des laufenden Quiz
@@ -42,46 +43,108 @@ function zeige(html, titel) {
 
 // ---------- Seiten ----------
 
+// Fortschrittsring als SVG
+function ring(anteil, groesse, staerke, label, mitText = false) {
+  const r = (groesse - staerke) / 2;
+  const umfang = 2 * Math.PI * r;
+  const wert = Math.max(0, Math.min(1, anteil));
+  return `<svg class="ring" width="${groesse}" height="${groesse}" viewBox="0 0 ${groesse} ${groesse}"
+      role="img" aria-label="${esc(label)}: ${Math.round(wert * 100)} %">
+    <circle class="ring-spur" cx="${groesse / 2}" cy="${groesse / 2}" r="${r}" stroke-width="${staerke}"/>
+    ${wert > 0 ? `<circle class="ring-wert" cx="${groesse / 2}" cy="${groesse / 2}" r="${r}" stroke-width="${staerke}"
+      stroke-dasharray="${(wert * umfang).toFixed(1)} ${umfang.toFixed(1)}" transform="rotate(-90 ${groesse / 2} ${groesse / 2})"/>` : ''}
+    ${mitText ? `<text x="50%" y="50%" dy="0.35em" text-anchor="middle">${Math.round(wert * 100)}%</text>` : ''}
+  </svg>`;
+}
+
+function statusText(s) {
+  if (s.bestanden) return { text: 'Quiz bestanden · Nachweis bereit', klasse: 'ok' };
+  const versuch = s.besteQuote != null ? ` · bester Versuch ${prozent(s.besteQuote)}` : '';
+  if (s.gelesen === s.lektionen) return { text: `Bereit fürs Quiz${versuch}`, klasse: 'warn' };
+  if (s.gelesen === 0) return { text: 'Noch nicht begonnen', klasse: '' };
+  return { text: `${s.gelesen} von ${s.lektionen} Lektionen · Quiz ${s.quizFrei ? 'frei' : 'gesperrt'}${versuch}`, klasse: '' };
+}
+
+function naechsterSchritt(staende) {
+  const mitStand = alleModule.map((m, i) => ({ m, s: staende[i] }));
+  const angefangen = mitStand.find(({ s }) => s.gelesen > 0 && s.gelesen < s.lektionen);
+  if (angefangen) {
+    const l = angefangen.m.lektionen.find((x) => !angefangen.s.istGelesen(x.id));
+    return { m: angefangen.m, label: 'Weiterlernen', titel: `${angefangen.m.titel} · ${l.titel}`, href: `#/modul/${angefangen.m.id}/lektion/${l.id}` };
+  }
+  const quizOffen = mitStand.find(({ s }) => s.quizFrei && !s.bestanden);
+  if (quizOffen) {
+    return { m: quizOffen.m, label: 'Bereit fürs Quiz', titel: quizOffen.m.titel, href: `#/modul/${quizOffen.m.id}/quiz` };
+  }
+  const neu = mitStand.find(({ s }) => s.gelesen === 0);
+  if (neu) {
+    return { m: neu.m, label: 'Als Nächstes', titel: `${neu.m.titel} · ${neu.m.lektionen[0].titel}`, href: `#/modul/${neu.m.id}/lektion/${neu.m.lektionen[0].id}` };
+  }
+  return null;
+}
+
+function weiterKarte(staende) {
+  const schritt = naechsterSchritt(staende);
+  if (!schritt) {
+    return `
+      <div class="karte weiter-karte fertig">
+        <span class="weiter-symbol" aria-hidden="true">🏆</span>
+        <div class="weiter-text"><span class="weiter-label">Alles geschafft</span><strong>Alle Quiz bestanden</strong></div>
+      </div>`;
+  }
+  return `
+    <a class="karte weiter-karte" href="${schritt.href}">
+      <span class="weiter-symbol" aria-hidden="true">${schritt.m.symbol}</span>
+      <span class="weiter-text"><span class="weiter-label">${schritt.label}</span><strong>${esc(schritt.titel)}</strong></span>
+      <span class="weiter-pfeil" aria-hidden="true">›</span>
+    </a>`;
+}
+
+function kachel(m, s, farbe) {
+  const status = statusText(s);
+  const anzeige = s.bestanden
+    ? `<span class="kachel-haken" role="img" aria-label="Bestanden">✓</span>`
+    : ring(s.anteil, 44, 5, `Fortschritt ${m.titel}`);
+  return `
+    <a class="kachel" href="#/modul/${m.id}">
+      <span class="kachel-symbol ${farbe}" aria-hidden="true">${m.symbol}</span>
+      <span class="kachel-text">
+        <span class="kachel-titel">${esc(m.titel)}</span>
+        <span class="kachel-kurz">${esc(m.kurz)}</span>
+        <span class="kachel-status ${status.klasse}">${status.text}${m.status ? ` <span class="pill warn">${esc(m.status)}</span>` : ''}</span>
+      </span>
+      ${anzeige}
+    </a>`;
+}
+
 function zeigeStart() {
   const staende = alleModule.map((m) => fortschritt.modulStand(m));
+  const standVon = (m) => staende[alleModule.indexOf(m)];
   const gesamt = staende.reduce((s, x) => s + x.anteil, 0) / (alleModule.length || 1);
   const bestanden = staende.filter((s) => s.bestanden).length;
+  const vorname = fortschritt.name().split(' ')[0];
 
-  const karten = alleModule.map((m, i) => {
-    const s = staende[i];
-    const quizInfo = s.bestanden
-      ? '<span class="pill ok">Quiz bestanden</span>'
-      : s.besteQuote != null ? `<span class="pill">Quiz: ${prozent(s.besteQuote)}</span>`
-        : s.quizFrei ? '<span class="pill">Quiz frei</span>' : '<span class="pill leise-pill">🔒 Quiz</span>';
-    return `
-      <a class="karte" href="#/modul/${m.id}">
-        <div class="karte-kopf">
-          <span class="symbol" aria-hidden="true">${m.symbol}</span>
-          <div>
-            <h2>${esc(m.titel)}</h2>
-            <p class="leise">${esc(m.kurz)}</p>
-          </div>
-        </div>
-        ${balken(s.anteil, `Fortschritt ${m.titel}`)}
-        <div class="meta">
-          <span>${s.gelesen} von ${s.lektionen} Lektionen</span>
-          ${quizInfo}
-          ${m.status ? `<span class="pill warn">${esc(m.status)}</span>` : ''}
-        </div>
-      </a>`;
-  }).join('');
+  const gruppenHtml = gruppen.map((g) => `
+    <section class="gruppe">
+      <h2 class="gruppe-titel">${esc(g.titel)}</h2>
+      <div class="kacheln">${g.module.map((m) => kachel(m, standVon(m), g.farbe)).join('')}</div>
+    </section>`).join('');
 
   zeige(`
-    <section class="begruessung">
-      <h1>Fachwissen für die Beratung</h1>
-      <p class="leise">Kurze Lektionen und ein Quiz pro Thema, mit Nachweis zum Vorzeigen.</p>
-      <div class="gesamt">
-        ${balken(gesamt, 'Gesamtfortschritt')}
-        <div class="meta"><span>Gesamt: ${prozent(gesamt)}</span><span>${bestanden} von ${alleModule.length} Quiz bestanden</span></div>
+    <section class="held">
+      ${topoSvg({ breite: 900, hoehe: 420, seed: 3, stufen: 18, zelle: 8, klasse: 'topo' })}
+      <div class="held-inhalt">
+        <div>
+          <p class="held-gruss">${vorname ? `Hallo ${esc(vorname)}` : 'Willkommen'}</p>
+          <h1>Fachwissen für die Beratung</h1>
+          <p class="held-meta">${bestanden} von ${alleModule.length} Quiz bestanden</p>
+        </div>
+        ${ring(gesamt, 76, 8, 'Gesamtfortschritt', true)}
       </div>
     </section>
+    ${weiterKarte(staende)}
     ${speicherHinweis()}
-    ${karten}
+    ${gruppenHtml}
     ${nachweisListe(staende)}
     <footer class="fuss">
       <p class="leise klein-text">Die Inhalte sind ein Entwurf und noch nicht fachlich geprüft.</p>
@@ -500,6 +563,7 @@ function navigiere() {
 }
 
 window.addEventListener('hashchange', navigiere);
+document.getElementById('topo-hintergrund').innerHTML = topoSvg({ seed: 7, klasse: 'topo' });
 navigiere();
 
 // ---------- Offline und Installation ----------

@@ -11,13 +11,10 @@ import kocher from './kocher.js';
 import baselayer from './baselayer.js';
 import insektenschutz from './insektenschutz.js';
 
-export const alleModule = [
-  wanderschuhe,
-  regenjacken,
-  baselayer,
-  insektenschutz,
-  rucksaecke,
-  schlafsaecke,
-  schlafmatten,
-  kocher,
+// Gruppen auf der Startseite. farbe: 'gruen' oder 'orange' (Farbe der Symbole)
+export const gruppen = [
+  { titel: 'Bekleidung', farbe: 'gruen', module: [wanderschuhe, regenjacken, baselayer, insektenschutz] },
+  { titel: 'Ausrüstung', farbe: 'orange', module: [rucksaecke, schlafsaecke, schlafmatten, kocher] },
 ];
+
+export const alleModule = gruppen.flatMap((g) => g.module);

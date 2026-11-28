@@ -42,7 +42,7 @@ Es muss nichts installiert werden: kein Node.js, kein Python. Der Server ist ein
 | Datei / Ordner | Inhalt |
 |---|---|
 | `inhalte/` | **Die Lerninhalte.** Hier arbeitest du am meisten. |
-| `inhalte/index.js` | Liste der Module und ihre Reihenfolge |
+| `inhalte/index.js` | Gruppen (Bekleidung, Ausrüstung), Module und ihre Reihenfolge |
 | `inhalte/wanderschuhe.js` | Modul „Wanderschuhe beraten“ |
 | `inhalte/regenjacken.js` | Modul „Regenjacken und Schichtenprinzip“ |
 | `inhalte/rucksaecke.js` | Modul „Rucksäcke beraten“ |
@@ -56,6 +56,7 @@ Es muss nichts installiert werden: kein Node.js, kein Python. Der Server ist ein
 | `js/bilder.js` | Grafiken für die Lektionen |
 | `js/fortschritt.js` | Speichert den Lernfortschritt und den Namen im Browser |
 | `js/nachweis.js` | Berechnet den Prüfcode für Schulungsnachweise |
+| `js/topo.js` | Berechnet die Höhenlinien (wie auf einer Topo-Karte) für Hintergrund und Kopfbereich. Eine andere Zahl bei `seed` ergibt eine andere Landschaft. |
 | `css/style.css` | Aussehen (Farben, Abstände, heller und dunkler Modus) |
 | `sw.js` | Offline-Modus (Service Worker) |
 | `manifest.webmanifest`, `icons/` | Installierbarkeit als App und Logo. `icons/icon.svg` ist das Logo (Buch und Berge), `icons/icon-vollflaeche.svg` die Vorlage für Android-Masken und iPhone. Die PNG-Dateien werden daraus erzeugt. Bei einem neuen Logo die Versionsnummer `?v=2` in `index.html`, `manifest.webmanifest`, `sw.js` und `js/app.js` erhöhen. |
@@ -123,7 +124,7 @@ Nach dem Speichern die Seite im Browser neu laden.
 
 1. `inhalte/wanderschuhe.js` kopieren und umbenennen, z. B. `inhalte/rucksaecke.js`.
 2. `id`, `titel`, Lektionen und Quiz anpassen. Die `id` muss eindeutig sein und darf keine Leerzeichen enthalten.
-3. In `inhalte/index.js` importieren und in die Liste eintragen.
+3. In `inhalte/index.js` importieren und in die passende Gruppe eintragen.
 4. Den Dateinamen in `sw.js` bei `DATEIEN` ergänzen (für den Offline-Modus).
 
 Oder einfach Claude fragen: „Leg ein Modul zu Rucksäcken an.“
