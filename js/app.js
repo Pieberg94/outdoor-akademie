@@ -3,6 +3,7 @@
 import { alleModule } from '../inhalte/index.js';
 import { textZuHtml, esc } from './text.js';
 import * as fortschritt from './fortschritt.js';
+import { pruefcode, normalisiereCode } from './nachweis.js';
 
 const app = document.getElementById('app');
 let quiz = null; // Zustand des laufenden Quiz
@@ -73,18 +74,67 @@ function zeigeStart() {
   zeige(`
     <section class="begruessung">
       <h1>Fachwissen für die Beratung</h1>
-      <p class="leise">Kurze Lektionen und ein Quiz pro Thema. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>
+      <p class="leise">Kurze Lektionen und ein Quiz pro Thema, mit Nachweis zum Vorzeigen.</p>
       <div class="gesamt">
         ${balken(gesamt, 'Gesamtfortschritt')}
         <div class="meta"><span>Gesamt: ${prozent(gesamt)}</span><span>${bestanden} von ${alleModule.length} Quiz bestanden</span></div>
       </div>
     </section>
+    ${speicherHinweis()}
     ${karten}
+    ${nachweisListe(staende)}
     <footer class="fuss">
       <p class="leise klein-text">Die Inhalte sind ein Entwurf und noch nicht fachlich geprüft.</p>
-      <button class="knopf zweit klein" type="button" data-aktion="zuruecksetzen">Fortschritt zurücksetzen</button>
+      <div class="fuss-knoepfe">
+        <a class="knopf zweit klein" href="#/pruefen">Nachweis prüfen (Filialleitung)</a>
+        <button class="knopf zweit klein" type="button" data-aktion="zuruecksetzen">Fortschritt zurücksetzen</button>
+      </div>
     </footer>
   `);
+}
+
+const HINWEIS_SCHLUESSEL = 'outdoor-akademie:hinweis-speicher';
+
+function istInstalliert() {
+  return window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
+}
+
+function speicherHinweis() {
+  try {
+    if (localStorage.getItem(HINWEIS_SCHLUESSEL) === '1') return '';
+  } catch { /* Speicher nicht verfügbar: Hinweis trotzdem zeigen */ }
+  const tipp = istInstalliert()
+    ? 'Sichere deine Nachweise zusätzlich als PDF.'
+    : 'Tipp: Installiere die App auf deinem Gerät, dann bleibt er sicherer erhalten. Sichere deine Nachweise zusätzlich als PDF.';
+  // Status (dauerhaft geschützt?) wird nachgeladen
+  navigator.storage?.persisted?.().then((ja) => {
+    const status = document.getElementById('speicher-status');
+    if (status && ja) status.textContent = '✓ Der Browser hält deine Daten dauerhaft.';
+  }).catch(() => {});
+  return `
+    <aside class="hinweis speicher-hinweis" id="speicher-hinweis">
+      <strong><span aria-hidden="true">💾</span> Dein Fortschritt</strong>
+      <p>Er wird nur in diesem Browser auf diesem Gerät gespeichert, nicht in einem Konto. ${tipp}</p>
+      <p class="klein-text" id="speicher-status"></p>
+      <button class="knopf zweit klein" type="button" data-aktion="hinweis-ok">Verstanden</button>
+    </aside>`;
+}
+
+function nachweisListe(staende) {
+  const bestandene = alleModule.filter((m, i) => staende[i].bestanden);
+  if (!bestandene.length) return '';
+  return `
+    <section class="meine-nachweise">
+      <h2>Meine Nachweise</h2>
+      <ul class="lektionen">
+        ${bestandene.map((m) => `
+          <li class="erledigt"><a href="#/nachweis/${m.id}">
+            <span class="nr" aria-hidden="true">✓</span>
+            <span class="titel">${esc(m.titel)}</span>
+            <span class="dauer">Nachweis →</span>
+          </a></li>`).join('')}
+      </ul>
+    </section>`;
 }
 
 function zeigeModul(m) {
@@ -116,7 +166,8 @@ function zeigeModul(m) {
       <p class="leise">${fragenProDurchgang(m)} Fragen${m.quiz.length > fragenProDurchgang(m)
         ? `, jedes Mal neu gemischt aus ${m.quiz.length}` : ''} · bestanden ab ${prozent(fortschritt.BESTEHEN_AB)}</p>
       <div class="meta" style="margin:0 0 14px">${quizStatus}</div>
-      <a class="knopf breit" href="#/modul/${m.id}/quiz">${s.besteQuote != null ? 'Quiz wiederholen' : 'Quiz starten'}</a>
+      ${s.bestanden ? `<a class="knopf breit" style="margin-bottom:10px" href="#/nachweis/${m.id}">Nachweis anzeigen</a>` : ''}
+      <a class="knopf breit${s.bestanden ? ' zweit' : ''}" href="#/modul/${m.id}/quiz">${s.besteQuote != null ? 'Quiz wiederholen' : 'Quiz starten'}</a>
     </div>` : gesperrtKarte(m, s)}
   `, m.titel);
 }
@@ -263,10 +314,113 @@ function zeigeErgebnis() {
     ${rueckblick}
     <div class="knopfreihe">
       <a class="knopf zweit" href="#/modul/${m.id}">Zum Modul</a>
-      <button type="button" class="knopf" data-aktion="quiz-neu">Nochmal versuchen</button>
+      ${bestanden
+        ? `<a class="knopf" href="#/nachweis/${m.id}">Nachweis anzeigen</a>`
+        : '<button type="button" class="knopf" data-aktion="quiz-neu">Nochmal versuchen</button>'}
     </div>
   `, `Ergebnis: ${m.titel}`);
 }
+
+// ---------- Nachweis ----------
+
+const datumDeutsch = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+function nameFormular(m, aendern) {
+  return `
+    <a class="zurueck" href="#/modul/${m.id}">← ${esc(m.titel)}</a>
+    <h1>${aendern ? 'Name ändern' : 'Nachweis erstellen'}</h1>
+    <p>Für den Nachweis brauchen wir deinen Namen. Er wird nur auf diesem Gerät gespeichert.</p>
+    <form class="karte formular" data-form="name" data-modul="${m.id}">
+      <label>Vor- und Nachname
+        <input name="name" required autocomplete="name" value="${esc(fortschritt.name())}" maxlength="80">
+      </label>
+      <button class="knopf breit" type="submit">Nachweis anzeigen</button>
+    </form>`;
+}
+
+async function zeigeNachweis(m, nameAendern = false) {
+  const daten = fortschritt.nachweisDaten(m);
+  if (!daten) {
+    zeige(`
+      <a class="zurueck" href="#/modul/${m.id}">← ${esc(m.titel)}</a>
+      <h1>Noch kein Nachweis</h1>
+      <p>Den Nachweis gibt es, sobald du das Quiz zu „${esc(m.titel)}“ bestanden hast.</p>
+      <a class="knopf" href="#/modul/${m.id}">Zum Modul</a>
+    `, 'Nachweis');
+    return;
+  }
+  const name = fortschritt.name();
+  if (!name || nameAendern) {
+    zeige(nameFormular(m, nameAendern), 'Nachweis erstellen');
+    return;
+  }
+  const code = await pruefcode(name, m.id, daten.datum, daten.prozent);
+  zeige(`
+    <a class="zurueck" href="#/modul/${m.id}">← ${esc(m.titel)}</a>
+    <article class="nachweis" aria-label="Schulungsnachweis">
+      <div class="nachweis-kopf"><img src="icons/icon.svg" alt="" width="28" height="28"> Outdoor-Akademie</div>
+      <p class="nachweis-label">Schulungsnachweis</p>
+      <h1>${esc(name)}</h1>
+      <p>hat das Modul</p>
+      <p class="nachweis-modul">${m.symbol} ${esc(m.titel)}</p>
+      <p>erfolgreich abgeschlossen.</p>
+      <dl class="nachweis-daten">
+        <div><dt>Bestanden am</dt><dd>${datumDeutsch(daten.datum)}</dd></div>
+        <div><dt>Ergebnis</dt><dd>${daten.prozent} %</dd></div>
+        <div><dt>Lektionen</dt><dd>${daten.gelesen} von ${daten.lektionen}</dd></div>
+        <div><dt>Prüfcode</dt><dd class="code">${code}</dd></div>
+      </dl>
+    </article>
+    <div class="knopfreihe">
+      <button type="button" class="knopf zweit" data-aktion="nachweis-name" data-modul="${m.id}">Name ändern</button>
+      <button type="button" class="knopf" data-aktion="nachweis-drucken">Drucken / als PDF</button>
+    </div>
+    <p class="leise klein-text nachweis-hinweis">Zeig diesen Nachweis deiner Filialleitung. Sie kann den Prüfcode unter „Nachweis prüfen“ auf der Startseite kontrollieren.</p>
+  `, `Nachweis: ${m.titel}`);
+}
+
+function zeigePruefen() {
+  const optionen = alleModule.map((m) => `<option value="${m.id}">${esc(m.titel)}</option>`).join('');
+  zeige(`
+    <a class="zurueck" href="#/">← Alle Themen</a>
+    <h1>Nachweis prüfen</h1>
+    <p>Für Filialleitungen: Gib die Angaben vom Nachweis ein. Passt der Prüfcode dazu, wurden Name, Modul, Datum und Ergebnis nicht verändert.</p>
+    <form class="karte formular" data-form="pruefen">
+      <label>Name<input name="name" required maxlength="80"></label>
+      <label>Modul<select name="modul">${optionen}</select></label>
+      <label>Bestanden am<input name="datum" type="date" required></label>
+      <label>Ergebnis in %<input name="prozent" type="number" min="0" max="100" required></label>
+      <label>Prüfcode<input name="code" required placeholder="XXXX-XXXX" autocapitalize="characters" spellcheck="false"></label>
+      <button class="knopf breit" type="submit">Prüfen</button>
+    </form>
+    <div id="pruef-ergebnis" role="status" aria-live="polite"></div>
+    <p class="leise klein-text">Hinweis: Der Prüfcode ist ein einfacher Schutz gegen nachträglich veränderte Nachweise, aber keine fälschungssichere Prüfung. Dafür bräuchte es Konten auf einem Server.</p>
+  `, 'Nachweis prüfen');
+}
+
+app.addEventListener('submit', async (e) => {
+  const form = e.target.closest('form[data-form]');
+  if (!form) return;
+  e.preventDefault();
+  const daten = new FormData(form);
+
+  if (form.dataset.form === 'name') {
+    const name = String(daten.get('name') || '').trim();
+    if (!name) return;
+    fortschritt.setzeName(name);
+    zeigeNachweis(finde(form.dataset.modul));
+  }
+
+  if (form.dataset.form === 'pruefen') {
+    const erwartet = await pruefcode(daten.get('name'), daten.get('modul'), daten.get('datum'), Number(daten.get('prozent')));
+    const passt = normalisiereCode(erwartet) === normalisiereCode(daten.get('code'));
+    const ziel = document.getElementById('pruef-ergebnis');
+    ziel.innerHTML = passt
+      ? '<div class="rueckmeldung ok"><strong>✓ Prüfcode passt</strong><p>Die Angaben stimmen mit dem Code überein.</p></div>'
+      : '<div class="rueckmeldung nein"><strong>✗ Prüfcode passt nicht</strong><p>Bitte Name, Modul, Datum und Ergebnis genau so eingeben, wie sie auf dem Nachweis stehen.</p></div>';
+    ziel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+});
 
 // ---------- Klicks ----------
 
@@ -277,7 +431,12 @@ app.addEventListener('click', (e) => {
   switch (el.dataset.aktion) {
     case 'gelesen':
       fortschritt.alsGelesen(el.dataset.modul, el.dataset.lektion);
+      sichereSpeicher();
       break; // der Link führt danach normal weiter
+    case 'hinweis-ok':
+      try { localStorage.setItem(HINWEIS_SCHLUESSEL, '1'); } catch { /* egal */ }
+      document.getElementById('speicher-hinweis')?.remove();
+      break;
     case 'antwort':
       quiz.auswahl = Number(el.dataset.index);
       zeigeFrage();
@@ -305,8 +464,14 @@ app.addEventListener('click', (e) => {
     case 'quiz-neu':
       starteQuiz(quiz.modul);
       break;
+    case 'nachweis-drucken':
+      window.print();
+      break;
+    case 'nachweis-name':
+      zeigeNachweis(finde(el.dataset.modul), true);
+      break;
     case 'zuruecksetzen':
-      if (confirm('Den gesamten Lernfortschritt auf diesem Gerät löschen?')) {
+      if (confirm('Den gesamten Lernfortschritt auf diesem Gerät löschen? Damit verschwinden auch deine Nachweise.')) {
         fortschritt.zuruecksetzen();
         zeigeStart();
       }
@@ -318,6 +483,9 @@ app.addEventListener('click', (e) => {
 
 function navigiere() {
   const teile = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  if (teile[0] === 'pruefen') return zeigePruefen();
+  if (teile[0] === 'nachweis' && finde(teile[1])) return zeigeNachweis(finde(teile[1]));
+
   const m = teile[0] === 'modul' ? finde(teile[1]) : null;
 
   if (!m) return zeigeStart();
@@ -345,6 +513,22 @@ const aktualisiereOnline = () => { offlineHinweis.hidden = navigator.onLine; };
 window.addEventListener('online', aktualisiereOnline);
 window.addEventListener('offline', aktualisiereOnline);
 aktualisiereOnline();
+
+// ---------- Dauerhafter Speicher ----------
+// Bittet den Browser, die Daten der App nicht automatisch aufzuräumen.
+// Chrome entscheidet selbst (bei installierten Apps meist ja), Firefox fragt
+// eventuell nach. Deshalb erst nach einer Aktion des Nutzers anfragen.
+
+let speicherAngefragt = false;
+function sichereSpeicher() {
+  if (speicherAngefragt || !navigator.storage?.persist) return;
+  speicherAngefragt = true;
+  navigator.storage.persisted()
+    .then((schon) => schon || navigator.storage.persist())
+    .catch(() => { /* nicht unterstützt */ });
+}
+if (istInstalliert()) sichereSpeicher();
+window.addEventListener('appinstalled', sichereSpeicher);
 
 // ---------- Farbschema (automatisch, hell, dunkel) ----------
 

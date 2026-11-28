@@ -5,7 +5,7 @@
 // Neue Dateien (z. B. ein neues Modul oder Bilder) hier in DATEIEN eintragen,
 // damit sie schon beim ersten Besuch offline verfügbar sind.
 
-const CACHE = 'outdoor-akademie-v8';
+const CACHE = 'outdoor-akademie-v10';
 const DATEIEN = [
   './',
   'index.html',
@@ -14,6 +14,7 @@ const DATEIEN = [
   'js/text.js',
   'js/bilder.js',
   'js/fortschritt.js',
+  'js/nachweis.js',
   'inhalte/index.js',
   'inhalte/wanderschuhe.js',
   'inhalte/regenjacken.js',

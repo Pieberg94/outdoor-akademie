@@ -37,10 +37,51 @@ export function alsGelesen(modulId, lektionId) {
   }
 }
 
+// Heutiges Datum als JJJJ-MM-TT in Ortszeit
+const heute = () => new Date().toLocaleDateString('sv-SE');
+
 export function quizErgebnis(modulId, quote) {
   const e = eintrag(modulId);
   if (e.besteQuote == null || quote > e.besteQuote) e.besteQuote = quote;
+  if (quote >= BESTEHEN_AB && !e.bestandenAm) e.bestandenAm = heute();
   sichern();
+}
+
+// Daten für den Schulungsnachweis, oder null, wenn das Quiz nicht bestanden ist.
+export function nachweisDaten(modul) {
+  const s = modulStand(modul);
+  if (!s.bestanden) return null;
+  const e = eintrag(modul.id);
+  if (!e.bestandenAm) {
+    // Quiz wurde vor Einführung der Nachweise bestanden: Datum jetzt festhalten
+    e.bestandenAm = heute();
+    sichern();
+  }
+  return {
+    datum: e.bestandenAm,
+    prozent: Math.round(e.besteQuote * 100),
+    gelesen: s.gelesen,
+    lektionen: s.lektionen,
+  };
+}
+
+// Name für den Nachweis (nur auf diesem Gerät gespeichert)
+const NAME_SCHLUESSEL = 'outdoor-akademie:name';
+
+export function name() {
+  try {
+    return localStorage.getItem(NAME_SCHLUESSEL) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function setzeName(neu) {
+  try {
+    localStorage.setItem(NAME_SCHLUESSEL, String(neu).trim().replace(/\s+/g, ' '));
+  } catch {
+    // nicht speicherbar
+  }
 }
 
 export function modulStand(modul) {

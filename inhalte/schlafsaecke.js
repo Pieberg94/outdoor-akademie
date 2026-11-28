@@ -92,7 +92,20 @@ Rechteckig, oft komplett zu öffnen.
 + lässt sich als Decke nutzen
 - kälter und größer verpackt
 Typisch: Camping, Sommer, Auto
+### Quilt
+Ein Schlafsack ohne Rückenteil, meist auch ohne Kapuze. Er wird mit Riemen an der Isomatte befestigt.
++ leichter und kleiner verpackt
++ viel Bewegungsfreiheit, auch als Decke nutzbar
+- bei Wind und Kälte kann es seitlich ziehen
+- braucht eine gut isolierende Matte und eine Mütze
+Typisch: Ultraleicht, Sommer bis Herbst
 :::
+
+## Warum ein Quilt funktioniert
+
+Unter dem Körper wird die Füllung eines Schlafsacks ohnehin platt gedrückt und wärmt dort kaum. Der Quilt lässt dieses Rückenteil einfach weg und spart so Gewicht. Die Wärme von unten kommt dann **allein von der Isomatte**.
+
+> Merke: Ein Quilt ist nur so warm wie die Matte darunter. Wer einen Quilt verkauft, sollte die Matte immer mit ansprechen.
 
 ## Die richtige Größe
 
@@ -117,10 +130,12 @@ Hersteller geben an, bis zu welcher Körpergröße ein Schlafsack passt. **Zu gr
 
 Zu Hause gehört der Schlafsack **locker in einen großen Aufbewahrungssack** oder hängend in den Schrank. Der kleine Packsack ist nur für unterwegs. Dauerhaft zusammengedrückt verliert die Füllung ihre Bauschkraft und damit ihre Wärme.
 
+> Tipp: Ein großer **Kissenbezug** ist ein guter Aufbewahrungssack für den Schrank. Der Schlafsack liegt darin locker, und der Stoff lässt Luft durch.
+
 ## Pflegen
 
 - Nach der Tour **auslüften und trocknen** lassen.
-- **Selten waschen**, nur wenn nötig. Ein Inlett hält den Schlafsack länger sauber.
+- **Selten waschen**, nur wenn nötig. Ein Inlett (Hüttenschlafsack) hält den Schlafsack länger sauber.
 - **Daune** mit speziellem Daunenwaschmittel waschen und im Trockner bei niedriger Temperatur mit ein paar **Tennisbällen** trocknen. Sie lockern die Daune wieder auf.
 - **Kunstfaser** ist unkomplizierter, trotzdem das Pflegeetikett beachten.
 
@@ -131,7 +146,48 @@ Zu Hause gehört der Schlafsack **locker in einen großen Aufbewahrungssack** od
 - Mütze auf, wenn es kalt wird.
 - Eine gute **Isomatte** ist genauso wichtig wie der Schlafsack.
 
-> Praxis: Ein Inlett ist eine sinnvolle Ergänzung. Es schützt den Schlafsack vor Schmutz und bringt zusätzlich etwas Wärme.
+> Praxis: Ein Inlett ist eine sinnvolle Ergänzung. Es schützt den Schlafsack vor Schmutz und bringt zusätzlich etwas Wärme. Mehr dazu in der nächsten Lektion.
+`,
+    },
+    {
+      id: 'huettenschlafsack',
+      titel: 'Hüttenschlafsack (Inlett)',
+      minuten: 4,
+      text: `
+Ein **Inlett** wird auch **Hüttenschlafsack** genannt. Es ist ein dünner Stoffschlafsack ohne Füllung.
+
+## Wofür man ihn braucht
+
+- **Auf Hütten:** Auf Alpenvereinshütten ist ein Hüttenschlafsack Pflicht. Man schläft darin unter den Decken der Hütte.
+- **Im Schlafsack:** Er hält den Schlafsack sauber, man muss ihn seltener waschen, und er bringt etwas zusätzliche Wärme.
+- **Im Sommer und auf Reisen:** In warmen Nächten oder in Jugendherbergen reicht er oft allein.
+
+## Die Materialien
+
+::: vergleich
+### Baumwolle
+Der Klassiker.
++ günstig und robust
++ angenehm auf der Haut, pflegeleicht
+- schwerer und größer verpackt
+- trocknet langsam
+Typisch: kleines Budget, Gewicht nicht so wichtig
+### Ägyptische Baumwolle
+Baumwolle mit besonders langen, feinen Fasern.
++ weicher und glatter als normale Baumwolle
++ leichter und haltbarer
+- teurer als normale Baumwolle
+Typisch: wer Baumwolle mag, aber mehr Komfort will
+### Seide
+Sehr feines Naturmaterial.
++ sehr leicht, kleinstes Packmaß
++ angenehm kühl im Sommer, wärmt trotzdem etwas
+- am teuersten
+- empfindlicher, schonend waschen
+Typisch: Hüttentouren mit wenig Gepäck, Reisen
+:::
+
+> Praxis: Frag, wie oft und wofür der Hüttenschlafsack gebraucht wird. Für eine Hüttentour, bei der jedes Gramm zählt, lohnt sich Seide. Für gelegentliche Nutzung reicht Baumwolle.
 `,
     },
   ],
@@ -319,6 +375,107 @@ Zu Hause gehört der Schlafsack **locker in einen großen Aufbewahrungssack** od
       ],
       richtig: 0,
       erklaerung: 'Nasse Kleidung kühlt aus. Trockene Sachen, Energie durch Essen und eine gut isolierende Matte machen den Unterschied.',
+    },
+    {
+      lektion: 'form',
+      frage: 'Was ist ein Quilt?',
+      antworten: [
+        'Ein Schlafsack ohne Rückenteil, der mit Riemen an der Isomatte befestigt wird',
+        'Ein besonders dicker Winterschlafsack',
+        'Ein Schlafsack für zwei Personen',
+        'Eine Isomatte mit Füllung',
+      ],
+      richtig: 0,
+      erklaerung: 'Der Quilt lässt das Rückenteil weg, weil die Füllung unter dem Körper ohnehin platt gedrückt wird. Das spart Gewicht.',
+    },
+    {
+      lektion: 'form',
+      situation: 'Ein Ultraleicht-Wanderer will für Sommer- und Herbsttouren möglichst viel Gewicht sparen und mag viel Bewegungsfreiheit.',
+      frage: 'Was bietest du ihm an?',
+      antworten: [
+        'Einen Quilt, zusammen mit einer gut isolierenden Matte',
+        'Einen schweren Deckenschlafsack',
+        'Einen Winterschlafsack mit Extrem −30 °C',
+        'Nur einen Hüttenschlafsack aus Baumwolle',
+      ],
+      richtig: 0,
+      erklaerung: 'Ein Quilt ist leicht, klein und bietet viel Bewegungsfreiheit. Weil die Wärme von unten allein von der Matte kommt, gehört eine gute Matte dazu.',
+    },
+    {
+      lektion: 'form',
+      frage: 'Was ist ein typischer Nachteil eines Quilts?',
+      antworten: [
+        'Bei Wind und Kälte kann es seitlich ziehen, und er braucht eine gute Matte',
+        'Er ist schwerer als ein Mumienschlafsack',
+        'Er hat ein riesiges Packmaß',
+        'Er lässt sich nicht als Decke nutzen',
+      ],
+      richtig: 0,
+      erklaerung: 'Ohne geschlossenes Rückenteil kann Zugluft hereinkommen. Die Isolation nach unten übernimmt allein die Matte.',
+    },
+    {
+      lektion: 'pflege',
+      frage: 'Welcher einfache Trick eignet sich, um einen Schlafsack im Schrank zu lagern?',
+      antworten: [
+        'Locker in einem großen Kissenbezug',
+        'Fest im kleinen Kompressionssack',
+        'In einer luftdichten Plastiktüte',
+        'Gefaltet unter der Matratze',
+      ],
+      richtig: 0,
+      erklaerung: 'Im Kissenbezug liegt der Schlafsack locker, und der Stoff lässt Luft durch. So bleibt die Bauschkraft erhalten.',
+    },
+    {
+      lektion: 'huettenschlafsack',
+      frage: 'Wie nennt man ein Inlett noch?',
+      antworten: ['Hüttenschlafsack', 'Biwaksack', 'Quilt', 'Kompressionssack'],
+      richtig: 0,
+      erklaerung: 'Inlett und Hüttenschlafsack meinen dasselbe: einen dünnen Stoffschlafsack ohne Füllung.',
+    },
+    {
+      lektion: 'huettenschlafsack',
+      situation: 'Ein Kunde plant seine erste Tour mit Übernachtung auf Alpenvereinshütten und fragt, was er zum Schlafen braucht.',
+      frage: 'Was sagst du ihm?',
+      antworten: [
+        'Einen Hüttenschlafsack, der ist auf Alpenvereinshütten Pflicht',
+        'Einen dicken Winterschlafsack',
+        'Gar nichts, auf der Hütte gibt es alles',
+        'Eine Isomatte und ein Zelt',
+      ],
+      richtig: 0,
+      erklaerung: 'Auf Alpenvereinshütten ist ein Hüttenschlafsack Pflicht. Man schläft darin unter den Decken der Hütte.',
+    },
+    {
+      lektion: 'huettenschlafsack',
+      frage: 'Was unterscheidet ägyptische Baumwolle von normaler Baumwolle?',
+      antworten: [
+        'Besonders lange, feine Fasern: weicher, glatter, leichter und haltbarer',
+        'Sie ist schwerer und kratziger',
+        'Sie ist aus Kunstfaser',
+        'Es gibt keinen Unterschied',
+      ],
+      richtig: 0,
+      erklaerung: 'Die langen, feinen Fasern machen ägyptische Baumwolle angenehmer und langlebiger, dafür ist sie teurer.',
+    },
+    {
+      lektion: 'huettenschlafsack',
+      situation: 'Eine Kundin geht auf eine mehrtägige Hüttentour und will möglichst leicht und klein packen.',
+      frage: 'Welches Material empfiehlst du für den Hüttenschlafsack?',
+      antworten: ['Seide', 'Normale Baumwolle', 'Fleece', 'Daune'],
+      richtig: 0,
+      erklaerung: 'Seide ist sehr leicht und hat das kleinste Packmaß. Dafür ist sie teurer und empfindlicher.',
+    },
+    {
+      lektion: 'huettenschlafsack',
+      frage: 'Was ist der Vorteil eines Hüttenschlafsacks aus normaler Baumwolle?',
+      antworten: [
+        'Günstig, robust und pflegeleicht',
+        'Am leichtesten und kleinsten',
+        'Trocknet am schnellsten',
+        'Wärmt wie ein Daunenschlafsack',
+      ],
+      richtig: 0,
+      erklaerung: 'Baumwolle ist günstig und robust, aber schwerer, größer verpackt und trocknet langsam.',
     },
   ],
 };

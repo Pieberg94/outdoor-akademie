@@ -54,7 +54,8 @@ Es muss nichts installiert werden: kein Node.js, kein Python. Der Server ist ein
 | `js/app.js` | Seiten, Navigation, Quiz |
 | `js/text.js` | Wandelt den Lektionstext in HTML um |
 | `js/bilder.js` | Grafiken für die Lektionen |
-| `js/fortschritt.js` | Speichert den Lernfortschritt im Browser |
+| `js/fortschritt.js` | Speichert den Lernfortschritt und den Namen im Browser |
+| `js/nachweis.js` | Berechnet den Prüfcode für Schulungsnachweise |
 | `css/style.css` | Aussehen (Farben, Abstände, heller und dunkler Modus) |
 | `sw.js` | Offline-Modus (Service Worker) |
 | `manifest.webmanifest`, `icons/` | Installierbarkeit als App |
@@ -132,6 +133,22 @@ Oder einfach Claude fragen: „Leg ein Modul zu Rucksäcken an.“
 Pro Durchgang werden 10 zufällige Fragen aus allen Fragen des Moduls gezogen. So lohnt es sich, das Quiz mehrmals zu machen. Für ein einzelnes Modul lässt sich die Zahl mit `quizAnzahl: 12,` (neben `titel`) ändern.
 
 Ein Quiz wird erst freigeschaltet, wenn mindestens 75 % der Lektionen eines Moduls gelesen sind (aufgerundet, z. B. 3 von 4 oder 5 von 6). Es gilt ab 80 % richtigen Antworten als bestanden. Beide Werte stehen in `js/fortschritt.js` (`FREISCHALTEN_AB`, `BESTEHEN_AB`).
+
+## Wo der Fortschritt gespeichert wird
+
+Der Fortschritt liegt im Speicher des Browsers, auf dem jeweiligen Gerät, nicht in einem Konto. Er fehlt auf anderen Geräten und in anderen Browsern und geht verloren bei privatem Modus, beim Löschen der Browserdaten und unter Umständen auf dem iPhone, wenn die Seite in Safari 7 Tage nicht benutzt wurde.
+
+- Die App bittet den Browser nach dem ersten Lesen einer Lektion, die Daten dauerhaft zu behalten (`navigator.storage.persist()`). Bei installierten Apps klappt das meist, sonst entscheidet der Browser selbst.
+- Auf der Startseite erklärt ein Hinweis das kurz. Er verschwindet nach „Verstanden“.
+- Tipp: App installieren und Nachweise als PDF sichern.
+
+## Schulungsnachweis
+
+Nach einem bestandenen Quiz gibt es einen **Nachweis** mit Name, Modul, Datum, Ergebnis und Prüfcode. Der Name wird beim ersten Mal abgefragt und nur auf dem Gerät gespeichert. Der Nachweis lässt sich drucken oder als PDF speichern. Alle Nachweise stehen auf der Startseite unter „Meine Nachweise“.
+
+Die Filialleitung kann auf der Startseite unter **„Nachweis prüfen“** Name, Modul, Datum, Ergebnis und Prüfcode eingeben. Passt der Code, wurden die Angaben nicht verändert.
+
+Wichtig: Der Prüfcode ist ein einfacher Schutz gegen nachträglich veränderte Nachweise, aber keine fälschungssichere Prüfung, weil die App ohne Server läuft. Die Berechnung steht in `js/nachweis.js`.
 
 ## Farbschema
 

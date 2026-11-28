@@ -279,6 +279,10 @@ a.karte:hover { border-color: var(--akzent); transform: translateY(-1px); }
 .hinweis p { margin: 0; }
 .hinweis.achtung { border-color: var(--warn); background: var(--warn-schwach); }
 .hinweis.praxis { border-color: var(--ok); background: var(--ok-schwach); }
+.speicher-hinweis { margin: 0 0 22px; }
+.speicher-hinweis #speicher-status:empty { display: none; }
+.speicher-hinweis #speicher-status { margin-top: 6px; color: var(--ok); font-weight: 600; }
+.speicher-hinweis .knopf { margin-top: 12px; }
 
 .tabelle-rahmen { overflow-x: auto; margin: 0 0 1.3em; border: 1px solid var(--rand); border-radius: 14px; background: var(--flaeche); }
 table { width: 100%; border-collapse: collapse; font-size: .92rem; }
@@ -458,6 +462,72 @@ tr:last-child td { border-bottom: 0; }
 .rueckblick .karte { margin-bottom: 10px; }
 
 .rahmen { padding: 16px; }
+
+/* ===== Formulare ===== */
+.formular { display: grid; gap: 14px; }
+.formular label { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+.formular input, .formular select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--rand);
+  border-radius: 12px;
+  background: var(--flaeche-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+.formular input:focus, .formular select:focus { outline: 3px solid var(--akzent-schwach); border-color: var(--akzent); }
+#pruef-ergebnis:not(:empty) { margin: 4px 0 16px; }
+
+/* ===== Startseite: Nachweise und Fuß ===== */
+.meine-nachweise { margin-top: 28px; }
+.fuss-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ===== Schulungsnachweis ===== */
+.nachweis {
+  position: relative;
+  margin: 8px 0 20px;
+  padding: 28px 22px 24px;
+  background: var(--flaeche);
+  border: 2px solid var(--akzent);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+  text-align: center;
+}
+.nachweis::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--akzent-schwach);
+  border-radius: 11px;
+  pointer-events: none;
+}
+.nachweis-kopf { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; margin-bottom: 18px; }
+.nachweis-kopf img { border-radius: 7px; }
+.nachweis-label { margin: 0 0 6px; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--akzent); }
+.nachweis h1 { font-size: 1.9rem; margin: 0 0 10px; }
+.nachweis p { margin: 0 0 4px; color: var(--leise); }
+.nachweis .nachweis-modul { margin: 6px 0; font-size: 1.25rem; font-weight: 700; color: var(--text); }
+.nachweis-daten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rand);
+}
+.nachweis-daten dt { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--leise); }
+.nachweis-daten dd { margin: 2px 0 0; font-weight: 700; }
+.nachweis-daten .code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 1.05rem; letter-spacing: .08em; color: var(--akzent); }
+
+@media print {
+  :root { --bg: #fff; --flaeche: #fff; --text: #111; --leise: #444; --akzent: #2f6b4f; --akzent-schwach: #e4efe8; --rand: #ccc; --schatten: none; }
+  body { background: #fff; }
+  .kopfleiste, .zurueck, .knopfreihe, .nachweis-hinweis { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .nachweis { margin: 40px auto; max-width: 640px; break-inside: avoid; }
+}
 
 .sr-only {
   position: absolute;
