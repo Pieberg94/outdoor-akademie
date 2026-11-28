@@ -43,6 +43,75 @@ const bilder = {
 </svg>`,
   },
 
+  'schuh-kategorien': {
+    titel: 'Schuhkategorien A bis D im Profil (vereinfacht). A/B und B/C liegen jeweils dazwischen.',
+    svg: `
+<svg class="mittel" viewBox="0 0 360 334" role="img" aria-label="Vier Wanderschuhe im Profil: A Halbschuh mit flexibler Sohle, B knöchelhoch mit stabiler Sohle, C hoch und steif mit Fersenkante für Steigeisen, D sehr hoch und bocksteif mit Kanten vorn und hinten">
+  <g>
+    <path class="koerper" d="M16 96 H158 Q170 96 170 101 Q170 106 158 106 H24 Q16 106 16 101 Z"/>
+    <path class="polster" d="M22 96 L21 68 Q22 60 32 60 L58 61 Q72 63 88 72 L132 84 Q160 88 166 96 Z"/>
+    <path class="schnuerung" d="M58 65 L86 76"/>
+    <g class="nummer"><circle cx="158" cy="24" r="14"/><text class="buchstabe" x="158" y="29">A</text></g>
+    <text class="beschriftung" x="92" y="134">Halbschuh</text>
+    <text class="beschriftung duenn" x="92" y="151">flexible Sohle</text>
+  </g>
+  <g transform="translate(180 0)">
+    <path class="koerper" d="M16 96 H158 Q170 96 170 102 Q170 108 158 108 H24 Q16 108 16 102 Z"/>
+    <path class="polster" d="M22 96 L19 42 Q20 34 30 34 L56 35 Q60 52 76 64 L130 82 Q160 88 166 96 Z"/>
+    <path class="schnuerung" d="M55 40 Q59 55 75 68"/>
+    <g class="nummer"><circle cx="158" cy="24" r="14"/><text class="buchstabe" x="158" y="29">B</text></g>
+    <text class="beschriftung" x="92" y="134">knöchelhoch</text>
+    <text class="beschriftung duenn" x="92" y="151">stabile Sohle</text>
+  </g>
+  <g transform="translate(0 168)">
+    <path class="koerper" d="M16 96 H158 Q170 96 170 103 Q170 110 158 110 H24 Q16 110 16 103 Z"/>
+    <path class="polster" d="M22 96 L17 32 Q18 24 28 24 L54 25 Q58 46 74 60 L130 81 Q160 88 166 96 Z"/>
+    <path class="rand-gummi" d="M21 96 L21 88 Q90 88 148 88 Q164 90 166 96 Z"/>
+    <path class="schnuerung" d="M53 30 Q57 49 73 64"/>
+    <rect class="kante" x="8" y="94" width="12" height="6" rx="1.5"/>
+    <g class="nummer"><circle cx="158" cy="24" r="14"/><text class="buchstabe" x="158" y="29">C</text></g>
+    <text class="beschriftung" x="92" y="134">hoch, steif</text>
+    <text class="beschriftung duenn" x="92" y="151">Fersenkante für Steigeisen</text>
+  </g>
+  <g transform="translate(180 168)">
+    <path class="koerper" d="M16 96 H158 Q170 96 170 104.5 Q170 113 158 113 H24 Q16 113 16 104.5 Z"/>
+    <path class="polster" d="M22 96 L15 22 Q16 14 26 14 L52 15 Q56 40 72 56 L130 80 Q160 88 166 96 Z"/>
+    <path class="rand-gummi" d="M21 96 L21 86 Q90 86 148 86 Q164 88 166 96 Z"/>
+    <path class="schnuerung" d="M51 20 Q55 43 71 60"/>
+    <rect class="kante" x="8" y="94" width="12" height="6" rx="1.5"/>
+    <rect class="kante" x="166" y="94" width="10" height="6" rx="1.5"/>
+    <g class="nummer"><circle cx="158" cy="24" r="14" transform="translate(-6 0)"/><text class="buchstabe" x="152" y="29">D</text></g>
+    <text class="beschriftung" x="92" y="134">sehr hoch, bocksteif</text>
+    <text class="beschriftung duenn" x="92" y="151">Kanten vorn und hinten</text>
+  </g>
+</svg>`,
+  },
+
+  'sohlen-biegung': {
+    titel: 'Wie stark sich die Sohle im Vorfuß biegen lässt',
+    svg: `
+<svg class="mittel" viewBox="0 0 360 204" role="img" aria-label="Sohlenbiegung: Kategorie A biegt sich stark, B mittel, C kaum, D fast gar nicht">
+  <text class="beschriftung buchstabe-gross" x="22" y="40">A</text>
+  <path class="sohle" d="M56 34 H180 Q240 34 272 6"/>
+  <text class="beschriftung links duenn" x="290" y="38">flexibel</text>
+
+  <text class="beschriftung buchstabe-gross" x="22" y="87">B</text>
+  <path class="sohle" d="M56 81 H180 Q240 81 272 63"/>
+  <text class="beschriftung links duenn" x="290" y="85">mittel</text>
+
+  <text class="beschriftung buchstabe-gross" x="22" y="134">C</text>
+  <path class="sohle" d="M56 128 H180 Q240 128 272 119"/>
+  <text class="beschriftung links duenn" x="290" y="132">steif</text>
+
+  <text class="beschriftung buchstabe-gross" x="22" y="181">D</text>
+  <path class="sohle" d="M56 175 H180 Q240 175 272 172"/>
+  <text class="beschriftung links duenn" x="290" y="179">sehr steif</text>
+
+  <text class="beschriftung duenn" x="72" y="196" style="font-size:10px">Ferse</text>
+  <text class="beschriftung duenn" x="262" y="196" style="font-size:10px">Spitze</text>
+</svg>`,
+  },
+
   beckenkamm: {
     titel: 'Wo der Hüftgurt sitzt: Ansicht von vorn',
     svg: `

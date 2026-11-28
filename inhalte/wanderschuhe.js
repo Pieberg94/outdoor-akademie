@@ -46,9 +46,11 @@ Fass das Gehörte kurz zusammen, bevor du Schuhe holst: „Sie gehen also im Som
     {
       id: 'kategorien',
       titel: 'Schuhkategorien A bis D',
-      minuten: 4,
+      minuten: 5,
       text: `
 Viele Hersteller ordnen ihre Schuhe in Kategorien ein. Sie beschreiben, wie steif die Sohle ist und für welches Gelände der Schuh gedacht ist. Die Einteilung ist eine Orientierung, kein fester Standard: Jeder Hersteller legt sie etwas anders aus.
+
+[bild: schuh-kategorien]
 
 | Kategorie | Einsatz | Sohle |
 |---|---|---|
@@ -58,6 +60,14 @@ Viele Hersteller ordnen ihre Schuhe in Kategorien ein. Sie beschreiben, wie stei
 | B/C | anspruchsvolle Bergtouren, leichte Hochtouren | sehr stabil, oft für Steigeisen mit Riemenbindung |
 | C | alpine Touren, Gletscher | steif, für halbautomatische Steigeisen |
 | D | Hochtouren, Expeditionen, Eis | sehr steif, für Automatik-Steigeisen |
+
+## Die Sohle macht den Unterschied
+
+Je höher die Kategorie, desto weniger lässt sich die Sohle biegen. Eine steife Sohle gibt auf Geröll, im steilen Gelände und mit Steigeisen Halt. Auf einfachen Wegen ist eine flexible Sohle angenehmer, weil der Fuß natürlich abrollen kann.
+
+[bild: sohlen-biegung]
+
+> Praxis: Lass den Kunden den Schuh an Ferse und Spitze nehmen und biegen. So spürt er selbst, wie unterschiedlich steif ein A- und ein C-Schuh sind.
 
 ## So nutzt du die Kategorien im Gespräch
 

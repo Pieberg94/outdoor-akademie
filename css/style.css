@@ -383,6 +383,17 @@ tr:last-child td { border-bottom: 0; }
 .grafik .beschriftung.ok { fill: var(--ok); }
 .grafik .beschriftung.falsch { fill: var(--fehler); }
 .grafik svg.gross .beschriftung { font-size: 13.5px; }
+.grafik .beschriftung.links { text-anchor: start; }
+.grafik svg.mittel .beschriftung { font-size: 14px; }
+.grafik svg.mittel .beschriftung.duenn { font-size: 12.5px; }
+.grafik svg.mittel .beschriftung.buchstabe-gross { font-size: 17px; }
+.grafik .beschriftung.duenn { font-weight: 400; fill: var(--leise); }
+.grafik .nummer .buchstabe { font-size: 14px; }
+.grafik .beschriftung.buchstabe-gross { font-size: 16px; font-weight: 800; }
+.grafik .schnuerung { fill: none; stroke: var(--leise); stroke-width: 3; stroke-dasharray: 2 6; stroke-linecap: round; }
+.grafik .rand-gummi { fill: var(--leise); opacity: .35; }
+.grafik .kante { fill: var(--warn); }
+.grafik .sohle { fill: none; stroke: var(--akzent); stroke-width: 10; stroke-linecap: round; }
 
 /* ===== Quiz ===== */
 .situation {
