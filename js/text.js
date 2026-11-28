@@ -7,6 +7,16 @@
 //   | Tabelle | mit | Spalten |
 //   > Tipp: ...   > Merke: ...   > Achtung: ...   > Praxis: ...
 //   **fett**
+//   [bild: name]              Grafik aus js/bilder.js
+//   ::: vergleich             Vergleichskarten nebeneinander:
+//   ### Titel                   neue Karte
+//   Beschreibung                normaler Text
+//   + Vorteil                   grüner Haken
+//   - Nachteil                  rotes Kreuz
+//   Typisch: ...                Zeile unten in der Karte
+//   :::                       Ende des Vergleichs
+
+import { bildHtml } from './bilder.js';
 
 export function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({
@@ -37,12 +47,50 @@ function hinweis(zeilen) {
   return `<aside class="hinweis ${art.toLowerCase()}"><strong>${art}</strong><p>${inline(rest)}</p></aside>`;
 }
 
+function vergleich(inhalt) {
+  const karten = [];
+  for (const zeile of inhalt.split('\n').map((s) => s.trim()).filter(Boolean)) {
+    if (zeile.startsWith('### ')) {
+      karten.push({ titel: zeile.slice(4), text: [], pro: [], contra: [], typisch: '' });
+      continue;
+    }
+    const k = karten[karten.length - 1];
+    if (!k) continue;
+    if (zeile.startsWith('+ ')) k.pro.push(zeile.slice(2));
+    else if (zeile.startsWith('- ')) k.contra.push(zeile.slice(2));
+    else if (zeile.startsWith('Typisch:')) k.typisch = zeile.replace(/^Typisch:\s*/, '');
+    else k.text.push(zeile);
+  }
+  return `<div class="vergleich">${karten.map((k) => `
+    <section class="vergleich-karte">
+      <h3>${inline(k.titel)}</h3>
+      ${k.text.length ? `<p>${inline(k.text.join(' '))}</p>` : ''}
+      <ul>
+        ${k.pro.map((p) => `<li class="pro"><span class="sr-only">Vorteil: </span>${inline(p)}</li>`).join('')}
+        ${k.contra.map((c) => `<li class="contra"><span class="sr-only">Nachteil: </span>${inline(c)}</li>`).join('')}
+      </ul>
+      ${k.typisch ? `<p class="typisch">${k.typisch.startsWith('„') ? '' : '<strong>Typisch:</strong> '}${inline(k.typisch)}</p>` : ''}
+    </section>`).join('')}</div>`;
+}
+
 export function textZuHtml(text) {
-  return text
+  // Vergleichsblöcke zuerst herauslösen, weil sie Zeilenumbrüche enthalten.
+  const fertig = [];
+  const vorbereitet = text.replace(/^:::[ \t]*vergleich[ \t]*\n([\s\S]*?)\n:::[ \t]*$/gm, (_, inhalt) => {
+    fertig.push(vergleich(inhalt));
+    return `\n\n%%BLOCK${fertig.length - 1}%%\n\n`;
+  });
+
+  return vorbereitet
     .trim()
     .split(/\n\s*\n/)
     .map((block) => {
       const z = block.split('\n').map((s) => s.trim()).filter(Boolean);
+      if (!z.length) return '';
+      const platzhalter = z[0].match(/^%%BLOCK(\d+)%%$/);
+      if (platzhalter) return fertig[Number(platzhalter[1])];
+      const bild = z[0].match(/^\[bild:\s*([\w-]+)\]$/);
+      if (bild) return bildHtml(bild[1]);
       if (z[0].startsWith('## ')) {
         const rest = z.slice(1).join(' ');
         return `<h2>${inline(z[0].slice(3))}</h2>${rest ? `<p>${inline(rest)}</p>` : ''}`;

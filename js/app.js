@@ -11,6 +11,7 @@ let quiz = null; // Zustand des laufenden Quiz
 
 const prozent = (q) => `${Math.round(q * 100)} %`;
 const finde = (id) => alleModule.find((m) => m.id === id);
+const lektionZu = (modul, frage) => modul.lektionen.find((l) => l.id === frage.lektion);
 
 function balken(anteil, label) {
   return `<div class="balken" role="progressbar" aria-label="${esc(label)}"
@@ -169,6 +170,7 @@ function zeigeFrage() {
       ${geprueft ? 'disabled' : ''}>${esc(a.text)}</button>`;
   }).join('');
 
+  const quelle = lektionZu(m, f);
   let unten;
   if (!geprueft) {
     unten = `<button type="button" class="knopf breit" data-aktion="pruefen" ${auswahl == null ? 'disabled' : ''}>Antwort prüfen</button>`;
@@ -178,6 +180,7 @@ function zeigeFrage() {
       <div class="rueckmeldung ${ok ? 'ok' : 'nein'}" role="status">
         <strong>${ok ? 'Richtig!' : 'Leider nicht richtig.'}</strong>
         <p>${esc(f.erklaerung)}</p>
+        ${quelle ? `<p class="klein-text leise">Steht in der Lektion „${esc(quelle.titel)}“.</p>` : ''}
       </div>
       <button type="button" class="knopf breit" data-aktion="naechste">${istLetzte ? 'Ergebnis anzeigen' : 'Nächste Frage →'}</button>`;
   }
@@ -208,6 +211,7 @@ function zeigeErgebnis() {
           <h3>${esc(f.frage)}</h3>
           <p><strong>Richtig:</strong> ${esc(f.antworten.find((a) => a.richtig).text)}</p>
           <p class="leise">${esc(f.erklaerung)}</p>
+          ${lektionZu(m, f) ? `<a href="#/modul/${m.id}/lektion/${f.lektion}">Nachlesen: ${esc(lektionZu(m, f).titel)} →</a>` : ''}
         </div>`).join('')}
     </section>` : '';
 

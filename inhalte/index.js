@@ -3,8 +3,10 @@
 
 import wanderschuhe from './wanderschuhe.js';
 import regenjacken from './regenjacken.js';
+import rucksaecke from './rucksaecke.js';
 
 export const alleModule = [
   wanderschuhe,
   regenjacken,
+  rucksaecke,
 ];

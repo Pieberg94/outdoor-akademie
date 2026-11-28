@@ -130,6 +130,7 @@ Eine Membran hält den Fuß bei Regen und nassem Gras trocken. Dafür ist der Sc
 
   quiz: [
     {
+      lektion: 'bedarf',
       frage: 'Womit beginnst du ein Beratungsgespräch zu Wanderschuhen am besten?',
       antworten: [
         'Mit Fragen zum geplanten Einsatz',
@@ -144,6 +145,7 @@ Eine Membran hält den Fuß bei Regen und nassem Gras trocken. Dafür ist der Sc
     {
       situation:
         'Eine Kundin plant eine sechstägige Alpenüberquerung, übernachtet auf Hütten und trägt etwa 9 kg Gepäck. Steigeisen braucht sie nicht.',
+      lektion: 'kategorien',
       frage: 'Welche Schuhkategorie passt am besten?',
       antworten: ['Kategorie B', 'Kategorie A', 'Kategorie C', 'Kategorie D'],
       richtig: 0,
@@ -151,6 +153,7 @@ Eine Membran hält den Fuß bei Regen und nassem Gras trocken. Dafür ist der Sc
         'Mehrtägiges Bergwandern mit Gepäck ist das typische Einsatzgebiet von Kategorie B. A bietet zu wenig Halt, C und D wären unnötig steif.',
     },
     {
+      lektion: 'passform',
       frage: 'Wie viel Platz sollte vor den Zehen sein?',
       antworten: [
         'Etwa eine Daumenbreite (rund 1 cm)',
@@ -162,6 +165,7 @@ Eine Membran hält den Fuß bei Regen und nassem Gras trocken. Dafür ist der Sc
       erklaerung: 'Bergab rutscht der Fuß nach vorn. Mit etwa einer Daumenbreite stoßen die Zehen nicht an.',
     },
     {
+      lektion: 'passform',
       frage: 'Warum ist eine Anprobe am Nachmittag sinnvoll?',
       antworten: [
         'Die Füße schwellen im Lauf des Tages an, ähnlich wie auf Tour',
@@ -174,6 +178,7 @@ Eine Membran hält den Fuß bei Regen und nassem Gras trocken. Dafür ist der Sc
     },
     {
       situation: 'Ein Kunde geht auf der Rampe bergab und sagt, dass er vorne anstößt.',
+      lektion: 'passform',
       frage: 'Was prüfst du zuerst?',
       antworten: [
         'Ob die Schnürung fest genug ist, danach die Länge',
@@ -188,6 +193,7 @@ Eine Membran hält den Fuß bei Regen und nassem Gras trocken. Dafür ist der Sc
     {
       situation:
         'Ein Kunde wandert im Sommer fast nur bei gutem Wetter und klagt über heiße, verschwitzte Füße in seinen alten Schuhen.',
+      lektion: 'material',
       frage: 'Was bietest du ihm sinnvollerweise an?',
       antworten: [
         'Auch Modelle ohne Membran zeigen',
@@ -200,6 +206,7 @@ Eine Membran hält den Fuß bei Regen und nassem Gras trocken. Dafür ist der Sc
         'Ohne Membran ist ein Schuh luftiger und trocknet schneller. Bei trockenem Sommerwetter ist das oft die angenehmere Wahl.',
     },
     {
+      lektion: 'material',
       frage: 'Wie sollten nasse Lederschuhe getrocknet werden?',
       antworten: [
         'Bei Raumtemperatur, mit Zeitungspapier und ohne Einlegesohle',

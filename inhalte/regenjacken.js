@@ -124,18 +124,21 @@ Die Branche stellt auf Imprägnierungen ohne PFC (PFAS) um, weil sich diese Stof
 
   quiz: [
     {
+      lektion: 'schichten',
       frage: 'Welches Shirt eignet sich am wenigsten als Basisschicht?',
       antworten: ['Baumwollshirt', 'Merinoshirt', 'Polyestershirt', 'Shirt aus Polypropylen'],
       richtig: 0,
       erklaerung: 'Baumwolle saugt Schweiß auf, trocknet langsam und kühlt dann aus.',
     },
     {
+      lektion: 'atmung',
       frage: 'Welche Jacke ist laut RET-Wert atmungsaktiver?',
       antworten: ['Die Jacke mit RET 5', 'Die Jacke mit RET 15', 'Beide gleich', 'Das lässt sich am RET-Wert nicht ablesen'],
       richtig: 0,
       erklaerung: 'Beim RET-Wert gilt: je niedriger, desto atmungsaktiver. RET 5 ist sehr gut, RET 15 nur befriedigend.',
     },
     {
+      lektion: 'wassersaeule',
       frage: 'Warum haben Outdoorjacken oft eine Wassersäule von 10.000 mm und mehr?',
       antworten: [
         'Rucksackgurte, Knien und Sitzen erzeugen viel mehr Druck als Regen allein',
@@ -149,6 +152,7 @@ Die Branche stellt auf Imprägnierungen ohne PFC (PFAS) um, weil sich diese Stof
     {
       situation:
         'Ein Kunde kommt mit seiner zwei Jahre alten Regenjacke: „Die ist undicht, innen bin ich immer nass.“ Gewaschen hat er sie noch nie.',
+      lektion: 'pflege',
       frage: 'Was ist die wahrscheinlichste Ursache?',
       antworten: [
         'Die Imprägnierung lässt nach, der Oberstoff saugt sich voll und Schweiß schlägt sich innen nieder',
@@ -162,18 +166,21 @@ Die Branche stellt auf Imprägnierungen ohne PFC (PFAS) um, weil sich diese Stof
     },
     {
       situation: 'Eine Kundin ist jedes Wochenende mit Rucksack unterwegs und möchte eine Jacke für viele Jahre.',
+      lektion: 'atmung',
       frage: 'Welche Bauweise passt am besten?',
       antworten: ['3-Lagen', '2,5-Lagen', '2-Lagen mit losem Futter', 'Softshell ohne Membran'],
       richtig: 0,
       erklaerung: '3-Lagen-Jacken sind am robustesten und halten häufigen Einsatz mit Rucksack am besten aus.',
     },
     {
+      lektion: 'pflege',
       frage: 'Was solltest du beim Waschen einer Membranjacke nicht verwenden?',
       antworten: ['Weichspüler', 'Spezialwaschmittel', 'Schonwaschgang', 'Mildes Flüssigwaschmittel'],
       richtig: 0,
       erklaerung: 'Weichspüler setzt sich im Gewebe ab und verschlechtert Imprägnierung und Atmungsaktivität.',
     },
     {
+      lektion: 'wassersaeule',
       frage: 'Was gehört neben der Wassersäule unbedingt zur Beratung über Regenjacken?',
       antworten: [
         'Getapte Nähte, Reißverschlüsse und Kapuze',

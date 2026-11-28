@@ -45,8 +45,10 @@ Es muss nichts installiert werden: kein Node.js, kein Python. Der Server ist ein
 | `inhalte/index.js` | Liste der Module und ihre Reihenfolge |
 | `inhalte/wanderschuhe.js` | Modul „Wanderschuhe beraten“ |
 | `inhalte/regenjacken.js` | Modul „Regenjacken und Schichtenprinzip“ |
+| `inhalte/rucksaecke.js` | Modul „Rucksäcke beraten“ |
 | `js/app.js` | Seiten, Navigation, Quiz |
 | `js/text.js` | Wandelt den Lektionstext in HTML um |
+| `js/bilder.js` | Grafiken für die Lektionen |
 | `js/fortschritt.js` | Speichert den Lernfortschritt im Browser |
 | `css/style.css` | Aussehen (Farben, Abstände, heller und dunkler Modus) |
 | `sw.js` | Offline-Modus (Service Worker) |
@@ -76,12 +78,28 @@ Normaler Absatz mit **fettem Wort**.
 > Merke: grüner Hinweiskasten
 > Achtung: gelber Warnkasten
 > Praxis: Kasten für Tipps aus dem Verkaufsalltag
+
+[bild: rucksack-teile]
+
+::: vergleich
+### Netzrücken
+Kurze Beschreibung
++ Vorteil (grüner Haken)
+- Nachteil (rotes Kreuz)
+Typisch: Zeile unten in der Karte
+### Kontaktrücken
+...
+:::
 ```
 
-Quizfragen sehen so aus. `richtig` ist die Nummer der richtigen Antwort, **gezählt ab 0**. Die Antworten werden im Quiz automatisch gemischt.
+- `[bild: name]` fügt eine Grafik aus `js/bilder.js` ein. Vorhanden: `rucksack-teile`, `beckenkamm`, `lastkontrollriemen`. Neue Grafiken zeichnet Claude.
+- `::: vergleich` zeigt Karten nebeneinander (auf dem Handy untereinander). Innerhalb des Blocks dürfen keine Leerzeilen stehen.
+
+Quizfragen sehen so aus. `richtig` ist die Nummer der richtigen Antwort, **gezählt ab 0**. Die Antworten werden im Quiz automatisch gemischt. `lektion` ist die `id` der Lektion, in der die Antwort steht. Sie wird nach der Antwort angezeigt und in der Auswertung verlinkt. Wichtig: Jede Quizfrage sollte sich mit der Lektion beantworten lassen.
 
 ```js
 {
+  lektion: 'packen',
   situation: 'Optional: eine Kundensituation',
   frage: 'Die Frage?',
   antworten: ['richtige Antwort', 'falsch', 'falsch', 'falsch'],
