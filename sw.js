@@ -5,7 +5,7 @@
 // Neue Dateien (z. B. ein neues Modul oder Bilder) hier in DATEIEN eintragen,
 // damit sie schon beim ersten Besuch offline verfügbar sind.
 
-const CACHE = 'outdoor-akademie-v10';
+const CACHE = 'outdoor-akademie-v11';
 const DATEIEN = [
   './',
   'index.html',
@@ -25,9 +25,12 @@ const DATEIEN = [
   'inhalte/baselayer.js',
   'inhalte/insektenschutz.js',
   'manifest.webmanifest',
-  'icons/icon.svg',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
+  'icons/icon.svg?v=2',
+  'icons/icon-192.png?v=2',
+  'icons/icon-512.png?v=2',
+  'icons/icon-maskable-192.png?v=2',
+  'icons/icon-maskable-512.png?v=2',
+  'icons/apple-touch-icon.png?v=2',
 ];
 
 self.addEventListener('install', (event) => {

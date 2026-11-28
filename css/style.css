@@ -5,16 +5,16 @@
   --flaeche-2: #faf9f6;
   --text: #1d2420;
   --leise: #5f6962;
-  --akzent: #2f6b4f;
+  --akzent: #1f6a4f;
   --akzent-text: #ffffff;
-  --akzent-schwach: #e4efe8;
+  --akzent-schwach: #e1efe7;
   --rand: #e2ded5;
-  --ok: #2e7a4d;
-  --ok-schwach: #e3f1e7;
-  --fehler: #b3412e;
-  --fehler-schwach: #f8e7e2;
-  --warn: #8a5a00;
-  --warn-schwach: #fbf2df;
+  --ok: #237a50;
+  --ok-schwach: #e0f1e7;
+  --fehler: #b42a3a;
+  --fehler-schwach: #f9e5e7;
+  --warn: #a8520f;
+  --warn-schwach: #fdeee2;
   --radius: 16px;
   --schatten: 0 1px 2px rgb(30 40 35 / 5%), 0 6px 20px rgb(30 40 35 / 6%);
   color-scheme: light;
@@ -27,16 +27,16 @@
     --flaeche-2: #1d2420;
     --text: #e8ece9;
     --leise: #a0aaa3;
-    --akzent: #7cc79f;
+    --akzent: #74c9a1;
     --akzent-text: #0e1712;
-    --akzent-schwach: #1f3227;
+    --akzent-schwach: #1b3428;
     --rand: #2a322d;
-    --ok: #7cc79f;
-    --ok-schwach: #1d3125;
-    --fehler: #ee8a76;
-    --fehler-schwach: #372220;
-    --warn: #e9b863;
-    --warn-schwach: #332a18;
+    --ok: #74c9a1;
+    --ok-schwach: #1b3326;
+    --fehler: #f08a8f;
+    --fehler-schwach: #3a2125;
+    --warn: #f39a50;
+    --warn-schwach: #3a2618;
     --schatten: 0 1px 2px rgb(0 0 0 / 30%);
     color-scheme: dark;
   }
@@ -47,16 +47,16 @@
   --flaeche-2: #1d2420;
   --text: #e8ece9;
   --leise: #a0aaa3;
-  --akzent: #7cc79f;
+  --akzent: #74c9a1;
   --akzent-text: #0e1712;
-  --akzent-schwach: #1f3227;
+  --akzent-schwach: #1b3428;
   --rand: #2a322d;
-  --ok: #7cc79f;
-  --ok-schwach: #1d3125;
-  --fehler: #ee8a76;
-  --fehler-schwach: #372220;
-  --warn: #e9b863;
-  --warn-schwach: #332a18;
+  --ok: #74c9a1;
+  --ok-schwach: #1b3326;
+  --fehler: #f08a8f;
+  --fehler-schwach: #3a2125;
+  --warn: #f39a50;
+  --warn-schwach: #3a2618;
   --schatten: 0 1px 2px rgb(0 0 0 / 30%);
   color-scheme: dark;
 }
@@ -522,7 +522,7 @@ tr:last-child td { border-bottom: 0; }
 .nachweis-daten .code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 1.05rem; letter-spacing: .08em; color: var(--akzent); }
 
 @media print {
-  :root { --bg: #fff; --flaeche: #fff; --text: #111; --leise: #444; --akzent: #2f6b4f; --akzent-schwach: #e4efe8; --rand: #ccc; --schatten: none; }
+  :root { --bg: #fff; --flaeche: #fff; --text: #111; --leise: #444; --akzent: #1f6a4f; --akzent-schwach: #e1efe7; --rand: #ccc; --schatten: none; }
   body { background: #fff; }
   .kopfleiste, .zurueck, .knopfreihe, .nachweis-hinweis { display: none !important; }
   main { padding: 0; max-width: none; }

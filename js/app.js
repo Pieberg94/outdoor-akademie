@@ -358,7 +358,7 @@ async function zeigeNachweis(m, nameAendern = false) {
   zeige(`
     <a class="zurueck" href="#/modul/${m.id}">← ${esc(m.titel)}</a>
     <article class="nachweis" aria-label="Schulungsnachweis">
-      <div class="nachweis-kopf"><img src="icons/icon.svg" alt="" width="28" height="28"> Outdoor-Akademie</div>
+      <div class="nachweis-kopf"><img src="icons/icon.svg?v=2" alt="" width="28" height="28"> Outdoor-Akademie</div>
       <p class="nachweis-label">Schulungsnachweis</p>
       <h1>${esc(name)}</h1>
       <p>hat das Modul</p>

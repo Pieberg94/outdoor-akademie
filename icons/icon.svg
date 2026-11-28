@@ -1,6 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#2f6b4f"/>
-  <circle cx="45" cy="19" r="5" fill="#f2c94c"/>
-  <path d="M8 50 L25 22 L33 34 L39 26 L56 50 Z" fill="#ffffff"/>
-  <path d="M25 22 L30.5 31 L27 29 L23 32 L21 28.5 Z" fill="#cfe3d7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Outdoor-Akademie</title>
+  <clipPath id="form"><rect width="512" height="512" rx="112"/></clipPath>
+  <g clip-path="url(#form)">
+    <rect width="512" height="512" fill="#194f3c"/>
+    <circle cx="338" cy="158" r="92" fill="#20604a"/>
+    <circle cx="338" cy="158" r="48" fill="#f28c3a"/>
+    <path d="M84 372 L190 206 L240 268 L304 168 L430 372 Z" fill="#b7d7c4"/>
+    <path d="M304 168 L430 372 L330 372 Z" fill="#8fbfa5"/>
+    <path d="M190 206 L240 268 L212 372 Z" fill="#8fbfa5"/>
+    <path d="M304 168 L332 209 L320 202 L310 214 L298 203 L285 198 Z" fill="#ffffff"/>
+    <path d="M190 206 L207 228 L198 224 L190 233 L180 228 L169 235 Z" fill="#ffffff"/>
+    <path d="M66 434 Q164 402 256 432 Q348 402 446 434 V446 Q348 414 256 444 Q164 414 66 446 Z" fill="#d6caae"/>
+    <path d="M66 366 Q164 334 256 364 V432 Q164 402 66 434 Z" fill="#fbf7ef"/>
+    <path d="M256 364 Q348 334 446 366 V434 Q348 402 256 432 Z" fill="#ece4d3"/>
+    <path d="M98 386 Q166 366 230 384 M98 406 Q166 386 230 404 M282 384 Q346 366 414 386 M282 404 Q346 386 414 406" fill="none" stroke="#cdbf9f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M256 362 V444" stroke="#194f3c" stroke-width="5"/>
+    <path d="M247 440 H265 V480 L256 471 L247 480 Z" fill="#f28c3a"/>
+  </g>
 </svg>

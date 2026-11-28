@@ -58,7 +58,7 @@ Es muss nichts installiert werden: kein Node.js, kein Python. Der Server ist ein
 | `js/nachweis.js` | Berechnet den Prüfcode für Schulungsnachweise |
 | `css/style.css` | Aussehen (Farben, Abstände, heller und dunkler Modus) |
 | `sw.js` | Offline-Modus (Service Worker) |
-| `manifest.webmanifest`, `icons/` | Installierbarkeit als App |
+| `manifest.webmanifest`, `icons/` | Installierbarkeit als App und Logo. `icons/icon.svg` ist das Logo (Buch und Berge), `icons/icon-vollflaeche.svg` die Vorlage für Android-Masken und iPhone. Die PNG-Dateien werden daraus erzeugt. Bei einem neuen Logo die Versionsnummer `?v=2` in `index.html`, `manifest.webmanifest`, `sw.js` und `js/app.js` erhöhen. |
 | `server.ps1` | Lokaler Webserver zum Testen |
 
 ## Inhalte bearbeiten
