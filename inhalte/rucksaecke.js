@@ -70,7 +70,7 @@ Viele Kunden meinen mit „Hüfte“ etwas anderes als wir. Mach deshalb klar, w
 ### Taille
 Schmalste Stelle des Rumpfes, oberhalb des Beckens. Hier ist nur weiches Gewebe, kein Knochen.
 - Hier rutscht der Hüftgurt nach unten.
-### Beckenkamm
+### Beckenkamm *
 Oberer Rand des Beckenknochens, seitlich direkt unter der Taille.
 + Genau hier sitzt der Hüftgurt.
 Typisch: „Stemmen Sie die Hände in die Seiten. Der harte Knochenrand unter Ihren Händen ist der Beckenkamm.“
@@ -164,10 +164,6 @@ Auch der beste Rucksack trägt sich schlecht, wenn er falsch gepackt ist.
 
 > Tipp: In schwierigem Gelände schwere Sachen etwas tiefer packen. Das senkt den Schwerpunkt und gibt mehr Gleichgewicht.
 
-## Wasserdicht?
-
-Die meisten Rucksäcke sind nicht wasserdicht. Nähte und Reißverschlüsse lassen bei Dauerregen Wasser durch. Eine Regenhülle und Packsäcke halten den Inhalt trocken.
-
 ## Pflege erklären
 
 - Nach der Tour ausleeren, Krümel und Sand ausschütteln.
@@ -176,6 +172,86 @@ Die meisten Rucksäcke sind nicht wasserdicht. Nähte und Reißverschlüsse lass
 - Reißverschlüsse sauber halten.
 
 > Praxis: Packsäcke, Regenhülle oder eine Trinkblase sind sinnvolle Ergänzungen, wenn sie zur geplanten Tour passen.
+`,
+    },
+    {
+      id: 'regenschutz',
+      titel: 'Warum Rucksäcke nicht wasserdicht sind',
+      minuten: 4,
+      text: `
+Diese Frage kommt im Laden oft: „Warum ist mein Wanderrucksack nicht wasserdicht? Meine Jacke ist es doch auch.“ Mit einer guten Antwort wird aus der Enttäuschung schnell Verständnis.
+
+## Die kurze Antwort für den Kunden
+
+> Praxis: „Ein Wanderrucksack hat viele Nähte, Reißverschlüsse und Öffnungen. Alles komplett abzudichten würde ihn schwerer, steifer und teurer machen, und dicht wäre er trotzdem nur, solange alle Öffnungen geschlossen sind. Deshalb ist der Stoff wasserabweisend, und für richtigen Regen gibt es Regenhülle und Packsäcke. Das ist leichter und zuverlässiger.“
+
+## Die Hintergründe
+
+- **Nähte:** Jeder Stich ist ein kleines Loch. Ein Rucksack hat viel mehr Nähte als eine Jacke, dazu Riemen, Schlaufen und Taschen, die alle angenäht sind.
+- **Reißverschlüsse und Öffnungen:** Deckel, Frontzugang, Seitentaschen und Bodenfach sind lauter Stellen, an denen Wasser eindringen kann.
+- **Tragesystem:** Rückenpolster, Netz und Schulterträger werden bei Regen nass. Das lässt sich kaum vermeiden.
+- **Gewicht und Komfort:** Verschweißte Nähte und dichte Rollverschlüsse machen einen Rucksack schwerer und steifer. Beim Tragen und Packen wäre das unbequemer.
+- **Beschichteter Stoff:** Der Stoff hält leichten Regen eine Zeit lang ab. Die Beschichtung lässt mit den Jahren aber nach.
+
+## Was du empfiehlst
+
+::: vergleich
+### Regenhülle
+Wird über den Rucksack gezogen. Bei vielen Modellen steckt sie schon im Bodenfach.
++ in Sekunden übergezogen
++ der Stoff bleibt trocken, der Rucksack wird nicht schwerer
+- Rücken und Träger bleiben ungeschützt
+- kann bei starkem Wind flattern
+Typisch: Schauer und Regen auf Tagestouren
+### Packsäcke
+Wasserdichte Beutel für Schlafsack, Kleidung und Elektronik im Inneren.
++ der Inhalt bleibt auch bei Dauerregen trocken
++ bringt Ordnung in den Rucksack
+- etwas Zusatzgewicht
+Typisch: mehrtägige Touren, Schlafsack und Elektronik
+:::
+
+> Tipp: Am sichersten ist beides zusammen: Regenhülle außen, Packsäcke innen. Den Schlafsack immer in einen wasserdichten Packsack packen.
+
+## Gibt es wasserdichte Rucksäcke?
+
+Ja, zum Beispiel mit Rollverschluss und verschweißten Nähten, etwa für Kanutouren oder Radreisen. Sie sind aber meist schlichter aufgebaut, mit weniger Fächern und einfacherem Tragesystem. Für Wanderungen und Trekking ist ein normaler Rucksack mit Regenhülle meist die bessere Wahl.
+`,
+    },
+    {
+      id: 'marken',
+      titel: 'Unsere Marken',
+      minuten: 3,
+      text: `
+Diese Marken führen wir. Jede davon können wir auf Kundenwunsch **unverbindlich in die Filiale bestellen**, auch wenn das passende Modell gerade nicht im Laden steht.
+
+::: marken
+### Wander- und Trekkingrucksäcke
+- Gregory
+- Osprey
+- Tatonka
+- Deuter
+- Lowe Alpine
+- Vaude
+- Ortovox
+- Tasmanian Tiger
+### Alltags- und Stadtrucksäcke
+- Patagonia
+- Deuter
+- Osprey
+- Vaude
+- Tatonka
+- Aevor
+- The North Face
+- Tasmanian Tiger
+- Gregory
+- Cabaia
+- Fjällräven
+:::
+
+## Nicht vorrätig? Unverbindlich bestellen
+
+Passt ein Modell, das gerade nicht im Laden ist, bestellst du es für den Kunden unverbindlich in die Filiale. Der Kunde probiert es dann in Ruhe an und entscheidet erst vor Ort.
 `,
     },
   ],
@@ -303,6 +379,47 @@ Die meisten Rucksäcke sind nicht wasserdicht. Nähte und Reißverschlüsse lass
       richtig: 0,
       erklaerung:
         'Beim Netzrücken entsteht Abstand zwischen Rücken und Rucksack, die Luft kann zirkulieren. Für Tagestouren mit wenig Gewicht ist das ideal.',
+    },
+    {
+      lektion: 'regenschutz',
+      situation: 'Eine Kundin fragt: „Warum ist ein Wanderrucksack eigentlich nicht wasserdicht?“',
+      frage: 'Welche Antwort ist am besten?',
+      antworten: [
+        'Viele Nähte, Reißverschlüsse und Öffnungen. Alles abzudichten würde ihn schwer, steif und teuer machen, deshalb gibt es Regenhülle und Packsäcke.',
+        'Weil die Hersteller am Material sparen.',
+        'Eigentlich sind alle Rucksäcke wasserdicht, nur dieses Modell nicht.',
+        'Weil man mit einem Rucksack nicht im Regen wandern sollte.',
+      ],
+      richtig: 0,
+      erklaerung:
+        'Nähte, Reißverschlüsse und Öffnungen lassen sich bei einem Rucksack kaum vollständig abdichten. Regenhülle und Packsäcke sind leichter und zuverlässiger.',
+    },
+    {
+      lektion: 'regenschutz',
+      frage: 'Wie bleibt der Inhalt bei Dauerregen am zuverlässigsten trocken?',
+      antworten: [
+        'Regenhülle außen und Packsäcke innen',
+        'Den Rucksack vorher imprägnieren, dann reicht das',
+        'Nur mit einer Regenhülle',
+        'Den Rucksack unter der Regenjacke tragen',
+      ],
+      richtig: 0,
+      erklaerung:
+        'Die Regenhülle hält den Großteil ab, Packsäcke schützen den Inhalt, falls doch Wasser eindringt. Den Schlafsack immer wasserdicht verpacken.',
+    },
+    {
+      lektion: 'marken',
+      situation: 'Ein Kunde möchte einen bestimmten Rucksack einer Marke, die wir führen. Das Modell ist aber gerade nicht im Laden.',
+      frage: 'Was bietest du an?',
+      antworten: [
+        'Das Modell unverbindlich in die Filiale bestellen',
+        'Ihm raten, es woanders online zu kaufen',
+        'Ihm irgendein anderes Modell verkaufen, das gerade da ist',
+        'Nichts, was nicht im Laden ist, können wir nicht anbieten',
+      ],
+      richtig: 0,
+      erklaerung:
+        'Alle Marken, die wir führen, können wir unverbindlich in die Filiale bestellen. Der Kunde probiert dann in Ruhe an und entscheidet vor Ort.',
     },
   ],
 };

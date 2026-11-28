@@ -50,7 +50,8 @@ function zeigeStart() {
     const s = staende[i];
     const quizInfo = s.bestanden
       ? '<span class="pill ok">Quiz bestanden</span>'
-      : s.besteQuote != null ? `<span class="pill">Quiz: ${prozent(s.besteQuote)}</span>` : '';
+      : s.besteQuote != null ? `<span class="pill">Quiz: ${prozent(s.besteQuote)}</span>`
+        : s.quizFrei ? '<span class="pill">Quiz frei</span>' : '<span class="pill leise-pill">🔒 Quiz</span>';
     return `
       <a class="karte" href="#/modul/${m.id}">
         <div class="karte-kopf">
@@ -109,31 +110,65 @@ function zeigeModul(m) {
     ${m.status ? '<p class="leise klein-text">Hinweis: Dieses Modul ist ein Entwurf und noch nicht fachlich geprüft.</p>' : ''}
     <h2>Lektionen</h2>
     <ol class="lektionen">${liste}</ol>
+    ${s.quizFrei ? `
     <div class="karte">
       <h2>Quiz</h2>
       <p class="leise">${m.quiz.length} Fragen · bestanden ab ${prozent(fortschritt.BESTEHEN_AB)}</p>
       <div class="meta" style="margin:0 0 14px">${quizStatus}</div>
       <a class="knopf breit" href="#/modul/${m.id}/quiz">${s.besteQuote != null ? 'Quiz wiederholen' : 'Quiz starten'}</a>
-    </div>
+    </div>` : gesperrtKarte(m, s)}
   `, m.titel);
+}
+
+function gesperrtKarte(m, s) {
+  const fehlt = s.benoetigt - s.gelesen;
+  const naechste = m.lektionen.find((l) => !s.istGelesen(l.id)) || m.lektionen[0];
+  return `
+    <div class="karte gesperrt">
+      <h2><span aria-hidden="true">🔒</span> Quiz noch gesperrt</h2>
+      <p class="leise">Das Quiz wird freigeschaltet, wenn du ${s.benoetigt} von ${s.lektionen} Lektionen gelesen hast.
+        Noch ${fehlt} ${fehlt === 1 ? 'Lektion' : 'Lektionen'}.</p>
+      ${balken(s.gelesen / s.benoetigt, 'Fortschritt bis zum Quiz')}
+      <a class="knopf breit" style="margin-top:16px" href="#/modul/${m.id}/lektion/${naechste.id}">Weiterlesen: ${esc(naechste.titel)}</a>
+    </div>`;
+}
+
+function zeigeGesperrt(m) {
+  zeige(`
+    <a class="zurueck" href="#/modul/${m.id}">← ${esc(m.titel)}</a>
+    <h1>Erst lesen, dann testen</h1>
+    ${gesperrtKarte(m, fortschritt.modulStand(m))}
+  `, `Quiz gesperrt: ${m.titel}`);
 }
 
 function zeigeLektion(m, i) {
   const l = m.lektionen[i];
+  const s = fortschritt.modulStand(m);
   const vorher = i > 0 ? `#/modul/${m.id}/lektion/${m.lektionen[i - 1].id}` : `#/modul/${m.id}`;
   const istLetzte = i === m.lektionen.length - 1;
-  const weiter = istLetzte ? `#/modul/${m.id}/quiz` : `#/modul/${m.id}/lektion/${m.lektionen[i + 1].id}`;
+  const quizDanachFrei = s.gelesen + (s.istGelesen(l.id) ? 0 : 1) >= s.benoetigt;
+
+  let weiter = `#/modul/${m.id}/lektion/${m.lektionen[i + 1]?.id}`;
+  let weiterText = 'Gelesen, weiter →';
+  if (istLetzte) {
+    weiter = quizDanachFrei ? `#/modul/${m.id}/quiz` : `#/modul/${m.id}`;
+    weiterText = quizDanachFrei ? 'Gelesen, zum Quiz →' : 'Gelesen, zur Übersicht →';
+  }
+
+  const segmente = m.lektionen.map((x, j) => {
+    const art = j === i ? 'aktuell' : s.istGelesen(x.id) ? 'gelesen' : '';
+    return `<span class="${art}"></span>`;
+  }).join('');
 
   zeige(`
     <a class="zurueck" href="#/modul/${m.id}">← ${esc(m.titel)}</a>
+    <div class="segmente" aria-hidden="true">${segmente}</div>
     <p class="leise klein-text">Lektion ${i + 1} von ${m.lektionen.length} · ${l.minuten} Min.</p>
     <h1>${esc(l.titel)}</h1>
     <article class="inhalt">${textZuHtml(l.text)}</article>
     <div class="knopfreihe">
       <a class="knopf zweit" href="${vorher}">← Zurück</a>
-      <a class="knopf" href="${weiter}" data-aktion="gelesen" data-modul="${m.id}" data-lektion="${l.id}">
-        ${istLetzte ? 'Gelesen, zum Quiz →' : 'Gelesen, weiter →'}
-      </a>
+      <a class="knopf" href="${weiter}" data-aktion="gelesen" data-modul="${m.id}" data-lektion="${l.id}">${weiterText}</a>
     </div>
   `, l.titel);
 }
@@ -282,7 +317,9 @@ function navigiere() {
   const m = teile[0] === 'modul' ? finde(teile[1]) : null;
 
   if (!m) return zeigeStart();
-  if (teile[2] === 'quiz') return starteQuiz(m);
+  if (teile[2] === 'quiz') {
+    return fortschritt.modulStand(m).quizFrei ? starteQuiz(m) : zeigeGesperrt(m);
+  }
   if (teile[2] === 'lektion') {
     const i = m.lektionen.findIndex((l) => l.id === teile[3]);
     if (i >= 0) return zeigeLektion(m, i);
@@ -304,6 +341,30 @@ const aktualisiereOnline = () => { offlineHinweis.hidden = navigator.onLine; };
 window.addEventListener('online', aktualisiereOnline);
 window.addEventListener('offline', aktualisiereOnline);
 aktualisiereOnline();
+
+// ---------- Farbschema (automatisch, hell, dunkel) ----------
+
+const THEMA_SCHLUESSEL = 'outdoor-akademie:thema';
+const themaKnopf = document.getElementById('thema');
+const themen = ['auto', 'light', 'dark'];
+const themaInfo = { auto: ['◐', 'automatisch'], light: ['☀', 'hell'], dark: ['☾', 'dunkel'] };
+let thema = document.documentElement.dataset.theme || 'auto';
+
+function setzeThema(neu) {
+  thema = neu;
+  if (neu === 'auto') delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = neu;
+  try {
+    if (neu === 'auto') localStorage.removeItem(THEMA_SCHLUESSEL);
+    else localStorage.setItem(THEMA_SCHLUESSEL, neu);
+  } catch { /* nicht speicherbar, gilt dann nur bis zum Neuladen */ }
+  const [symbol, name] = themaInfo[neu];
+  themaKnopf.textContent = symbol;
+  themaKnopf.title = `Farbschema: ${name}`;
+  themaKnopf.setAttribute('aria-label', `Farbschema: ${name}. Zum Wechseln tippen.`);
+}
+setzeThema(thema);
+themaKnopf.addEventListener('click', () => setzeThema(themen[(themen.indexOf(thema) + 1) % themen.length]));
 
 let installAnfrage = null;
 const installKnopf = document.getElementById('installieren');

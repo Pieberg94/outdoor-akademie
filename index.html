@@ -10,6 +10,12 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    try {
+      var t = localStorage.getItem('outdoor-akademie:thema');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <header class="kopfleiste">
@@ -19,6 +25,7 @@
     </a>
     <span id="offline" class="pill" hidden>Offline</span>
     <button id="installieren" class="knopf klein" type="button" hidden>Installieren</button>
+    <button id="thema" class="knopf-symbol" type="button" aria-label="Farbschema wechseln">◐</button>
   </header>
 
   <main id="app"></main>

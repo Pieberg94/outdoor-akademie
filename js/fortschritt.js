@@ -3,6 +3,7 @@
 
 const SCHLUESSEL = 'outdoor-akademie:fortschritt:v1';
 export const BESTEHEN_AB = 0.8; // 80 % richtige Antworten
+export const FREISCHALTEN_AB = 0.75; // Quiz ab 75 % gelesener Lektionen
 
 let stand = laden();
 
@@ -46,8 +47,11 @@ export function modulStand(modul) {
   const e = stand[modul.id] || { gelesen: [], besteQuote: null };
   const gelesen = modul.lektionen.filter((l) => e.gelesen.includes(l.id)).length;
   const bestanden = e.besteQuote != null && e.besteQuote >= BESTEHEN_AB;
+  const benoetigt = Math.ceil(modul.lektionen.length * FREISCHALTEN_AB);
   return {
     gelesen,
+    benoetigt,
+    quizFrei: gelesen >= benoetigt,
     lektionen: modul.lektionen.length,
     besteQuote: e.besteQuote,
     bestanden,

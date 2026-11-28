@@ -15,6 +15,12 @@
 //   - Nachteil                  rotes Kreuz
 //   Typisch: ...                Zeile unten in der Karte
 //   :::                       Ende des Vergleichs
+//   ### Titel *               (im Vergleich) Karte grün hervorheben
+//   ::: marken                Markenübersicht als Etiketten:
+//   ### Gruppe                  neue Gruppe
+//   - Marke                     Etikett
+//   - Marke *                   hervorgehobene Marke (★)
+//   :::
 
 import { bildHtml } from './bilder.js';
 
@@ -44,14 +50,48 @@ function hinweis(zeilen) {
   const treffer = inhalt.match(/^(Tipp|Merke|Achtung|Praxis):\s*/);
   const art = treffer ? treffer[1] : 'Merke';
   const rest = treffer ? inhalt.slice(treffer[0].length) : inhalt;
-  return `<aside class="hinweis ${art.toLowerCase()}"><strong>${art}</strong><p>${inline(rest)}</p></aside>`;
+  const symbol = { Tipp: '💡', Merke: '📌', Achtung: '⚠️', Praxis: '🧭' }[art];
+  return `<aside class="hinweis ${art.toLowerCase()}">
+    <strong><span aria-hidden="true">${symbol}</span> ${art}</strong><p>${inline(rest)}</p></aside>`;
+}
+
+function marken(inhalt) {
+  const gruppen = [];
+  for (const zeile of inhalt.split('\n').map((s) => s.trim()).filter(Boolean)) {
+    if (zeile.startsWith('### ')) {
+      gruppen.push({ titel: zeile.slice(4), text: [], namen: [] });
+      continue;
+    }
+    const g = gruppen[gruppen.length - 1];
+    if (!g) continue;
+    if (zeile.startsWith('- ')) {
+      const name = zeile.slice(2).trim();
+      const prio = name.endsWith('*');
+      g.namen.push({ name: name.replace(/\s*\*$/, ''), prio });
+    } else {
+      g.text.push(zeile);
+    }
+  }
+  const mitPrio = gruppen.some((g) => g.namen.some((n) => n.prio));
+  return `<div class="marken">${gruppen.map((g) => `
+    <section class="marken-gruppe">
+      <h3>${inline(g.titel)}</h3>
+      ${g.text.length ? `<p>${inline(g.text.join(' '))}</p>` : ''}
+      <ul class="etiketten">${g.namen.map((n) => n.prio
+        ? `<li class="etikett prio"><span aria-hidden="true">★</span> ${inline(n.name)}<span class="sr-only"> (hervorgehoben)</span></li>`
+        : `<li class="etikett">${inline(n.name)}</li>`).join('')}</ul>
+    </section>`).join('')}</div>
+    ${mitPrio ? '<p class="marken-legende"><span aria-hidden="true">★</span> = hervorgehoben</p>' : ''}`;
 }
 
 function vergleich(inhalt) {
   const karten = [];
   for (const zeile of inhalt.split('\n').map((s) => s.trim()).filter(Boolean)) {
     if (zeile.startsWith('### ')) {
-      karten.push({ titel: zeile.slice(4), text: [], pro: [], contra: [], typisch: '' });
+      const titel = zeile.slice(4).trim();
+      karten.push({
+        titel: titel.replace(/\s*\*$/, ''), hervor: titel.endsWith('*'), text: [], pro: [], contra: [], typisch: '',
+      });
       continue;
     }
     const k = karten[karten.length - 1];
@@ -62,7 +102,7 @@ function vergleich(inhalt) {
     else k.text.push(zeile);
   }
   return `<div class="vergleich">${karten.map((k) => `
-    <section class="vergleich-karte">
+    <section class="vergleich-karte${k.hervor ? ' hervorgehoben' : ''}">
       <h3>${inline(k.titel)}</h3>
       ${k.text.length ? `<p>${inline(k.text.join(' '))}</p>` : ''}
       <ul>
@@ -76,8 +116,8 @@ function vergleich(inhalt) {
 export function textZuHtml(text) {
   // Vergleichsblöcke zuerst herauslösen, weil sie Zeilenumbrüche enthalten.
   const fertig = [];
-  const vorbereitet = text.replace(/^:::[ \t]*vergleich[ \t]*\n([\s\S]*?)\n:::[ \t]*$/gm, (_, inhalt) => {
-    fertig.push(vergleich(inhalt));
+  const vorbereitet = text.replace(/^:::[ \t]*(vergleich|marken)[ \t]*\n([\s\S]*?)\n:::[ \t]*$/gm, (_, art, inhalt) => {
+    fertig.push(art === 'marken' ? marken(inhalt) : vergleich(inhalt));
     return `\n\n%%BLOCK${fertig.length - 1}%%\n\n`;
   });
 

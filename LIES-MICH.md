@@ -93,7 +93,10 @@ Typisch: Zeile unten in der Karte
 ```
 
 - `[bild: name]` fügt eine Grafik aus `js/bilder.js` ein. Vorhanden: `rucksack-teile`, `beckenkamm`, `lastkontrollriemen`. Neue Grafiken zeichnet Claude.
-- `::: vergleich` zeigt Karten nebeneinander (auf dem Handy untereinander). Innerhalb des Blocks dürfen keine Leerzeilen stehen.
+- `::: vergleich` zeigt Karten nebeneinander (auf dem Handy untereinander). Innerhalb des Blocks dürfen keine Leerzeilen stehen. Ein `*` am Ende des Titels (`### Beckenkamm *`) hebt die Karte grün hervor.
+- `::: marken` zeigt Marken als Etiketten. Jede Gruppe beginnt mit `### Titel`, jede Marke steht in einer Zeile mit `- `. Ein `*` am Ende (`- Marke *`) hebt eine Marke mit ★ hervor.
+
+Ein Modul darf beliebig viele Lektionen haben.
 
 Quizfragen sehen so aus. `richtig` ist die Nummer der richtigen Antwort, **gezählt ab 0**. Die Antworten werden im Quiz automatisch gemischt. `lektion` ist die `id` der Lektion, in der die Antwort steht. Sie wird nach der Antwort angezeigt und in der Auswertung verlinkt. Wichtig: Jede Quizfrage sollte sich mit der Lektion beantworten lassen.
 
@@ -121,7 +124,11 @@ Oder einfach Claude fragen: „Leg ein Modul zu Rucksäcken an.“
 
 ## Bestehen
 
-Ein Quiz gilt ab 80 % als bestanden. Den Wert änderst du in `js/fortschritt.js` (`BESTEHEN_AB`).
+Ein Quiz wird erst freigeschaltet, wenn mindestens 75 % der Lektionen eines Moduls gelesen sind (aufgerundet, z. B. 3 von 4 oder 5 von 6). Es gilt ab 80 % richtigen Antworten als bestanden. Beide Werte stehen in `js/fortschritt.js` (`FREISCHALTEN_AB`, `BESTEHEN_AB`).
+
+## Farbschema
+
+Oben rechts wechselt der Knopf zwischen automatisch (◐, wie das Gerät), hell (☀) und dunkel (☾). Die Wahl wird auf dem Gerät gespeichert.
 
 ## Wichtig für den Einsatz bei der Arbeit
 
