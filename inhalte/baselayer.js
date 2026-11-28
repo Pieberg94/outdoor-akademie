@@ -1,0 +1,314 @@
+// Modul: Base Layer und Merinokleidung
+// ENTWURF – fachlich noch zu prüfen.
+// Aufbau wie in wanderschuhe.js beschrieben.
+
+export default {
+  id: 'baselayer',
+  titel: 'Base Layer und Merino',
+  kurz: 'Aufgabe der Basisschicht, Merino oder Synthetik, Grammatur und Pflege',
+  symbol: '🐑',
+  status: 'Entwurf',
+  beschreibung:
+    'Die Schicht direkt auf der Haut entscheidet, ob man trocken und warm bleibt. So erklärst du Merino, Synthetik und Mischgewebe und findest das passende Gewicht.',
+
+  lektionen: [
+    {
+      id: 'aufgabe',
+      titel: 'Was eine Basisschicht leisten muss',
+      minuten: 4,
+      text: `
+Die Basisschicht (englisch **Base Layer**) liegt direkt auf der Haut. Ihre wichtigste Aufgabe: **Schweiß von der Haut wegleiten**, damit man nicht nass wird und auskühlt. Darüber kommen Isolationsschicht und Wetterschutz.
+
+## Eng anliegend
+
+Eine Basisschicht sitzt **eng**, aber ohne einzuengen. Nur wenn der Stoff Hautkontakt hat, kann er Feuchtigkeit aufnehmen und weitertransportieren. Ein weites Shirt lässt Schweiß auf der Haut stehen.
+
+## Die Materialien
+
+::: vergleich
+### Merino
+Feine Wolle vom Merinoschaf.
++ wärmt auch feucht noch
++ nimmt kaum Geruch an
++ angenehm weich auf der Haut
+- trocknet langsamer, weniger robust
+- teurer
+Typisch: mehrtägige Touren, Reisen, Kälte
+### Synthetik
+Kunstfasern wie Polyester oder Polypropylen.
++ trocknet sehr schnell
++ robust und günstig
+- nimmt schneller Geruch an
+Typisch: schweißtreibender Sport, kurze Touren
+### Mischgewebe
+Merino mit Kunstfaser kombiniert, zum Beispiel Polyamid.
++ haltbarer als reines Merino
++ trocknet schneller
+- etwas weniger Geruchsschutz als reines Merino
+Typisch: Allround, viel Reibung durch Rucksack
+:::
+
+> Achtung: Baumwolle ist als Basisschicht ungeeignet. Sie saugt sich voll, trocknet langsam und kühlt aus.
+`,
+    },
+    {
+      id: 'merino',
+      titel: 'Merino im Detail',
+      minuten: 5,
+      text: `
+## Warum Merino nicht kratzt
+
+Normale Schafwolle kratzt, weil die Fasern dick sind. Merinofasern sind deutlich feiner. Gemessen wird die Faserdicke in **Mikron (µm)**.
+
+| Faserdicke | Gefühl auf der Haut |
+|---|---|
+| unter etwa 20 µm | weich, kratzt kaum, gut direkt auf der Haut |
+| etwa 20 bis 24 µm | meist angenehm, empfindliche Haut spürt es |
+| über etwa 25 µm | kratzt, eher für Pullover und Socken |
+
+> Praxis: Sagt ein Kunde „Wolle kratzt bei mir“, lass ihn ein feines Merinoshirt anfassen. Viele sind überrascht, wie weich es ist.
+
+## Was Merino besonders macht
+
+- **Geruch:** Merino nimmt Schweißgeruch kaum an. Man kann es mehrere Tage tragen. Das ist ideal für Reisen und Touren mit wenig Gepäck.
+- **Feuchtigkeit:** Merino nimmt viel Feuchtigkeit auf, ohne sich nass anzufühlen, und **wärmt auch feucht** noch.
+- **Temperatur:** Es wärmt bei Kälte und fühlt sich bei Wärme trotzdem angenehm an.
+
+## Die Schwachstelle
+
+Reines Merino ist **weniger robust**. Wo Rucksackträger oder Hüftgurt reiben, können mit der Zeit dünne Stellen und Löcher entstehen. Mischgewebe mit Polyamid halten deutlich länger.
+
+> Merke: Für viel Rucksack-Reibung lieber ein Mischgewebe empfehlen. Wer den besten Geruchsschutz will, nimmt reines Merino.
+`,
+    },
+    {
+      id: 'grammatur',
+      titel: 'Grammatur und Einsatz',
+      minuten: 4,
+      text: `
+Die **Grammatur** gibt an, wie viel ein Quadratmeter Stoff wiegt, in **Gramm pro Quadratmeter (g/m²)**. Je höher die Zahl, desto dicker und wärmer der Stoff.
+
+[bild: grammatur]
+
+| Grammatur | Einsatz |
+|---|---|
+| etwa 120 bis 160 g/m² | Sommer, schweißtreibende Touren, Reisen |
+| etwa 160 bis 210 g/m² | ganzjährig, Übergangszeit |
+| ab etwa 210 g/m² | Winter, Skitouren, Kälte |
+
+## Das Sortiment
+
+- **T-Shirts und Tops:** im Sommer oder als erste Schicht unter dem Fleece.
+- **Langarmshirts:** die klassische Basisschicht für kühle Tage.
+- **Lange Unterhosen:** im Winter und beim Zelten in kalten Nächten.
+- **Socken:** Merinosocken halten warm, riechen kaum und polstern.
+- **Mützen und Schlauchtücher:** leicht und vielseitig.
+
+> Tipp: Ein Merinoshirt ist auch ein guter Schlafanzug für kalte Zeltnächte. Trocken und sauber hält es im Schlafsack warm.
+`,
+    },
+    {
+      id: 'pflege',
+      titel: 'Pflege und Herkunft',
+      minuten: 4,
+      text: `
+## Merino richtig pflegen
+
+- **Oft reicht Lüften.** Merino muss viel seltener gewaschen werden als Synthetik.
+- **Waschen:** im Wollprogramm oder von Hand, höchstens 30 °C, mit **Wollwaschmittel**.
+- **Kein Weichspüler**, kein Bleichmittel.
+- **Nicht in den Trockner**, außer das Pflegeetikett erlaubt es. Wolle kann sonst verfilzen und einlaufen.
+- **Liegend trocknen**, damit sich das Shirt nicht verzieht.
+- **Motten:** sauber und trocken lagern. Lavendel oder Zedernholz im Schrank helfen.
+
+> Merke: Immer das Pflegeetikett beachten. Mischgewebe sind meist etwas unkomplizierter als reines Merino.
+
+## Herkunft: mulesingfrei
+
+**Mulesing** ist eine schmerzhafte Praxis, bei der Schafen Hautstücke am Hinterteil entfernt werden, um Fliegenbefall vorzubeugen. Viele Hersteller verwenden ausschließlich **mulesingfreie** Wolle. Zertifikate wie der **Responsible Wool Standard (RWS)** stehen für Tierwohl und kontrollierte Herkunft.
+
+> Praxis: Viele Kunden fragen inzwischen nach Tierwohl. Wenn du weißt, ob ein Produkt mulesingfrei ist, schafft das Vertrauen.
+`,
+    },
+  ],
+
+  quiz: [
+    {
+      lektion: 'aufgabe',
+      frage: 'Was ist die wichtigste Aufgabe einer Basisschicht?',
+      antworten: ['Schweiß von der Haut wegleiten', 'Regen abhalten', 'Vor Wind schützen', 'Möglichst locker sitzen'],
+      richtig: 0,
+      erklaerung: 'Die Basisschicht leitet Feuchtigkeit weg, damit man trocken bleibt und nicht auskühlt.',
+    },
+    {
+      lektion: 'aufgabe',
+      frage: 'Warum sollte eine Basisschicht eng anliegen?',
+      antworten: [
+        'Nur mit Hautkontakt kann sie Feuchtigkeit aufnehmen und weiterleiten',
+        'Damit sie unter der Jacke besser aussieht',
+        'Weil eng geschnittene Shirts billiger sind',
+        'Damit sie schneller trocknet, wenn man sie auszieht',
+      ],
+      richtig: 0,
+      erklaerung: 'Ein weites Shirt lässt den Schweiß auf der Haut stehen. Erst der Hautkontakt sorgt für den Feuchtigkeitstransport.',
+    },
+    {
+      lektion: 'aufgabe',
+      frage: 'Warum ist ein Baumwollshirt als Basisschicht ungeeignet?',
+      antworten: [
+        'Es saugt sich voll, trocknet langsam und kühlt aus',
+        'Es ist zu warm',
+        'Es ist zu leicht',
+        'Baumwolle ist eine gute Basisschicht',
+      ],
+      richtig: 0,
+      erklaerung: 'Nasse Baumwolle bleibt lange nass und entzieht dem Körper Wärme.',
+    },
+    {
+      lektion: 'aufgabe',
+      frage: 'Was ist der Vorteil von Synthetik gegenüber Merino?',
+      antworten: [
+        'Trocknet schneller, ist robuster und günstiger',
+        'Riecht weniger',
+        'Wärmt nass besser',
+        'Kratzt weniger',
+      ],
+      richtig: 0,
+      erklaerung: 'Synthetik trocknet sehr schnell und ist robust und günstig, nimmt aber schneller Geruch an.',
+    },
+    {
+      lektion: 'merino',
+      frage: 'Woran liegt es, ob Wolle kratzt?',
+      antworten: [
+        'An der Faserdicke: je feiner, desto weniger kratzt sie',
+        'An der Farbe',
+        'Am Gewicht des Shirts',
+        'Ob sie gewaschen wurde',
+      ],
+      richtig: 0,
+      erklaerung: 'Gemessen wird in Mikron. Unter etwa 20 µm kratzt Merino kaum.',
+    },
+    {
+      lektion: 'merino',
+      situation: 'Eine Kundin sagt: „Wolle kratzt bei mir immer, das ist nichts für mich.“',
+      frage: 'Wie reagierst du?',
+      antworten: [
+        'Ein feines Merinoshirt unter etwa 20 µm zum Anfassen geben',
+        'Ihr sofort ein Baumwollshirt empfehlen',
+        'Ihr einen dicken Wollpullover zeigen',
+        'Sagen, dass man sich an das Kratzen gewöhnt',
+      ],
+      richtig: 0,
+      erklaerung: 'Feines Merino ist viel weicher als normale Schafwolle. Selbst anfassen überzeugt meist am besten.',
+    },
+    {
+      lektion: 'merino',
+      situation: 'Ein Kunde reist drei Wochen mit Handgepäck und kann unterwegs kaum waschen.',
+      frage: 'Welches Material empfiehlst du für die Shirts?',
+      antworten: ['Merino', 'Baumwolle', 'Reines Polyester', 'Leinen'],
+      richtig: 0,
+      erklaerung: 'Merino nimmt kaum Geruch an und lässt sich mehrere Tage tragen. Ideal für Reisen mit wenig Gepäck.',
+    },
+    {
+      lektion: 'merino',
+      frage: 'Was passiert mit Merino, wenn es feucht wird?',
+      antworten: [
+        'Es wärmt trotzdem noch',
+        'Es wird eiskalt',
+        'Es löst sich auf',
+        'Es wird wasserdicht',
+      ],
+      richtig: 0,
+      erklaerung: 'Merino nimmt viel Feuchtigkeit auf, ohne sich nass anzufühlen, und wärmt auch feucht.',
+    },
+    {
+      lektion: 'merino',
+      situation: 'Ein Kunde trägt beim Trekking einen schweren Rucksack. Sein reines Merinoshirt hat an den Schultern dünne Stellen bekommen.',
+      frage: 'Was empfiehlst du ihm beim nächsten Kauf?',
+      antworten: [
+        'Ein Mischgewebe aus Merino und Polyamid, das ist haltbarer',
+        'Ein noch feineres reines Merino',
+        'Ein Baumwollshirt',
+        'Das Shirt nur noch ohne Rucksack zu tragen',
+      ],
+      richtig: 0,
+      erklaerung: 'Reines Merino ist weniger robust. Mischgewebe mit Polyamid halten der Reibung von Rucksackträgern deutlich besser stand.',
+    },
+    {
+      lektion: 'grammatur',
+      frage: 'Was gibt die Grammatur (g/m²) bei Merino an?',
+      antworten: [
+        'Wie viel ein Quadratmeter Stoff wiegt: je höher, desto dicker und wärmer',
+        'Wie fein die Fasern sind',
+        'Wie viel das ganze Shirt wiegt',
+        'Wie oft man es waschen kann',
+      ],
+      richtig: 0,
+      erklaerung: 'Die Faserfeinheit misst man in Mikron. Die Grammatur sagt etwas über Dicke und Wärme des Stoffs.',
+    },
+    {
+      lektion: 'grammatur',
+      situation: 'Eine Kundin sucht eine Basisschicht für Skitouren im Januar.',
+      frage: 'Welche Grammatur passt?',
+      antworten: ['Ab etwa 210 g/m²', 'Etwa 120 g/m²', 'Etwa 150 g/m²', 'Die Grammatur spielt keine Rolle'],
+      richtig: 0,
+      erklaerung: 'Für Winter und Kälte eignen sich dickere Stoffe ab etwa 210 g/m².',
+    },
+    {
+      lektion: 'grammatur',
+      situation: 'Ein Kunde wandert im Hochsommer und schwitzt stark.',
+      frage: 'Welche Grammatur empfiehlst du für ein Merinoshirt?',
+      antworten: ['Etwa 120 bis 160 g/m²', 'Ab 250 g/m²', 'Ab 210 g/m²', 'Egal, Hauptsache Merino'],
+      richtig: 0,
+      erklaerung: 'Leichte Stoffe um 120 bis 160 g/m² sind im Sommer angenehm und trocknen schneller.',
+    },
+    {
+      lektion: 'pflege',
+      frage: 'Wie wäscht man Merino richtig?',
+      antworten: [
+        'Wollprogramm oder Handwäsche, höchstens 30 °C, mit Wollwaschmittel und ohne Weichspüler',
+        'Kochwäsche mit Weichspüler',
+        '60 °C und danach in den Trockner',
+        'Mit Bleichmittel gegen Geruch',
+      ],
+      richtig: 0,
+      erklaerung: 'Merino ist empfindlich. Schonend waschen, Wollwaschmittel nehmen und auf Weichspüler verzichten.',
+    },
+    {
+      lektion: 'pflege',
+      frage: 'Wie trocknet man ein Merinoshirt am besten?',
+      antworten: [
+        'Liegend an der Luft',
+        'Im Trockner auf heißer Stufe',
+        'Auf der Heizung',
+        'Nass auf einen Bügel gehängt in die Sonne',
+      ],
+      richtig: 0,
+      erklaerung: 'Im Trockner kann Wolle verfilzen und einlaufen. Liegend trocknen verhindert, dass sich das Shirt verzieht.',
+    },
+    {
+      lektion: 'pflege',
+      frage: 'Was bedeutet „mulesingfrei“?',
+      antworten: [
+        'Die Wolle stammt von Schafen, bei denen keine schmerzhafte Hautentfernung am Hinterteil gemacht wurde',
+        'Die Wolle ist besonders fein',
+        'Die Wolle wurde ohne Wasser gewaschen',
+        'Die Wolle ist zu 100 % recycelt',
+      ],
+      richtig: 0,
+      erklaerung: 'Mulesing ist eine schmerzhafte Praxis gegen Fliegenbefall. Mulesingfreie Wolle und Zertifikate wie RWS stehen für mehr Tierwohl.',
+    },
+    {
+      lektion: 'pflege',
+      frage: 'Muss man Merino nach jedem Tragen waschen?',
+      antworten: [
+        'Nein, oft reicht Lüften',
+        'Ja, immer sofort',
+        'Ja, sonst wird es kaputt',
+        'Merino darf man nie waschen',
+      ],
+      richtig: 0,
+      erklaerung: 'Weil Merino kaum Geruch annimmt, reicht häufig Lüften. Das schont die Fasern.',
+    },
+  ],
+};

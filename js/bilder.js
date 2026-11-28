@@ -263,6 +263,28 @@ const bilder = {
 </svg>`,
   },
 
+  grammatur: {
+    titel: 'Grobe Orientierung: Stoffgewicht (Grammatur) von Merino-Basisschichten und wofür es passt.',
+    svg: `
+<svg class="mittel" viewBox="0 0 360 112" role="img" aria-label="Grammatur-Skala: etwa 120 bis 160 Gramm pro Quadratmeter für Sommer und schweißtreibende Touren, 160 bis 210 für das ganze Jahr, ab etwa 210 für Winter und Kälte">
+  <rect class="zone-gelb" x="51.5" y="30" width="63" height="30" rx="6"/>
+  <rect class="zone-gelb" x="100" y="30" width="14.5" height="30"/>
+  <rect class="zone-gruen" x="114.5" y="30" width="78.5" height="30"/>
+  <rect class="zone-blau" x="193" y="30" width="142" height="30" rx="6"/>
+  <rect class="zone-blau" x="193" y="30" width="14" height="30"/>
+  <text class="beschriftung" x="83" y="50">Sommer</text>
+  <text class="beschriftung" x="154" y="50">Ganzjahr</text>
+  <text class="beschriftung" x="264" y="50">Winter</text>
+  <path class="achse" d="M20 70 H335"/>
+  <text class="beschriftung duenn" x="20" y="90">100</text>
+  <text class="beschriftung duenn" x="98.75" y="90">150</text>
+  <text class="beschriftung duenn" x="177.5" y="90">200</text>
+  <text class="beschriftung duenn" x="256.25" y="90">250</text>
+  <text class="beschriftung duenn" x="335" y="90">300</text>
+  <text class="beschriftung duenn" x="178" y="108">Gramm pro Quadratmeter (g/m²)</text>
+</svg>`,
+  },
+
   'sohlen-biegung': {
     titel: 'Wie stark sich die Sohle im Vorfuß biegen lässt',
     svg: `

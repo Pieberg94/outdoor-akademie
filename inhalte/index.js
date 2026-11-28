@@ -8,10 +8,14 @@ import rucksaecke from './rucksaecke.js';
 import schlafsaecke from './schlafsaecke.js';
 import schlafmatten from './schlafmatten.js';
 import kocher from './kocher.js';
+import baselayer from './baselayer.js';
+import insektenschutz from './insektenschutz.js';
 
 export const alleModule = [
   wanderschuhe,
   regenjacken,
+  baselayer,
+  insektenschutz,
   rucksaecke,
   schlafsaecke,
   schlafmatten,
