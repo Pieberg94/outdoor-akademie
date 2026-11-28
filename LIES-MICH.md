@@ -1,0 +1,91 @@
+# Outdoor-Akademie
+
+Schulungs-App für die Fachberatung im Outdoor-Handel. Läuft im Browser auf PC und Smartphone, lässt sich wie eine App installieren und funktioniert offline.
+
+Stand: 2026-11-28 – erster Prototyp mit zwei Modulen (Inhalte sind ein **Entwurf** und noch nicht fachlich geprüft).
+
+## Starten
+
+1. PowerShell in diesem Ordner öffnen.
+2. Server starten:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File server.ps1
+   ```
+3. Im Browser öffnen: <http://localhost:8080/>
+4. Beenden mit `Strg+C`.
+
+Es muss nichts installiert werden: kein Node.js, kein Python. Der Server ist ein kleines PowerShell-Skript.
+
+## Was wo liegt
+
+| Datei / Ordner | Inhalt |
+|---|---|
+| `inhalte/` | **Die Lerninhalte.** Hier arbeitest du am meisten. |
+| `inhalte/index.js` | Liste der Module und ihre Reihenfolge |
+| `inhalte/wanderschuhe.js` | Modul „Wanderschuhe beraten“ |
+| `inhalte/regenjacken.js` | Modul „Regenjacken und Schichtenprinzip“ |
+| `js/app.js` | Seiten, Navigation, Quiz |
+| `js/text.js` | Wandelt den Lektionstext in HTML um |
+| `js/fortschritt.js` | Speichert den Lernfortschritt im Browser |
+| `css/style.css` | Aussehen (Farben, Abstände, heller und dunkler Modus) |
+| `sw.js` | Offline-Modus (Service Worker) |
+| `manifest.webmanifest`, `icons/` | Installierbarkeit als App |
+| `server.ps1` | Lokaler Webserver zum Testen |
+
+## Inhalte bearbeiten
+
+Öffne eine Moduldatei in `inhalte/`. Jede Lektion hat einen `text` zwischen zwei Backticks (`` ` ``). Darin gilt, immer mit **einer Leerzeile zwischen den Blöcken**:
+
+```
+## Zwischenüberschrift
+
+Normaler Absatz mit **fettem Wort**.
+
+- Aufzählung
+- noch ein Punkt
+
+1. Schritt eins
+2. Schritt zwei
+
+| Spalte 1 | Spalte 2 |
+|---|---|
+| Wert | Wert |
+
+> Tipp: grüner Hinweiskasten
+> Merke: grüner Hinweiskasten
+> Achtung: gelber Warnkasten
+> Praxis: Kasten für Tipps aus dem Verkaufsalltag
+```
+
+Quizfragen sehen so aus. `richtig` ist die Nummer der richtigen Antwort, **gezählt ab 0**. Die Antworten werden im Quiz automatisch gemischt.
+
+```js
+{
+  situation: 'Optional: eine Kundensituation',
+  frage: 'Die Frage?',
+  antworten: ['richtige Antwort', 'falsch', 'falsch', 'falsch'],
+  richtig: 0,
+  erklaerung: 'Warum das richtig ist.',
+},
+```
+
+Nach dem Speichern die Seite im Browser neu laden.
+
+## Neues Modul anlegen
+
+1. `inhalte/wanderschuhe.js` kopieren und umbenennen, z. B. `inhalte/rucksaecke.js`.
+2. `id`, `titel`, Lektionen und Quiz anpassen. Die `id` muss eindeutig sein und darf keine Leerzeichen enthalten.
+3. In `inhalte/index.js` importieren und in die Liste eintragen.
+4. Den Dateinamen in `sw.js` bei `DATEIEN` ergänzen (für den Offline-Modus).
+
+Oder einfach Claude fragen: „Leg ein Modul zu Rucksäcken an.“
+
+## Bestehen
+
+Ein Quiz gilt ab 80 % als bestanden. Den Wert änderst du in `js/fortschritt.js` (`BESTEHEN_AB`).
+
+## Wichtig für den Einsatz bei der Arbeit
+
+- Der Lernfortschritt liegt nur im Browser des jeweiligen Geräts. Es gibt keine Konten und keinen Server, der Daten sammelt.
+- Aufs Handy kommt die App erst, wenn sie im Internet liegt (z. B. GitHub Pages oder Netlify). Vorher klären: Darf der Inhalt öffentlich sein? Interne Infos wie Preise, Lieferanten oder Herstellerunterlagen nicht ohne Erlaubnis einbauen.
+- Vor dem Einsatz mit Kollegen: Inhalte fachlich prüfen lassen und mit der Chefin oder dem Chef absprechen.

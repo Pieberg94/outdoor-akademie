@@ -1,0 +1,62 @@
+// Speichert den Lernfortschritt im Browser (localStorage).
+// Jedes Gerät hat seinen eigenen Fortschritt. Ein Server ist dafür nicht nötig.
+
+const SCHLUESSEL = 'outdoor-akademie:fortschritt:v1';
+export const BESTEHEN_AB = 0.8; // 80 % richtige Antworten
+
+let stand = laden();
+
+function laden() {
+  try {
+    const roh = localStorage.getItem(SCHLUESSEL);
+    return roh ? JSON.parse(roh) : {};
+  } catch {
+    return {};
+  }
+}
+
+function sichern() {
+  try {
+    localStorage.setItem(SCHLUESSEL, JSON.stringify(stand));
+  } catch {
+    // Speichern nicht möglich (z. B. privates Fenster): App läuft trotzdem weiter.
+  }
+}
+
+function eintrag(modulId) {
+  if (!stand[modulId]) stand[modulId] = { gelesen: [], besteQuote: null };
+  return stand[modulId];
+}
+
+export function alsGelesen(modulId, lektionId) {
+  const e = eintrag(modulId);
+  if (!e.gelesen.includes(lektionId)) {
+    e.gelesen.push(lektionId);
+    sichern();
+  }
+}
+
+export function quizErgebnis(modulId, quote) {
+  const e = eintrag(modulId);
+  if (e.besteQuote == null || quote > e.besteQuote) e.besteQuote = quote;
+  sichern();
+}
+
+export function modulStand(modul) {
+  const e = stand[modul.id] || { gelesen: [], besteQuote: null };
+  const gelesen = modul.lektionen.filter((l) => e.gelesen.includes(l.id)).length;
+  const bestanden = e.besteQuote != null && e.besteQuote >= BESTEHEN_AB;
+  return {
+    gelesen,
+    lektionen: modul.lektionen.length,
+    besteQuote: e.besteQuote,
+    bestanden,
+    anteil: (gelesen + (bestanden ? 1 : 0)) / (modul.lektionen.length + 1),
+    istGelesen: (lektionId) => e.gelesen.includes(lektionId),
+  };
+}
+
+export function zuruecksetzen() {
+  stand = {};
+  sichern();
+}

@@ -1,0 +1,14 @@
+# Nicht ins öffentliche Repository hochladen
+
+# Private Dokumente (z. B. Analysen zum Arbeitgeber)
+*.pdf
+*.docx
+*.xlsx
+
+# Lokale Einstellungen von Claude und Editoren
+.claude/
+.vscode/
+
+# Systemdateien
+Thumbs.db
+desktop.ini

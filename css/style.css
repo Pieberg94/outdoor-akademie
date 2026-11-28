@@ -1,0 +1,289 @@
+/* ===== Farben und Grundwerte ===== */
+:root {
+  --bg: #f6f4ef;
+  --flaeche: #ffffff;
+  --text: #1f2621;
+  --leise: #5c665f;
+  --akzent: #2f6b4f;
+  --akzent-text: #ffffff;
+  --akzent-schwach: #e3efe7;
+  --rand: #dcd8cf;
+  --ok: #2f7d4f;
+  --ok-schwach: #e2f2e7;
+  --fehler: #b3412e;
+  --fehler-schwach: #f8e5e0;
+  --warn: #8a5a00;
+  --warn-schwach: #fbf1dc;
+  --radius: 14px;
+  --schatten: 0 1px 2px rgb(0 0 0 / 6%), 0 4px 14px rgb(0 0 0 / 5%);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141816;
+    --flaeche: #1d2320;
+    --text: #e8ece9;
+    --leise: #9aa59e;
+    --akzent: #6fbf94;
+    --akzent-text: #0f1a14;
+    --akzent-schwach: #22362b;
+    --rand: #2f3833;
+    --ok: #6fbf94;
+    --ok-schwach: #1f3528;
+    --fehler: #e8836f;
+    --fehler-schwach: #3a2420;
+    --warn: #e6b45c;
+    --warn-schwach: #3a2f1a;
+    --schatten: none;
+    color-scheme: dark;
+  }
+}
+
+/* ===== Grundlayout ===== */
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px 64px;
+}
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; }
+h1 { font-size: 1.7rem; }
+h1:focus { outline: none; }
+h2 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+a { color: var(--akzent); }
+
+.leise { color: var(--leise); }
+.klein-text { font-size: .9rem; }
+
+/* ===== Kopfleiste ===== */
+.kopfleiste {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  background: var(--flaeche);
+  border-bottom: 1px solid var(--rand);
+}
+.marke {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  min-width: 0;
+}
+.marke span { overflow: hidden; text-overflow: ellipsis; }
+.kopfleiste > .pill, .kopfleiste > .knopf { flex: none; }
+@media (max-width: 380px) {
+  .kopfleiste { gap: 8px; }
+}
+
+/* ===== Bausteine ===== */
+.karte {
+  display: block;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+  padding: 18px;
+  margin-bottom: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+a.karte:hover { border-color: var(--akzent); }
+.karte h2 { margin-bottom: .2em; }
+.karte p:last-child { margin-bottom: 0; }
+
+.karte-kopf { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+.symbol {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--akzent-schwach);
+  font-size: 1.6rem;
+}
+
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; font-size: .9rem; color: var(--leise); }
+
+.pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--akzent-schwach);
+  color: var(--text);
+  font-size: .8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill.ok { background: var(--ok-schwach); color: var(--ok); }
+.pill.warn { background: var(--warn-schwach); color: var(--warn); }
+
+.balken { height: 8px; border-radius: 999px; background: var(--akzent-schwach); overflow: hidden; }
+.balken > span { display: block; height: 100%; background: var(--akzent); border-radius: inherit; transition: width .3s; }
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid var(--akzent);
+  border-radius: 12px;
+  background: var(--akzent);
+  color: var(--akzent-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.knopf:hover { filter: brightness(1.08); }
+.knopf:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.knopf.zweit { background: transparent; color: var(--akzent); }
+.knopf.klein { min-height: 36px; padding: 6px 14px; font-size: .9rem; }
+.knopf.breit { width: 100%; }
+
+.knopfreihe { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 28px; }
+.knopfreihe .knopf { flex: 1 1 160px; }
+
+.zurueck { display: inline-block; margin-bottom: 14px; font-size: .95rem; text-decoration: none; }
+.zurueck:hover { text-decoration: underline; }
+
+/* ===== Startseite ===== */
+.begruessung { margin-bottom: 22px; }
+.gesamt { margin: 14px 0 26px; }
+.gesamt .meta { justify-content: space-between; margin-top: 6px; }
+.fuss { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--rand); }
+
+/* ===== Modulseite ===== */
+.lektionen { list-style: none; margin: 0 0 18px; padding: 0; }
+.lektionen li { margin-bottom: 8px; }
+.lektionen a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.lektionen a:hover { border-color: var(--akzent); }
+.lektionen .nr {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--rand);
+  font-size: .85rem;
+  font-weight: 700;
+}
+.lektionen .erledigt .nr { background: var(--ok); border-color: var(--ok); color: var(--flaeche); }
+.lektionen .titel { flex: 1; font-weight: 600; }
+.lektionen .dauer { font-size: .85rem; color: var(--leise); white-space: nowrap; }
+
+/* ===== Lektionstext ===== */
+.inhalt h2 { margin-top: 1.6em; }
+.inhalt ul, .inhalt ol { padding-left: 1.3em; margin: 0 0 1em; }
+.inhalt li { margin-bottom: .35em; }
+
+.hinweis {
+  margin: 1.2em 0;
+  padding: 14px 16px;
+  border-left: 4px solid var(--akzent);
+  border-radius: 0 12px 12px 0;
+  background: var(--akzent-schwach);
+}
+.hinweis strong:first-child { display: block; margin-bottom: 2px; }
+.hinweis p { margin: 0; }
+.hinweis.achtung { border-color: var(--warn); background: var(--warn-schwach); }
+.hinweis.praxis { border-color: var(--ok); background: var(--ok-schwach); }
+
+.tabelle-rahmen { overflow-x: auto; margin: 0 0 1.2em; border: 1px solid var(--rand); border-radius: 12px; background: var(--flaeche); }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rand); }
+th { background: var(--akzent-schwach); }
+tr:last-child td { border-bottom: 0; }
+
+/* ===== Quiz ===== */
+.situation {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--warn-schwach);
+}
+.situation .label { display: block; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--warn); }
+.situation p { margin: 0; }
+
+.frage { font-size: 1.3rem; }
+
+.antworten { display: grid; gap: 10px; margin: 18px 0; }
+.antwort {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 2px solid var(--rand);
+  border-radius: 12px;
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.antwort:hover:not(:disabled) { border-color: var(--akzent); }
+.antwort[aria-checked="true"] { border-color: var(--akzent); background: var(--akzent-schwach); }
+.antwort.richtig { border-color: var(--ok); background: var(--ok-schwach); }
+.antwort.falsch { border-color: var(--fehler); background: var(--fehler-schwach); }
+.antwort:disabled { cursor: default; }
+
+.rueckmeldung { padding: 14px 16px; border-radius: 12px; margin-bottom: 8px; }
+.rueckmeldung.ok { background: var(--ok-schwach); }
+.rueckmeldung.nein { background: var(--fehler-schwach); }
+.rueckmeldung strong { display: block; }
+.rueckmeldung p { margin: 4px 0 0; }
+
+.ergebnis { text-align: center; padding: 26px 18px; }
+.ergebnis .zahl { font-size: 3rem; font-weight: 800; line-height: 1; margin: 8px 0 12px; }
+
+.rueckblick h3 { font-size: 1rem; margin-bottom: 4px; }
+.rueckblick .karte { margin-bottom: 10px; }
+
+.rahmen { padding: 16px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
