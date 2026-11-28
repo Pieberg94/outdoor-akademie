@@ -538,6 +538,10 @@ tr:last-child td { border-bottom: 0; }
 .grafik .zone-rot { fill: var(--fehler); opacity: .85; }
 .grafik .zone-blau { fill: color-mix(in srgb, #3b82c4 70%, var(--flaeche)); }
 .grafik .markierung { fill: none; stroke: var(--text); stroke-width: 2; }
+.grafik .rad { fill: none; stroke: var(--leise); stroke-width: 5; }
+.grafik .rahmen { fill: none; stroke: var(--text); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.grafik .sattel { fill: var(--text); }
+.grafik .tasche { fill: var(--warn-schwach); stroke: var(--warn); stroke-width: 2.5; }
 .grafik .sohle { fill: none; stroke: var(--akzent); stroke-width: 10; stroke-linecap: round; }
 
 /* ===== Quiz ===== */

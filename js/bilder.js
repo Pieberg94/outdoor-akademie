@@ -285,6 +285,47 @@ const bilder = {
 </svg>`,
   },
 
+  steppung: {
+    titel: 'Querschnitt durch eine Daunenjacke: durchgesteppt oder mit Kammern',
+    svg: `
+<svg class="mittel" viewBox="0 0 360 214" role="img" aria-label="Oben durchgesteppt: Außen- und Innenstoff sind an den Nähten zusammengenäht, dort ist kaum Isolation. Unten Kammern mit Stegen: die Füllung ist überall gleich dick.">
+  <text class="beschriftung links" x="20" y="20">Durchgesteppt</text>
+  <path class="polster" d="M20 80 Q60 34 100 80 Q140 34 180 80 Q220 34 260 80 Q300 34 340 80 Z"/>
+  <circle class="punkt-falsch" cx="100" cy="80" r="4.5"/>
+  <circle class="punkt-falsch" cx="180" cy="80" r="4.5"/>
+  <circle class="punkt-falsch" cx="260" cy="80" r="4.5"/>
+  <text class="beschriftung links duenn" x="20" y="100">leichter, aber an den Nähten Kältebrücken</text>
+  <g transform="translate(0 110)">
+    <text class="beschriftung links" x="20" y="20">Kammern (Box-Wall)</text>
+    <path class="polster" d="M20 40 Q60 31 100 40 Q140 31 180 40 Q220 31 260 40 Q300 31 340 40 V80 H20 Z"/>
+    <path class="riemen" d="M100 40 V80 M180 40 V80 M260 40 V80" style="stroke-width:2"/>
+    <text class="beschriftung links duenn" x="20" y="100">überall gleich dick, wärmer, aber aufwendiger</text>
+  </g>
+</svg>`,
+  },
+
+  bikepacking: {
+    titel: 'Bikepacking-Taschen am Rad, Seitenansicht',
+    legende: ['Lenkerrolle', 'Oberrohrtasche', 'Rahmentasche', 'Satteltasche', 'Gabeltasche'],
+    svg: `
+<svg viewBox="0 0 400 250" role="img" aria-label="Fahrrad von der Seite mit nummerierten Taschen: 1 Lenkerrolle, 2 Oberrohrtasche, 3 Rahmentasche, 4 Satteltasche, 5 Gabeltasche">
+  <circle class="rad" cx="95" cy="175" r="58"/>
+  <circle class="rad" cx="315" cy="175" r="58"/>
+  <path class="rahmen" d="M95 175 L195 178 L175 88 Z M175 88 L282 92 L290 118 L195 178 M290 118 L315 175 M175 88 L171 74 M282 92 L288 80 L304 80 Q312 82 310 94 L304 102"/>
+  <path class="sattel" d="M150 70 L188 70 Q191 74 184 76 L156 76 Z"/>
+  <path class="tasche" d="M184 98 L272 100 L280 116 L204 160 Z"/>
+  <path class="tasche" d="M170 77 L120 71 Q103 71 103 81 Q103 91 120 91 L168 93 Z"/>
+  <rect class="tasche" x="250" y="79" width="28" height="11" rx="3"/>
+  <ellipse class="tasche" cx="320" cy="90" rx="13" ry="17"/>
+  <rect class="tasche" x="301" y="131" width="14" height="34" rx="4" transform="rotate(-24 308 148)"/>
+  <g class="nummer"><circle cx="344" cy="66" r="11"/><text x="344" y="70">1</text></g>
+  <g class="nummer"><circle cx="264" cy="62" r="11"/><text x="264" y="66">2</text></g>
+  <g class="nummer"><circle cx="232" cy="124" r="11"/><text x="232" y="128">3</text></g>
+  <g class="nummer"><circle cx="126" cy="54" r="11"/><text x="126" y="58">4</text></g>
+  <g class="nummer"><circle cx="342" cy="152" r="11"/><text x="342" y="156">5</text></g>
+</svg>`,
+  },
+
   'sohlen-biegung': {
     titel: 'Wie stark sich die Sohle im Vorfuß biegen lässt',
     svg: `

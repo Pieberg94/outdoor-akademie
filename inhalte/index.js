@@ -10,11 +10,14 @@ import schlafmatten from './schlafmatten.js';
 import kocher from './kocher.js';
 import baselayer from './baselayer.js';
 import insektenschutz from './insektenschutz.js';
+import winterjacken from './winterjacken.js';
+import regenhosen from './regenhosen.js';
+import radtaschen from './radtaschen.js';
 
 // Gruppen auf der Startseite. farbe: 'gruen' oder 'orange' (Farbe der Symbole)
 export const gruppen = [
-  { titel: 'Bekleidung', farbe: 'gruen', module: [wanderschuhe, regenjacken, baselayer, insektenschutz] },
-  { titel: 'Ausrüstung', farbe: 'orange', module: [rucksaecke, schlafsaecke, schlafmatten, kocher] },
+  { titel: 'Bekleidung', farbe: 'gruen', module: [wanderschuhe, regenjacken, regenhosen, winterjacken, baselayer, insektenschutz] },
+  { titel: 'Ausrüstung', farbe: 'orange', module: [rucksaecke, schlafsaecke, schlafmatten, kocher, radtaschen] },
 ];
 
 export const alleModule = gruppen.flatMap((g) => g.module);

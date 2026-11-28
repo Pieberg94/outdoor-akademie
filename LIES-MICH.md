@@ -2,7 +2,7 @@
 
 Schulungs-App für die Fachberatung im Outdoor-Handel. Läuft im Browser auf PC und Smartphone, lässt sich wie eine App installieren und funktioniert offline.
 
-Stand: 2026-11-28 – acht Module: Wanderschuhe, Regenjacken, Base Layer und Merino, Insektenschutz (Craghoppers), Rucksäcke, Schlafsäcke, Schlafmatten, Kocher (Inhalte sind ein **Entwurf** und noch nicht vollständig fachlich geprüft). Jedes Modul hat einen Fragenpool mit mehr als 10 Fragen.
+Stand: 2026-11-28 – elf Module. Bekleidung: Wanderschuhe, Regenjacken, Regenhosen, Winterjacken, Base Layer und Merino, Insektenschutz (Craghoppers). Ausrüstung: Rucksäcke, Schlafsäcke, Schlafmatten, Kocher, Fahrrad- und Bikepackingtaschen (Inhalte sind ein **Entwurf** und noch nicht vollständig fachlich geprüft). Jedes Modul hat einen Fragenpool mit mehr als 10 Fragen.
 
 **Online:** <https://pieberg94.github.io/outdoor-akademie/> (öffentlich)
 **Code:** <https://github.com/Pieberg94/outdoor-akademie>
@@ -51,6 +51,9 @@ Es muss nichts installiert werden: kein Node.js, kein Python. Der Server ist ein
 | `inhalte/kocher.js` | Modul „Kocher beraten“ |
 | `inhalte/baselayer.js` | Modul „Base Layer und Merino“ |
 | `inhalte/insektenschutz.js` | Modul „Insektenschutz mit Craghoppers“ |
+| `inhalte/winterjacken.js` | Modul „Winterjacken beraten“ |
+| `inhalte/regenhosen.js` | Modul „Regenhosen beraten“ |
+| `inhalte/radtaschen.js` | Modul „Fahrrad- und Bikepackingtaschen“ |
 | `js/app.js` | Seiten, Navigation, Quiz |
 | `js/text.js` | Wandelt den Lektionstext in HTML um |
 | `js/bilder.js` | Grafiken für die Lektionen |
