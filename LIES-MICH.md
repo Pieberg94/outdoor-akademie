@@ -4,7 +4,28 @@ Schulungs-App für die Fachberatung im Outdoor-Handel. Läuft im Browser auf PC 
 
 Stand: 2026-11-28 – erster Prototyp mit zwei Modulen (Inhalte sind ein **Entwurf** und noch nicht fachlich geprüft).
 
-## Starten
+**Online:** <https://pieberg94.github.io/outdoor-akademie/> (öffentlich)
+**Code:** <https://github.com/Pieberg94/outdoor-akademie>
+
+## Auf dem Handy installieren
+
+1. Die Online-Adresse in Chrome auf dem Handy öffnen.
+2. Menü (⋮) → **App installieren** oder **Zum Startbildschirm hinzufügen**.
+3. Einmal alle Module öffnen, dann funktionieren sie auch offline.
+
+## Änderungen veröffentlichen
+
+Nach dem Bearbeiten in PowerShell in diesem Ordner:
+
+```powershell
+git add -A
+git commit -m "Kurze Beschreibung der Änderung"
+git push
+```
+
+Nach ein bis zwei Minuten ist die neue Version online. Oder einfach Claude bitten: „Veröffentliche die Änderungen.“
+
+## Lokal starten
 
 1. PowerShell in diesem Ordner öffnen.
 2. Server starten:
