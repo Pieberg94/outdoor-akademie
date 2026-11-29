@@ -65,6 +65,11 @@ export function nachweisDaten(modul) {
   };
 }
 
+// Datum, an dem das Quiz eines Moduls zuerst bestanden wurde (JJJJ-MM-TT) oder null
+export function bestandenAm(modulId) {
+  return stand[modulId]?.bestandenAm ?? null;
+}
+
 // Gesprächstraining: bestes Ergebnis je Gespräch (0 bis 1)
 export function gespraechErgebnis(id, quote) {
   if (!stand.gespraeche) stand.gespraeche = {};

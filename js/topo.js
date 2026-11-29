@@ -129,18 +129,24 @@ function glaetten(linie) {
 
 const zwischenspeicher = new Map();
 
-export function topoSvg({ breite = 1200, hoehe = 800, seed = 7, stufen = 22, zelle = 10, klasse = 'topo' } = {}) {
-  const schluessel = [breite, hoehe, seed, stufen, zelle, klasse].join('|');
+// Optionen:
+//   gipfel:   eigene Gipfel [{ x, y, s (Breite), a (Höhe) }], z. B. für die Gipfelbuch-Karte
+//   nurPfade: true liefert nur <g class="..."> mit den Linien, zum Einbetten in ein anderes SVG
+export function topoSvg({
+  breite = 1200, hoehe = 800, seed = 7, stufen = 22, zelle = 10, klasse = 'topo', gipfel: eigeneGipfel = null, nurPfade = false,
+} = {}) {
+  const schluessel = [breite, hoehe, seed, stufen, zelle, klasse, nurPfade, JSON.stringify(eigeneGipfel)].join('|');
   if (zwischenspeicher.has(schluessel)) return zwischenspeicher.get(schluessel);
 
   const n = rauschen(seed);
   const r = zufall(seed * 31 + 1);
-  const gipfel = Array.from({ length: 4 }, () => ({
+  const zufallsGipfel = Array.from({ length: eigeneGipfel ? 3 : 4 }, () => ({
     x: r() * breite,
     y: r() * hoehe,
-    s: (0.08 + r() * 0.14) * Math.max(breite, hoehe),
-    a: 0.6 + r() * 0.9,
+    s: (0.08 + r() * 0.14) * Math.max(breite, hoehe) * (eigeneGipfel ? 0.5 : 1),
+    a: (0.6 + r() * 0.9) * (eigeneGipfel ? 0.5 : 1),
   }));
+  const gipfel = eigeneGipfel ? [...eigeneGipfel, ...zufallsGipfel] : zufallsGipfel;
   const hoeheBei = (x, y) => {
     let h = n(x / 300, y / 300) + 0.5 * n(x / 140 + 17, y / 140 + 5) + 0.22 * n(x / 60 + 3, y / 60 + 29);
     for (const g of gipfel) {
@@ -175,7 +181,9 @@ export function topoSvg({ breite = 1200, hoehe = 800, seed = 7, stufen = 22, zel
     if (d) pfade.push(`<path${k % 5 === 0 ? ' class="index"' : ''} d="${d}"/>`);
   }
 
-  const svg = `<svg class="${klasse}" viewBox="0 0 ${breite} ${hoehe}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${pfade.join('')}</svg>`;
+  const svg = nurPfade
+    ? `<g class="${klasse}" aria-hidden="true">${pfade.join('')}</g>`
+    : `<svg class="${klasse}" viewBox="0 0 ${breite} ${hoehe}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${pfade.join('')}</svg>`;
   zwischenspeicher.set(schluessel, svg);
   return svg;
 }

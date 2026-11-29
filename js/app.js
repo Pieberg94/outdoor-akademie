@@ -6,6 +6,7 @@ import { textZuHtml, esc } from './text.js';
 import * as fortschritt from './fortschritt.js';
 import { pruefcode, normalisiereCode } from './nachweis.js';
 import { topoSvg } from './topo.js';
+import { gipfelkarte, gipfelVon, meter } from './gipfelbuch.js';
 
 const app = document.getElementById('app');
 let quiz = null; // Zustand des laufenden Quiz
@@ -138,7 +139,7 @@ function zeigeStart() {
         <div>
           <p class="held-gruss">${vorname ? `Hallo ${esc(vorname)}` : 'Willkommen'}</p>
           <h1>Fachwissen für die Beratung</h1>
-          <p class="held-meta">${bestanden} von ${alleModule.length} Quiz bestanden</p>
+          <a class="held-link" href="#/gipfelbuch">🏔️ Gipfelbuch · ${bestanden} von ${alleModule.length} Gipfeln</a>
         </div>
         ${ring(gesamt, 76, 8, 'Gesamtfortschritt', true)}
       </div>
@@ -382,6 +383,7 @@ function zeigeErgebnis() {
       <h1>${bestanden ? 'Bestanden!' : 'Noch nicht bestanden'}</h1>
       <div class="zahl">${prozent(quote)}</div>
       <p class="leise">${richtige} von ${fragen.length} Fragen richtig. Bestanden ab ${prozent(fortschritt.BESTEHEN_AB)}.</p>
+      ${bestanden ? `<a class="gipfel-erreicht" href="#/gipfelbuch">🚩 Gipfel erreicht: <strong>${esc(gipfelVon(m).name)} · ${meter(gipfelVon(m).hoehe)}</strong></a>` : ''}
     </div>
     ${rueckblick}
     <div class="knopfreihe">
@@ -391,6 +393,43 @@ function zeigeErgebnis() {
         : '<button type="button" class="knopf" data-aktion="quiz-neu">Nochmal versuchen</button>'}
     </div>
   `, `Ergebnis: ${m.titel}`);
+}
+
+// ---------- Gipfelbuch ----------
+
+function zeigeGipfelbuch() {
+  const staende = alleModule.map((m) => fortschritt.modulStand(m));
+  const erreicht = alleModule.filter((m, i) => staende[i].bestanden);
+  const hoehenmeter = erreicht.reduce((summe, m) => summe + gipfelVon(m).hoehe, 0);
+  const hoechster = erreicht.reduce((best, m) => (!best || gipfelVon(m).hoehe > gipfelVon(best).hoehe ? m : best), null);
+
+  const eintraege = erreicht
+    .map((m) => ({ m, datum: fortschritt.bestandenAm(m.id), quote: fortschritt.modulStand(m).besteQuote }))
+    .sort((a, b) => (b.datum || '').localeCompare(a.datum || ''));
+
+  const liste = eintraege.length
+    ? `<ul class="gipfel-eintraege">${eintraege.map(({ m, datum, quote }) => `
+        <li><a href="#/modul/${m.id}">
+          <span class="eintrag-datum">${datum ? datumDeutsch(datum) : '–'}</span>
+          <span class="eintrag-text"><strong>${esc(gipfelVon(m).name)} · ${meter(gipfelVon(m).hoehe)}</strong>
+            <span class="leise">${m.symbol} ${esc(m.titel)} · ${prozent(quote)}</span></span>
+          <span class="eintrag-fahne" aria-hidden="true">🚩</span>
+        </a></li>`).join('')}</ul>`
+    : '<p class="leise">Noch keine Einträge. Bestehe dein erstes Quiz, dann steht hier dein erster Gipfel.</p>';
+
+  zeige(`
+    <a class="zurueck" href="#/">← Alle Themen</a>
+    <h1>Gipfelbuch</h1>
+    <p class="leise">Jedes bestandene Quiz ist ein erreichter Gipfel. Tippe auf einen Gipfel, um zum Modul zu kommen.</p>
+    <div class="gipfel-statistik">
+      <div class="kennzahl"><span class="kennzahl-wert">${erreicht.length} / ${alleModule.length}</span><span class="kennzahl-text">Gipfel erreicht</span></div>
+      <div class="kennzahl"><span class="kennzahl-wert">${meter(hoehenmeter)}</span><span class="kennzahl-text">Höhenmeter gesammelt</span></div>
+      <div class="kennzahl"><span class="kennzahl-wert">${hoechster ? meter(gipfelVon(hoechster).hoehe) : '–'}</span><span class="kennzahl-text">${hoechster ? `höchster Gipfel: ${esc(gipfelVon(hoechster).name)}` : 'höchster Gipfel'}</span></div>
+    </div>
+    <div class="gipfelkarte">${gipfelkarte(alleModule, staende, esc)}</div>
+    <h2>Einträge im Gipfelbuch</h2>
+    ${liste}
+  `, 'Gipfelbuch');
 }
 
 // ---------- Gesprächstraining ----------
@@ -674,6 +713,7 @@ app.addEventListener('click', (e) => {
 function navigiere() {
   const teile = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   if (teile[0] === 'pruefen') return zeigePruefen();
+  if (teile[0] === 'gipfelbuch') return zeigeGipfelbuch();
   if (teile[0] === 'gespraech') {
     const g = gespraeche.find((x) => x.id === teile[1]);
     if (g) return starteGespraech(g);

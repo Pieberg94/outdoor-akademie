@@ -21,6 +21,9 @@
   --topo-index: rgb(150 100 55 / 27%);
   --held-bg: #194f3c;
   --orange-hell: #f28c3a;
+  --karte-bg: #f7f2e6;
+  --karte-linie: rgb(150 100 55 / 30%);
+  --karte-index: rgb(150 100 55 / 50%);
   color-scheme: light;
 }
 
@@ -46,6 +49,9 @@
     --topo-index: rgb(255 255 255 / 8%);
     --held-bg: #143f30;
     --orange-hell: #f39a50;
+    --karte-bg: #171c19;
+    --karte-linie: rgb(255 255 255 / 9%);
+    --karte-index: rgb(255 255 255 / 17%);
     color-scheme: dark;
   }
 }
@@ -70,6 +76,9 @@
   --topo-index: rgb(255 255 255 / 8%);
   --held-bg: #143f30;
   --orange-hell: #f39a50;
+  --karte-bg: #171c19;
+  --karte-linie: rgb(255 255 255 / 9%);
+  --karte-index: rgb(255 255 255 / 17%);
   color-scheme: dark;
 }
 
@@ -252,6 +261,18 @@ a.karte:hover { border-color: var(--akzent); transform: translateY(-1px); }
 .held h1 { margin: 2px 0 6px; color: #ffffff; font-size: 1.75rem; }
 .held-meta { margin: 0; font-size: .9rem; opacity: .85; }
 .held .ring { flex: none; }
+.held-link {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 14%);
+  color: #ffffff;
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.held-link:hover { background: rgb(255 255 255 / 24%); }
 .held .ring-spur { stroke: rgb(255 255 255 / 18%); }
 .held .ring-wert { stroke: var(--orange-hell); }
 .held .ring text { fill: #ffffff; font: 700 16px system-ui, sans-serif; }
@@ -349,6 +370,74 @@ a.karte:hover { border-color: var(--akzent); transform: translateY(-1px); }
 .kachel-symbol.blau { background: color-mix(in srgb, #3b82c4 18%, var(--flaeche)); }
 .gruppe-text { margin: -4px 4px 10px; }
 .modul-gespraeche { margin-bottom: 20px; }
+
+/* ===== Gipfelbuch ===== */
+.gipfel-statistik { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 18px; }
+.kennzahl {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  box-shadow: var(--schatten);
+  text-align: center;
+}
+.kennzahl-wert { font-weight: 800; font-size: 1.05rem; line-height: 1.25; white-space: nowrap; }
+.kennzahl-text { font-size: .75rem; color: var(--leise); }
+.gipfelkarte {
+  margin: 0 0 24px;
+  border: 1px solid var(--rand);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--karte-bg);
+  box-shadow: var(--schatten);
+}
+.gipfelkarte svg { display: block; width: 100%; height: auto; }
+.gipfelkarte .topo path { stroke: var(--karte-linie); stroke-width: 1; }
+.gipfelkarte .topo path.index { stroke: var(--karte-index); stroke-width: 1.8; }
+.gipfelkarte .weg { fill: none; stroke: var(--leise); stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; }
+.gipfelkarte .weg.erreicht { stroke: var(--orange-hell); stroke-width: 4; stroke-dasharray: none; }
+.gipfelkarte .start-punkt { fill: var(--flaeche); stroke: var(--akzent); stroke-width: 4; }
+.gipfel .gipfel-flaeche { fill: transparent; }
+.gipfel .gipfel-dreieck { fill: var(--flaeche); stroke: var(--leise); stroke-width: 2.5; stroke-linejoin: round; }
+.gipfel.begonnen .gipfel-dreieck { fill: var(--akzent-schwach); stroke: var(--akzent); }
+.gipfel.erreicht .gipfel-dreieck { fill: var(--akzent); stroke: var(--akzent); }
+.gipfel .fahne-stange { stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; }
+.gipfel .fahne { fill: var(--orange-hell); }
+.gipfel text { paint-order: stroke; stroke: var(--karte-bg); stroke-width: 4px; stroke-linejoin: round; }
+.gipfel-name { fill: var(--text); font: 700 15px system-ui, sans-serif; }
+.gipfel-modul { fill: var(--leise); font: 500 13px system-ui, sans-serif; }
+.gipfel-status { fill: var(--leise); font: 600 12.5px system-ui, sans-serif; }
+.gipfel.erreicht .gipfel-status { fill: var(--ok); }
+.gipfelkarte > svg > g > .gipfel-name { paint-order: stroke; stroke: var(--karte-bg); stroke-width: 4px; }
+.gipfel:hover .gipfel-dreieck, .gipfel:focus-visible .gipfel-dreieck { stroke: var(--orange-hell); }
+.gipfel-eintraege { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.gipfel-eintraege a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+.eintrag-datum { flex: none; font-size: .82rem; font-weight: 700; color: var(--akzent); }
+.eintrag-text { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: .92rem; }
+.eintrag-text .leise { font-size: .82rem; }
+.gipfel-erreicht {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--warn-schwach);
+  color: var(--text);
+  text-decoration: none;
+}
+.gipfel-erreicht strong { white-space: nowrap; }
 
 /* ===== Gesprächstraining ===== */
 .chat { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 20px; }

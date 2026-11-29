@@ -60,6 +60,7 @@ Es muss nichts installiert werden: kein Node.js, kein Python. Der Server ist ein
 | `js/bilder.js` | Grafiken für die Lektionen |
 | `js/fortschritt.js` | Speichert den Lernfortschritt und den Namen im Browser |
 | `js/nachweis.js` | Berechnet den Prüfcode für Schulungsnachweise |
+| `js/gipfelbuch.js` | Gipfelbuch: Gipfelnamen und Höhen je Modul, zeichnet die Wanderkarte |
 | `js/topo.js` | Berechnet die Höhenlinien (wie auf einer Topo-Karte) für Hintergrund und Kopfbereich. Eine andere Zahl bei `seed` ergibt eine andere Landschaft. |
 | `css/style.css` | Aussehen (Farben, Abstände, heller und dunkler Modus) |
 | `sw.js` | Offline-Modus (Service Worker) |
@@ -172,6 +173,12 @@ Aufbau eines Gesprächs:
   },
 }
 ```
+
+## Gipfelbuch
+
+Jedes Modul ist ein Gipfel auf einer Wanderkarte mit Höhenlinien. Ein bestandenes Quiz heißt „Gipfel erreicht“: Der Gipfel bekommt eine Fahne, der Weg dorthin wird orange und es gibt einen Eintrag mit Datum im Gipfelbuch. Oben stehen erreichte Gipfel, gesammelte Höhenmeter und der höchste Gipfel. Die Seite öffnet sich über den Link „Gipfelbuch“ im Kopfbereich der Startseite und nach einem bestandenen Quiz.
+
+Die Gipfelnamen und Höhen sind erfunden und stehen oben in `js/gipfelbuch.js`. **Bei einem neuen Modul dort einen Eintrag ergänzen**, z. B. `zelte: ['Zeltspitze', 2240],`. Ohne Eintrag heißt der Gipfel wie das Modul und ist 2.000 m hoch.
 
 ## Schulungsnachweis
 
