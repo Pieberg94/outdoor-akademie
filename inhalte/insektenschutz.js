@@ -44,7 +44,7 @@ Mücken können durch **dünne Stoffe** hindurchstechen. Ein leichtes Hemd allei
 
 ## Der Wirkstoff
 
-- **Seit 2024** setzt NosiLife auf einen **pflanzlichen Wirkstoff** aus dem Öl des Zitroneneukalyptus (*Eucalyptus citriodora*).
+- **Seit 2024** setzt NosiLife auf einen **pflanzlichen Wirkstoff** aus dem Öl des Zitroneneukalyptus (Eucalyptus citriodora).
 - **Ältere** NosiLife-Modelle enthalten **Permethrin**, einen synthetischen Wirkstoff.
 - Welcher Wirkstoff drin ist, steht auf dem **Etikett** bzw. in der Produktbeschreibung.
 

@@ -2,6 +2,7 @@
 
 import { alleModule, gruppen } from '../inhalte/index.js';
 import { gespraeche } from '../inhalte/gespraeche.js';
+import { glossar } from '../inhalte/glossar.js';
 import { textZuHtml, esc } from './text.js';
 import * as fortschritt from './fortschritt.js';
 import { pruefcode, normalisiereCode } from './nachweis.js';
@@ -139,12 +140,16 @@ function zeigeStart() {
         <div>
           <p class="held-gruss">${vorname ? `Hallo ${esc(vorname)}` : 'Willkommen'}</p>
           <h1>Fachwissen für die Beratung</h1>
-          <a class="held-link" href="#/gipfelbuch">🏔️ Gipfelbuch · ${bestanden} von ${alleModule.length} Gipfeln</a>
+          <div class="held-links">
+            <a class="held-link" href="#/gipfelbuch">🏔️ Gipfelbuch · ${bestanden} von ${alleModule.length}</a>
+            <a class="held-link" href="#/glossar">📖 Glossar</a>
+          </div>
         </div>
         ${ring(gesamt, 76, 8, 'Gesamtfortschritt', true)}
       </div>
     </section>
     ${weiterKarte(staende)}
+    ${tagesfrageHtml()}
     ${speicherHinweis()}
     ${gruppenHtml}
     <section class="gruppe">
@@ -161,6 +166,95 @@ function zeigeStart() {
       </div>
     </footer>
   `);
+}
+
+// ---------- Frage des Tages ----------
+// Jeden Tag eine andere Frage aus allen Fragenpools. Alle sehen am selben Tag dieselbe Frage.
+
+const TAGESFRAGE_SCHLUESSEL = 'outdoor-akademie:frage-des-tages';
+
+function tagesnummer() {
+  const d = new Date();
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+}
+
+// Zufallszahlen, die bei gleichem Startwert immer gleich sind
+function zufallMitStart(start) {
+  let s = start >>> 0;
+  return () => {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    return s / 2 ** 32;
+  };
+}
+
+function tagesfrage() {
+  const pool = alleModule.flatMap((m) => m.quiz.map((f) => ({ m, f })));
+  const tag = tagesnummer();
+  const { m, f } = pool[(tag * 7919) % pool.length];
+  const zufall = zufallMitStart(tag);
+  const reihenfolge = f.antworten.map((_, i) => i);
+  for (let i = reihenfolge.length - 1; i > 0; i--) {
+    const j = Math.floor(zufall() * (i + 1));
+    [reihenfolge[i], reihenfolge[j]] = [reihenfolge[j], reihenfolge[i]];
+  }
+  return { tag, m, f, reihenfolge };
+}
+
+let tagesWahl = null; // Ersatz, falls der Browser nichts speichern kann
+
+function tagesAntwort(tag) {
+  let s = tagesWahl;
+  try {
+    s = JSON.parse(localStorage.getItem(TAGESFRAGE_SCHLUESSEL)) ?? tagesWahl;
+  } catch { /* nicht lesbar */ }
+  return s?.tag === tag ? s.wahl : null;
+}
+
+function tagesfrageHtml() {
+  const { tag, m, f, reihenfolge } = tagesfrage();
+  const wahl = tagesAntwort(tag);
+  const beantwortet = wahl != null;
+  const ok = wahl === f.richtig;
+  const quelle = lektionZu(m, f);
+
+  const antworten = reihenfolge.map((idx) => {
+    let klasse = 'antwort';
+    if (beantwortet && idx === f.richtig) klasse += ' richtig';
+    else if (beantwortet && idx === wahl) klasse += ' falsch';
+    return `<button type="button" class="${klasse}" data-aktion="tagesfrage" data-index="${idx}"
+      ${beantwortet ? 'disabled' : ''}>${esc(f.antworten[idx])}</button>`;
+  }).join('');
+
+  const auswertung = beantwortet ? `
+    <div class="rueckmeldung ${ok ? 'ok' : 'nein'}" role="status" tabindex="-1">
+      <strong>${ok ? 'Richtig!' : 'Leider nicht richtig.'}</strong>
+      <p>${esc(f.erklaerung)}</p>
+      ${quelle ? `<p><a href="#/modul/${m.id}/lektion/${quelle.id}">Nachlesen: ${esc(quelle.titel)} →</a></p>` : ''}
+    </div>
+    <p class="klein-text leise tagesfrage-fuss">Morgen gibt es eine neue Frage.</p>` : '';
+
+  return `
+    <section class="karte tagesfrage" id="tagesfrage" aria-labelledby="tagesfrage-titel">
+      <div class="tagesfrage-kopf">
+        <span class="tagesfrage-label">💡 Frage des Tages</span>
+        <span class="tagesfrage-modul">${m.symbol} ${esc(m.titel)}</span>
+      </div>
+      ${f.situation ? `<p class="tagesfrage-situation">${esc(f.situation)}</p>` : ''}
+      <h2 class="tagesfrage-frage" id="tagesfrage-titel">${esc(f.frage)}</h2>
+      <div class="antworten">${antworten}</div>
+      ${auswertung}
+    </section>`;
+}
+
+function beantworteTagesfrage(wahl) {
+  tagesWahl = { tag: tagesnummer(), wahl };
+  try {
+    localStorage.setItem(TAGESFRAGE_SCHLUESSEL, JSON.stringify(tagesWahl));
+  } catch { /* nicht speicherbar: gilt dann nur bis zum Neuladen */ }
+  const alt = document.getElementById('tagesfrage');
+  if (!alt) return;
+  alt.outerHTML = tagesfrageHtml();
+  document.querySelector('#tagesfrage .rueckmeldung')?.focus({ preventScroll: true });
 }
 
 const HINWEIS_SCHLUESSEL = 'outdoor-akademie:hinweis-speicher';
@@ -296,6 +390,7 @@ function zeigeLektion(m, i) {
       <a class="knopf" href="${weiter}" data-aktion="gelesen" data-modul="${m.id}" data-lektion="${l.id}">${weiterText}</a>
     </div>
   `, l.titel);
+  markiereBegriffe(app.querySelector('.inhalt'), m, l);
 }
 
 // ---------- Quiz ----------
@@ -433,6 +528,190 @@ function zeigeGipfelbuch() {
 }
 
 // ---------- Gesprächstraining ----------
+
+// ---------- Glossar ----------
+
+const ohneAkzente = (s) => s.toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '');
+const glossarId = (g) => ohneAkzente(g.begriff).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const formenVon = (g) => g.formen ?? [g.begriff];
+const fuerRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Modul und Lektion, in der ein Begriff erklärt wird
+const quellenCache = new Map();
+function begriffQuelle(g) {
+  if (!quellenCache.has(g)) {
+    const m = finde(g.modul);
+    const l = m?.lektionen.find((x) => (g.lektion ? x.id === g.lektion
+      : formenVon(g).some((f) => x.titel.includes(f) || x.text.includes(f)))) ?? null;
+    quellenCache.set(g, m ? { m, l } : null);
+  }
+  return quellenCache.get(g);
+}
+
+// Macht Fachbegriffe in einer Lektion antippbar (jeden Begriff nur beim ersten Vorkommen).
+// In der Lektion, die den Begriff selbst erklärt, bleibt er normaler Text.
+function markiereBegriffe(wurzel, m, l) {
+  const zuordnung = new Map();
+  for (const g of glossar) {
+    const q = begriffQuelle(g);
+    if (q && q.m === m && q.l === l) continue;
+    for (const f of formenVon(g)) zuordnung.set(f, g);
+  }
+  if (!wurzel || !zuordnung.size) return;
+  const formen = [...zuordnung.keys()].sort((a, b) => b.length - a.length).map(fuerRegex);
+  const muster = new RegExp(`(?<![\\p{L}\\d])(${formen.join('|')})(?:e|n|en|s|es)?(?![\\p{L}\\d])`, 'gu');
+
+  const walker = document.createTreeWalker(wurzel, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.parentElement.closest('h1, h2, h3, a, button, svg, figure, .etikett, th')
+      ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+  });
+  const knoten = [];
+  while (walker.nextNode()) knoten.push(walker.currentNode);
+
+  const erledigt = new Set();
+  for (const n of knoten) {
+    const text = n.nodeValue;
+    const teile = [];
+    let letzte = 0;
+    for (const t of text.matchAll(muster)) {
+      const g = zuordnung.get(t[1]);
+      if (erledigt.has(g)) continue;
+      erledigt.add(g);
+      teile.push(document.createTextNode(text.slice(letzte, t.index)));
+      const knopf = document.createElement('button');
+      knopf.type = 'button';
+      knopf.className = 'begriff';
+      knopf.dataset.aktion = 'begriff';
+      knopf.dataset.begriff = glossarId(g);
+      knopf.setAttribute('aria-haspopup', 'dialog');
+      knopf.textContent = t[0];
+      teile.push(knopf);
+      letzte = t.index + t[0].length;
+    }
+    if (teile.length) {
+      teile.push(document.createTextNode(text.slice(letzte)));
+      n.replaceWith(...teile);
+    }
+  }
+}
+
+let begriffAusloeser = null;
+
+function schliesseBegriff() {
+  const box = document.getElementById('begriff-info');
+  if (!box) return;
+  box.remove();
+  if (begriffAusloeser?.isConnected) begriffAusloeser.focus({ preventScroll: true });
+  begriffAusloeser = null;
+}
+
+function zeigeBegriff(id, ausloeser) {
+  const g = glossar.find((x) => glossarId(x) === id);
+  if (!g) return;
+  document.getElementById('begriff-info')?.remove();
+  const q = begriffQuelle(g);
+  const box = document.createElement('div');
+  box.id = 'begriff-info';
+  box.className = 'begriff-info';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-labelledby', 'begriff-info-titel');
+  box.innerHTML = `
+    <div class="begriff-info-kopf">
+      <strong id="begriff-info-titel">${esc(g.begriff)}</strong>
+      <button type="button" class="begriff-zu" data-zu aria-label="Erklärung schließen">✕</button>
+    </div>
+    <p>${esc(g.text)}</p>
+    <div class="begriff-links">
+      ${q?.l ? `<a href="#/modul/${q.m.id}/lektion/${q.l.id}">${q.m.symbol} ${esc(q.l.titel)} →</a>` : ''}
+      <a href="#/glossar/${id}">Im Glossar</a>
+    </div>`;
+  document.body.append(box);
+  begriffAusloeser = ausloeser;
+  box.querySelector('.begriff-zu').focus({ preventScroll: true });
+}
+
+document.addEventListener('click', (e) => {
+  const box = document.getElementById('begriff-info');
+  if (!box) return;
+  if (e.target.closest('[data-zu]')) return schliesseBegriff();
+  if (e.target.closest('#begriff-info a')) return box.remove();
+  if (!e.target.closest('#begriff-info, .begriff')) schliesseBegriff();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') schliesseBegriff();
+});
+window.addEventListener('hashchange', () => document.getElementById('begriff-info')?.remove());
+
+function anfangsbuchstabe(begriff) {
+  const b = ohneAkzente(begriff)[0].toUpperCase();
+  return /[A-Z]/.test(b) ? b : '0–9';
+}
+
+function zeigeGlossar(markiert) {
+  const sortiert = [...glossar].sort((a, b) => a.begriff.localeCompare(b.begriff, 'de'));
+  const gruppen = new Map();
+  for (const g of sortiert) {
+    const b = anfangsbuchstabe(g.begriff);
+    if (!gruppen.has(b)) gruppen.set(b, []);
+    gruppen.get(b).push(g);
+  }
+
+  const eintrag = (g) => {
+    const id = glossarId(g);
+    const q = begriffQuelle(g);
+    const suche = ohneAkzente([g.begriff, ...formenVon(g), g.text, q?.m.titel ?? ''].join(' '));
+    return `
+      <article class="karte glossar-eintrag" id="begriff-${id}" data-suche="${esc(suche)}">
+        <h3>${esc(g.begriff)}</h3>
+        <p>${esc(g.text)}</p>
+        ${q?.l ? `<a class="glossar-quelle" href="#/modul/${q.m.id}/lektion/${q.l.id}">${q.m.symbol} ${esc(q.m.titel)} · ${esc(q.l.titel)} →</a>` : ''}
+      </article>`;
+  };
+
+  zeige(`
+    <a class="zurueck" href="#/">← Alle Themen</a>
+    <h1>Glossar</h1>
+    <p class="leise">${glossar.length} Fachbegriffe aus allen Modulen. In den Lektionen sind sie unterstrichen: einfach antippen.</p>
+    <div class="glossar-suche">
+      <label class="sr-only" for="glossar-suche">Begriff suchen</label>
+      <input type="search" id="glossar-suche" placeholder="Suchen, z. B. RET oder Hallux" autocomplete="off" enterkeyhint="search">
+    </div>
+    <p class="leise glossar-leer" id="glossar-leer" hidden>Kein Begriff gefunden.</p>
+    <nav class="glossar-abc" aria-label="Buchstaben">${[...gruppen.keys()].map((b) => `<a href="#/glossar" data-aktion="buchstabe" data-buchstabe="${b}">${b}</a>`).join('')}</nav>
+    ${[...gruppen].map(([b, liste]) => `
+      <section class="glossar-gruppe" id="buchstabe-${b}" aria-labelledby="titel-${b}">
+        <h2 class="gruppe-titel" id="titel-${b}">${b}</h2>
+        ${liste.map(eintrag).join('')}
+      </section>`).join('')}
+  `, 'Glossar');
+
+  const ziel = markiert && document.getElementById(`begriff-${markiert}`);
+  if (ziel) {
+    ziel.classList.add('hervor');
+    ziel.scrollIntoView({ block: 'center' });
+  }
+}
+
+function filtereGlossar(eingabe) {
+  const wort = ohneAkzente(eingabe.trim());
+  let treffer = 0;
+  app.querySelectorAll('.glossar-gruppe').forEach((gruppe) => {
+    let sichtbar = 0;
+    gruppe.querySelectorAll('.glossar-eintrag').forEach((e) => {
+      const passt = !wort || e.dataset.suche.includes(wort);
+      e.hidden = !passt;
+      if (passt) sichtbar++;
+    });
+    gruppe.hidden = sichtbar === 0;
+    treffer += sichtbar;
+  });
+  app.querySelector('.glossar-abc').hidden = Boolean(wort);
+  document.getElementById('glossar-leer').hidden = treffer > 0;
+}
+
+app.addEventListener('input', (e) => {
+  if (e.target.id === 'glossar-suche') filtereGlossar(e.target.value);
+});
 
 const BEWERTUNG = {
   gut: { punkte: 2, label: 'Gut gemacht' },
@@ -687,6 +966,16 @@ app.addEventListener('click', (e) => {
     case 'quiz-neu':
       starteQuiz(quiz.modul);
       break;
+    case 'tagesfrage':
+      beantworteTagesfrage(Number(el.dataset.index));
+      break;
+    case 'begriff':
+      zeigeBegriff(el.dataset.begriff, el);
+      break;
+    case 'buchstabe':
+      e.preventDefault();
+      document.getElementById(`buchstabe-${el.dataset.buchstabe}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      break;
     case 'gespraech-wahl':
       waehleAntwort(Number(el.dataset.index));
       break;
@@ -714,6 +1003,7 @@ function navigiere() {
   const teile = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   if (teile[0] === 'pruefen') return zeigePruefen();
   if (teile[0] === 'gipfelbuch') return zeigeGipfelbuch();
+  if (teile[0] === 'glossar') return zeigeGlossar(teile[1]);
   if (teile[0] === 'gespraech') {
     const g = gespraeche.find((x) => x.id === teile[1]);
     if (g) return starteGespraech(g);

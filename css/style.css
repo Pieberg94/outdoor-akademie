@@ -273,6 +273,7 @@ a.karte:hover { border-color: var(--akzent); transform: translateY(-1px); }
   text-decoration: none;
 }
 .held-link:hover { background: rgb(255 255 255 / 24%); }
+.held-links { display: flex; flex-wrap: wrap; gap: 6px; }
 .held .ring-spur { stroke: rgb(255 255 255 / 18%); }
 .held .ring-wert { stroke: var(--orange-hell); }
 .held .ring text { fill: #ffffff; font: 700 16px system-ui, sans-serif; }
@@ -438,6 +439,105 @@ a.karte:hover { border-color: var(--akzent); transform: translateY(-1px); }
   text-decoration: none;
 }
 .gipfel-erreicht strong { white-space: nowrap; }
+
+/* ===== Frage des Tages ===== */
+.tagesfrage { border-top: 4px solid var(--warn); }
+.tagesfrage-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
+.tagesfrage-label { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--warn); }
+.tagesfrage-modul { font-size: .85rem; color: var(--leise); }
+.tagesfrage-situation { margin: 0 0 6px; padding: 10px 14px; border-radius: 12px; background: var(--warn-schwach); font-size: .95rem; }
+.tagesfrage-frage { margin: 6px 0 0; font-size: 1.12rem; line-height: 1.35; }
+.tagesfrage .antworten { margin: 14px 0 12px; gap: 8px; }
+.tagesfrage .antwort { padding-top: 11px; padding-bottom: 11px; font-size: .97rem; }
+.tagesfrage .rueckmeldung { margin-bottom: 6px; }
+.tagesfrage .rueckmeldung:focus { outline: none; }
+.tagesfrage-fuss { margin: 6px 0 0; text-align: center; }
+
+/* ===== Glossar ===== */
+.glossar-suche { position: sticky; top: 64px; z-index: 5; margin: 16px 0 10px; }
+.glossar-suche input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--rand);
+  border-radius: 999px;
+  background: var(--flaeche);
+  box-shadow: var(--schatten);
+  color: var(--text);
+  font: inherit;
+}
+.glossar-suche input:focus { outline: 3px solid var(--akzent-schwach); border-color: var(--akzent); }
+.glossar-abc { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.glossar-abc a {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  font-weight: 700;
+  font-size: .9rem;
+  text-decoration: none;
+}
+.glossar-abc a:hover { border-color: var(--akzent); }
+.glossar-gruppe { scroll-margin-top: 130px; }
+.glossar-eintrag { padding: 16px 18px; scroll-margin-top: 130px; }
+.glossar-eintrag h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.glossar-eintrag p { margin: 0; }
+.glossar-quelle { display: inline-block; margin-top: 8px; font-size: .9rem; font-weight: 600; text-decoration: none; }
+.glossar-quelle:hover { text-decoration: underline; }
+.glossar-eintrag.hervor { border-color: var(--akzent); box-shadow: 0 0 0 3px var(--akzent-schwach), var(--schatten); }
+.glossar-leer { text-align: center; margin: 24px 0; }
+
+/* Antippbare Begriffe in Lektionen */
+.begriff {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted var(--akzent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.begriff:hover, .begriff:focus-visible { color: var(--akzent); }
+.begriff-info {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 50;
+  width: min(520px, calc(100% - 32px));
+  transform: translateX(-50%);
+  padding: 16px 18px;
+  border: 1px solid var(--rand);
+  border-top: 4px solid var(--akzent);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 25%);
+  animation: begriff-ein .2s ease-out;
+}
+@keyframes begriff-ein { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.begriff-info-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.begriff-info-kopf strong { font-size: 1.05rem; }
+.begriff-info p { margin: 0 0 10px; }
+.begriff-zu {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--rand);
+  border-radius: 50%;
+  background: var(--flaeche);
+  color: var(--text);
+  font-size: .9rem;
+  cursor: pointer;
+}
+.begriff-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .92rem; font-weight: 600; }
+.begriff-links a { text-decoration: none; }
+.begriff-links a:hover { text-decoration: underline; }
+@media print { .begriff { text-decoration: none; } .begriff-info { display: none; } }
 
 /* ===== Gesprächstraining ===== */
 .chat { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 20px; }
@@ -789,6 +889,8 @@ tr:last-child td { border-bottom: 0; }
   main { padding: 0; max-width: none; }
   .nachweis { margin: 40px auto; max-width: 640px; break-inside: avoid; }
 }
+
+[hidden] { display: none !important; }
 
 .sr-only {
   position: absolute;

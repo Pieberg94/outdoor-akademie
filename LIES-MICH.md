@@ -55,6 +55,7 @@ Es muss nichts installiert werden: kein Node.js, kein Python. Der Server ist ein
 | `inhalte/regenhosen.js` | Modul „Regenhosen beraten“ |
 | `inhalte/radtaschen.js` | Modul „Fahrrad- und Bikepackingtaschen“ |
 | `inhalte/gespraeche.js` | Gesprächstraining: Kundengespräche mit Verzweigungen |
+| `inhalte/glossar.js` | Glossar: Fachbegriffe mit kurzer Erklärung |
 | `js/app.js` | Seiten, Navigation, Quiz |
 | `js/text.js` | Wandelt den Lektionstext in HTML um |
 | `js/bilder.js` | Grafiken für die Lektionen |
@@ -178,7 +179,29 @@ Aufbau eines Gesprächs:
 
 Jedes Modul ist ein Gipfel auf einer Wanderkarte mit Höhenlinien. Ein bestandenes Quiz heißt „Gipfel erreicht“: Der Gipfel bekommt eine Fahne, der Weg dorthin wird orange und es gibt einen Eintrag mit Datum im Gipfelbuch. Oben stehen erreichte Gipfel, gesammelte Höhenmeter und der höchste Gipfel. Die Seite öffnet sich über den Link „Gipfelbuch“ im Kopfbereich der Startseite und nach einem bestandenen Quiz.
 
-Die Gipfelnamen und Höhen sind erfunden und stehen oben in `js/gipfelbuch.js`. **Bei einem neuen Modul dort einen Eintrag ergänzen**, z. B. `zelte: ['Zeltspitze', 2240],`. Ohne Eintrag heißt der Gipfel wie das Modul und ist 2.000 m hoch.
+Die Gipfelnamen und Höhen sind erfunden und stehen oben in `js/gipfelbuch.js`.
+
+## Frage des Tages
+
+Auf der Startseite steht jeden Tag eine andere Frage aus allen Fragenpools. Alle sehen am selben Tag dieselbe Frage. Nach dem Antworten gibt es die Erklärung und einen Link zur passenden Lektion. Neue Quizfragen kommen automatisch mit in die Auswahl, es muss nichts eingetragen werden.
+
+## Glossar
+
+In `inhalte/glossar.js` stehen Fachbegriffe mit einer kurzen Erklärung. Die Glossar-Seite öffnet sich über „Glossar“ im Kopfbereich der Startseite und hat eine Suche. In den Lektionen sind die Begriffe gepunktet unterstrichen: Antippen zeigt die Erklärung. Jeder Begriff wird pro Lektion nur beim ersten Vorkommen markiert, und nicht in der Lektion, die ihn selbst erklärt.
+
+Aufbau eines Eintrags:
+
+```js
+{
+  begriff: 'Wassersäule',                 // Name im Glossar
+  formen: ['Wassersäule'],                // optional: Schreibweisen in den Lektionen
+  modul: 'regenjacken',                   // Modul, das den Begriff erklärt
+  lektion: 'wassersaeule',                // optional: feste Lektion
+  text: 'Kurze Erklärung in ein bis drei Sätzen.',
+}
+```
+
+Groß- und Kleinschreibung zählt bei `formen`, Endungen wie -n, -en und -s werden mit erkannt. Ohne `lektion` sucht die App die erste Lektion des Moduls, in der der Begriff vorkommt. **Bei einem neuen Modul dort einen Eintrag ergänzen**, z. B. `zelte: ['Zeltspitze', 2240],`. Ohne Eintrag heißt der Gipfel wie das Modul und ist 2.000 m hoch.
 
 ## Schulungsnachweis
 
