@@ -127,7 +127,54 @@ Die **Grammatur** gibt an, wie viel ein Quadratmeter Stoff wiegt, in **Gramm pro
 
 **Mulesing** ist eine schmerzhafte Praxis, bei der Schafen Hautstücke am Hinterteil entfernt werden, um Fliegenbefall vorzubeugen. Viele Hersteller verwenden ausschließlich **mulesingfreie** Wolle. Zertifikate wie der **Responsible Wool Standard (RWS)** stehen für Tierwohl und kontrollierte Herkunft.
 
-> Praxis: Viele Kunden fragen inzwischen nach Tierwohl. Wenn du weißt, ob ein Produkt mulesingfrei ist, schafft das Vertrauen.
+> Praxis: Viele Kunden fragen inzwischen nach Tierwohl. Wenn du weißt, ob ein Produkt mulesingfrei ist, schafft das Vertrauen. Welche Marken woher ihre Wolle beziehen, steht in der nächsten Lektion.
+`,
+    },
+    {
+      id: 'marken',
+      titel: 'Icebreaker, Devold und Woolpower',
+      minuten: 5,
+      text: `
+Drei bekannte Merino-Marken mit ganz unterschiedlicher Herkunft und eigenem Charakter.
+
+::: vergleich
+### Icebreaker
+Gegründet 1995 in Neuseeland, eine der bekanntesten Merino-Marken.
++ Wolle vor allem von neuseeländischen Farmen, mit langjährigen Partnerschaften
++ ein großer Teil nach dem ZQ-Standard zertifiziert
++ breites Sortiment: Basisschichten, Shirts, Midlayer, Socken, Alltag
+Typisch: sportliche und alltagstaugliche Merino-Kleidung
+### Devold
+Norwegische Traditionsmarke, seit 1853.
++ Merinowolle vor allem aus Neuseeland, dazu Uruguay
++ kräftige Wolle aus Norwegen und von den Falklandinseln
++ kauft seit 2018 direkt bei Schafzüchtern ein („Sheep to Shop“)
+Typisch: robuste Wollbekleidung für Outdoor, Winter und Arbeit
+### Woolpower
+Aus Östersund in Schweden, früher unter dem Namen Ullfrotté bekannt.
++ Wolle aus Uruguay und dem argentinischen Teil Patagoniens
++ Frottee-Gewebe: Merino mit etwa einem Drittel Kunstfaser, sehr warm und robust
++ genäht in der eigenen Fabrik in Östersund
+Typisch: Kälte, lange Winterhosen und Shirts, Expeditionen
+:::
+
+## Woher die Wolle kommt und Mulesing
+
+- **Icebreaker:** Wolle vor allem aus Neuseeland, zum Teil aus Südafrika und Australien. **Mulesingfrei**: Laut Hersteller ist Mulesing seit 2007/2008 auf allen Lieferfarmen verboten.
+- **Devold:** Wolle vor allem aus Neuseeland, dazu aus Uruguay. **Mulesingfrei**: Laut Hersteller gibt es für die gesamte Wolle ein Zertifikat.
+- **Woolpower:** Wolle aus Uruguay und Patagonien (Argentinien). **Mulesingfrei**: Laut Hersteller zu 100 %, Wolle aus Australien wird bewusst nicht genutzt.
+
+> Merke: In Neuseeland ist Mulesing gesetzlich verboten. In Australien ist es noch verbreitet. Deshalb ist die Herkunft der Wolle ein guter Hinweis, aber nur ein Zertifikat oder eine klare Herstellerangabe gibt Sicherheit.
+
+## Was ist ZQ?
+
+**ZQ** ist ein unabhängiger Standard für Merinowolle. Er umfasst Tierwohl, Umweltschutz, Rückverfolgbarkeit und soziale Verantwortung. Auf ZQ-Farmen ist **Mulesing nicht erlaubt**.
+
+## Woolpower und die Gewichtsklassen
+
+Woolpower kennzeichnet viele Produkte mit dem Stoffgewicht, zum Beispiel **200, 400 oder 600 g/m²**. Je höher die Zahl, desto dicker und wärmer. Das Frottee-Gewebe mit seinen Schlaufen auf der Innenseite hält besonders viel Luft und damit Wärme.
+
+> Praxis: Für sehr kälteempfindliche Kunden, lange Pausen im Winter oder Wintercamping ist Woolpower eine starke Empfehlung. Für sportliche Touren und den Alltag passen Icebreaker oder Devold oft besser.
 `,
     },
   ],
@@ -309,6 +356,81 @@ Die **Grammatur** gibt an, wie viel ein Quadratmeter Stoff wiegt, in **Gramm pro
       ],
       richtig: 0,
       erklaerung: 'Weil Merino kaum Geruch annimmt, reicht häufig Lüften. Das schont die Fasern.',
+    },
+    {
+      lektion: 'marken',
+      frage: 'Woher bezieht Woolpower seine Merinowolle?',
+      antworten: [
+        'Aus Uruguay und dem argentinischen Teil Patagoniens',
+        'Ausschließlich aus Australien',
+        'Aus Norwegen',
+        'Aus Kanada',
+      ],
+      richtig: 0,
+      erklaerung: 'Woolpower nutzt Wolle aus Uruguay und Patagonien und verzichtet bewusst auf Wolle aus Australien, wo Mulesing noch verbreitet ist.',
+    },
+    {
+      lektion: 'marken',
+      frage: 'Aus welchem Land kommt die Merinowolle von Icebreaker vor allem?',
+      antworten: ['Neuseeland', 'Schweden', 'Argentinien', 'Island'],
+      richtig: 0,
+      erklaerung: 'Icebreaker wurde 1995 in Neuseeland gegründet und bezieht seine Wolle vor allem von neuseeländischen Farmen, zum Teil auch aus Südafrika und Australien.',
+    },
+    {
+      lektion: 'marken',
+      frage: 'Was ist Devold?',
+      antworten: [
+        'Eine norwegische Traditionsmarke seit 1853, die direkt bei Schafzüchtern einkauft',
+        'Eine junge Marke aus Neuseeland',
+        'Ein Zertifikat für Wolle',
+        'Eine schwedische Armee-Marke',
+      ],
+      richtig: 0,
+      erklaerung: 'Devold kommt aus Norwegen, gibt es seit 1853 und kauft seit 2018 mit „Sheep to Shop“ direkt bei Schafzüchtern ein.',
+    },
+    {
+      lektion: 'marken',
+      frage: 'Welche der drei Marken geben an, mulesingfrei zu sein?',
+      antworten: ['Alle drei: Icebreaker, Devold und Woolpower', 'Nur Icebreaker', 'Nur Woolpower', 'Keine'],
+      richtig: 0,
+      erklaerung: 'Alle drei Marken geben an, nur mulesingfreie Wolle zu verwenden. Das sind Herstellerangaben, Zertifikate wie ZQ geben zusätzliche Sicherheit.',
+    },
+    {
+      lektion: 'marken',
+      frage: 'Was bedeutet das ZQ-Zertifikat bei Merinowolle?',
+      antworten: [
+        'Ein unabhängiger Standard für Tierwohl, Umwelt und Rückverfolgbarkeit, auf ZQ-Farmen ist Mulesing nicht erlaubt',
+        'Die Wolle ist besonders dick',
+        'Die Wolle kommt aus der Schweiz',
+        'Die Wolle darf in den Trockner',
+      ],
+      richtig: 0,
+      erklaerung: 'ZQ prüft unter anderem Tierwohl und Rückverfolgbarkeit. Mulesing ist auf ZQ-Farmen verboten.',
+    },
+    {
+      lektion: 'marken',
+      situation: 'Ein sehr kälteempfindlicher Kunde plant Wintercamping und sucht eine besonders warme Basisschicht.',
+      frage: 'Welche Marke und welches Material passen besonders gut?',
+      antworten: [
+        'Woolpower mit Frottee-Gewebe in einer höheren Gewichtsklasse wie 400 g/m²',
+        'Ein dünnes Sommer-T-Shirt mit 120 g/m²',
+        'Ein Baumwollshirt',
+        'Gar keine Basisschicht',
+      ],
+      richtig: 0,
+      erklaerung: 'Das Frottee-Gewebe von Woolpower hält viel Luft und damit Wärme. Höhere Gewichtsklassen sind für Kälte gemacht.',
+    },
+    {
+      lektion: 'marken',
+      frage: 'Warum ist die Herkunft Neuseeland ein guter Hinweis bei der Mulesing-Frage?',
+      antworten: [
+        'In Neuseeland ist Mulesing gesetzlich verboten',
+        'In Neuseeland gibt es keine Schafe',
+        'Neuseeländische Wolle ist immer synthetisch',
+        'Die Herkunft spielt keine Rolle',
+      ],
+      richtig: 0,
+      erklaerung: 'In Neuseeland ist Mulesing verboten, in Australien noch verbreitet. Sicherheit geben aber erst Zertifikate oder klare Herstellerangaben.',
     },
   ],
 };

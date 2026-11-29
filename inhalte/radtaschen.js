@@ -155,6 +155,45 @@ Typisch: Pendeln, kurze Touren, Oberrohrtaschen
 > Merke: Bei Bikepacking-Taschen entscheidet das Rad mit. Lass dir Fotos vom Rad zeigen oder bitte den Kunden, das Rad zur Anprobe mitzubringen.
 `,
     },
+    {
+      id: 'marken',
+      titel: 'Ortlieb und Cyclite im Vergleich',
+      minuten: 4,
+      text: `
+Zwei Marken für Radtaschen aus Deutschland, aber mit unterschiedlichem Schwerpunkt.
+
+::: vergleich
+### Ortlieb
+Traditionsmarke aus Heilsbronn in Bayern, seit 1982 in Deutschland gefertigt.
++ sehr großes Sortiment: Packtaschen, Bikepacking, Lenkertaschen, Zubehör
++ verschweißte Nähte, wasserdicht und sehr robust
++ Ersatzteile für fast alle Modelle, laut Händlern 5 Jahre Garantie
+- eher auf Haltbarkeit als auf minimales Gewicht ausgelegt
+Typisch: Radreisen, Pendeln, Bikepacking mit Langlebigkeit im Fokus
+### Cyclite
+Junge Marke aus Grassau am Chiemsee, spezialisiert auf Bikepacking.
++ sehr leicht, sportlich und modern
++ eigenes leichtes Nylon-Ripstop-Gewebe, verschweißt und wasserdicht
++ durchdachtes System aus Lenker-, Rahmen- und Satteltaschen
+- nur Bikepacking-Taschen, keine klassischen Packtaschen
+Typisch: Gravel, Rennrad, leichte und schnelle Touren
+:::
+
+## Ortlieb-Ersatzteile im Laden
+
+Ortlieb-Taschen sind auf ein langes Leben ausgelegt und lassen sich reparieren. **Ersatzteile für Ortlieb führen wir im Laden.** Bricht zum Beispiel ein Haken am Befestigungssystem oder geht eine Schnalle kaputt, muss der Kunde nicht gleich eine neue Tasche kaufen.
+
+> Praxis: Frag bei Ortlieb-Kunden nach, ob etwas an ihrer alten Tasche kaputt ist. Ein Ersatzteil aus dem Laden ist oft die schnellste und günstigste Lösung.
+
+## Welche Marke für wen?
+
+- **Viel Gepäck, Radreise, Packtaschen am Gepäckträger:** Ortlieb, denn Cyclite bietet keine Packtaschen.
+- **Langlebigkeit und Reparierbarkeit im Vordergrund:** Ortlieb.
+- **Leichtes, sportliches Bikepacking am Gravelbike oder Rennrad:** Cyclite ist eine gute Wahl, Ortlieb hat aber auch Bikepacking-Taschen.
+
+> Merke: Beide Marken bauen wasserdichte, verschweißte Taschen. Der Unterschied liegt vor allem im Schwerpunkt: Ortlieb ist der robuste Allrounder mit riesigem Sortiment, Cyclite der leichte Bikepacking-Spezialist.
+`,
+    },
   ],
 
   quiz: [
@@ -334,6 +373,59 @@ Typisch: Pendeln, kurze Touren, Oberrohrtaschen
       ],
       richtig: 0,
       erklaerung: 'Bei Bikepacking-Taschen entscheidet das Rad mit. Am besten Fotos ansehen oder das Rad zur Anprobe mitbringen lassen.',
+    },
+    {
+      lektion: 'marken',
+      frage: 'Was ist der wichtigste Unterschied zwischen Ortlieb und Cyclite?',
+      antworten: [
+        'Ortlieb hat ein riesiges Sortiment inklusive Packtaschen, Cyclite ist auf leichte Bikepacking-Taschen spezialisiert',
+        'Nur Cyclite-Taschen sind wasserdicht',
+        'Ortlieb stellt nur Rucksäcke her',
+        'Es gibt keinen Unterschied',
+      ],
+      richtig: 0,
+      erklaerung: 'Beide bauen wasserdichte, verschweißte Taschen. Ortlieb ist der robuste Allrounder, Cyclite der leichte Bikepacking-Spezialist.',
+    },
+    {
+      lektion: 'marken',
+      situation: 'Ein Kunde kommt mit seiner alten Ortlieb-Packtasche. Ein Haken am Befestigungssystem ist gebrochen.',
+      frage: 'Was bietest du ihm an?',
+      antworten: [
+        'Ein passendes Ersatzteil, Ortlieb-Ersatzteile führen wir im Laden',
+        'Er muss eine komplett neue Tasche kaufen',
+        'Den Haken mit Klebeband fixieren',
+        'Die Tasche wegwerfen',
+      ],
+      richtig: 0,
+      erklaerung: 'Ortlieb-Taschen sind reparierbar. Mit einem Ersatzteil aus dem Laden ist die Tasche schnell und günstig wieder einsatzbereit.',
+    },
+    {
+      lektion: 'marken',
+      situation: 'Ein Paar plant eine lange Radreise mit Packtaschen am Gepäckträger.',
+      frage: 'Welche der beiden Marken kommt dafür infrage?',
+      antworten: ['Ortlieb', 'Cyclite', 'Beide gleichermaßen', 'Keine von beiden'],
+      richtig: 0,
+      erklaerung: 'Cyclite bietet keine klassischen Packtaschen. Ortlieb hat ein großes Sortiment an Packtaschen für Gepäckträger.',
+    },
+    {
+      lektion: 'marken',
+      situation: 'Eine Kundin fährt Gravel-Events und sucht ein möglichst leichtes, sportliches Taschensystem für ihr Gravelbike.',
+      frage: 'Welche Marke passt zu ihrem Schwerpunkt besonders gut?',
+      antworten: [
+        'Cyclite, spezialisiert auf leichtes Bikepacking',
+        'Nur Packtaschen am Gepäckträger',
+        'Eine schwere Reisetasche',
+        'Gar keine Taschen',
+      ],
+      richtig: 0,
+      erklaerung: 'Cyclite konzentriert sich auf leichte, sportliche Bikepacking-Taschen. Ortlieb hat zwar auch Bikepacking-Taschen, legt den Fokus aber eher auf Robustheit.',
+    },
+    {
+      lektion: 'marken',
+      frage: 'Woher kommt Ortlieb?',
+      antworten: ['Aus Heilsbronn in Bayern, seit 1982 in Deutschland gefertigt', 'Aus den USA', 'Aus Grassau am Chiemsee, gegründet vor wenigen Jahren', 'Aus Skandinavien'],
+      richtig: 0,
+      erklaerung: 'Ortlieb fertigt seit 1982 in Heilsbronn. Cyclite ist die junge Marke aus Grassau am Chiemsee.',
     },
   ],
 };

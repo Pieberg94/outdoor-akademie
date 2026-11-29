@@ -90,6 +90,15 @@ Typisch: Gruppen, richtige Mahlzeiten
 
 > Achtung: Bei Aufsatzkochern nie einen Windschutz rund um Kocher und Kartusche stellen. Die Hitze staut sich an der Kartusche, das kann gefährlich werden.
 
+## Was ist ein Piezozünder?
+
+Viele Gaskocher haben einen **Piezozünder**: einen kleinen Knopf am Brenner. Drückt man ihn, wird ein Kristall zusammengepresst und erzeugt dabei einen **Funken**, der das ausströmende Gas entzündet. So braucht man kein Feuerzeug zum Anzünden.
+
+- **Praktisch:** schnell und bequem, auch mit Handschuhen.
+- **Schwachstelle:** Bei **Nässe**, in **großer Höhe** oder nach vielen Jahren kann er versagen.
+
+> Merke: Trotz Piezozünder immer ein **Feuerzeug als Reserve** einpacken.
+
 ## Kochsysteme mit Wärmetauscher
 
 Es gibt auch Systeme, bei denen Topf und Brenner fest zusammengehören. Ein Wärmetauscher am Topfboden nutzt die Hitze besonders gut. Sie bringen Wasser sehr schnell zum Kochen, sind aber eher zum Wasserkochen als für richtige Mahlzeiten gedacht.
@@ -248,6 +257,18 @@ Wasser aus unsicheren Quellen **sprudelnd kochen lassen**: etwa **1 Minute**, ob
       ],
       richtig: 0,
       erklaerung: 'Eine eingeschlossene Kartusche wird heiß. Bei Aufsatzkochern Windschutz nur so stellen, dass die Kartusche frei bleibt.',
+    },
+    {
+      lektion: 'gas',
+      frage: 'Wie funktioniert ein Piezozünder an einem Gaskocher?',
+      antworten: [
+        'Auf Knopfdruck wird ein Kristall zusammengepresst und erzeugt einen Funken, der das Gas entzündet',
+        'Er enthält eine kleine Batterie, die eine Glühspirale heizt',
+        'Er ist eine eingebaute Streichholzschachtel',
+        'Er zündet das Gas durch Sonnenlicht',
+      ],
+      richtig: 0,
+      erklaerung: 'Der Druck auf den Kristall erzeugt einen Funken. Bei Nässe oder in großer Höhe kann das versagen, deshalb gehört ein Feuerzeug als Reserve dazu.',
     },
     {
       lektion: 'spiritus-benzin',
