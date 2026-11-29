@@ -326,6 +326,30 @@ const bilder = {
 </svg>`,
   },
 
+  'leisten-hallux': {
+    titel: 'Leisten von oben (rechter Schuh). Gestrichelt: normaler Leisten, orange: wo der Schuh mehr Platz bietet.',
+    svg: `
+<svg class="mittel" viewBox="0 0 360 244" role="img" aria-label="Drei Schuhleisten von oben: normal, Hanwag Bunion mit mehr Platz nur am Großzehenballen, Meindl Comfort Fit rundum breiter">
+  <g transform="translate(5 0)">
+    <path class="koerper" d="M55 10 C80 10 92 35 90 60 C88 85 80 100 80 125 C80 150 70 168 55 168 C40 168 32 150 32 125 C32 100 22 85 20 60 C18 35 30 10 55 10 Z"/>
+    <text class="beschriftung" x="55" y="196">normal</text>
+  </g>
+  <g transform="translate(125 0)">
+    <path class="tasche" d="M55 10 C80 10 92 35 90 60 C88 85 80 100 80 125 C80 150 70 168 55 168 C40 168 32 150 32 125 C32 105 12 94 10 70 C8 46 26 10 55 10 Z"/>
+    <path class="hilfslinie" d="M55 10 C80 10 92 35 90 60 C88 85 80 100 80 125 C80 150 70 168 55 168 C40 168 32 150 32 125 C32 100 22 85 20 60 C18 35 30 10 55 10 Z" style="stroke-width:1.5"/>
+    <text class="beschriftung" x="55" y="196">Hanwag Bunion</text>
+    <text class="beschriftung duenn" x="55" y="214">Platz am Ballen</text>
+  </g>
+  <g transform="translate(245 0)">
+    <path class="tasche" d="M55 10 C80 10 92 35 90 60 C88 85 80 100 80 125 C80 150 70 168 55 168 C40 168 32 150 32 125 C32 100 22 85 20 60 C18 35 30 10 55 10 Z" transform="translate(55 0) scale(1.2 1) translate(-55 0)"/>
+    <path class="hilfslinie" d="M55 10 C80 10 92 35 90 60 C88 85 80 100 80 125 C80 150 70 168 55 168 C40 168 32 150 32 125 C32 100 22 85 20 60 C18 35 30 10 55 10 Z" style="stroke-width:1.5"/>
+    <text class="beschriftung" x="55" y="196">Comfort Fit</text>
+    <text class="beschriftung duenn" x="55" y="214">von Meindl</text>
+    <text class="beschriftung duenn" x="55" y="232">rundum breiter</text>
+  </g>
+</svg>`,
+  },
+
   'sohlen-biegung': {
     titel: 'Wie stark sich die Sohle im Vorfuß biegen lässt',
     svg: `

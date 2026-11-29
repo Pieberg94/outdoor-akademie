@@ -144,8 +144,8 @@ Viele Probleme lassen sich mit der Schnürung lösen. Ein Klemmhaken am Übergan
     },
     {
       id: 'marken-passform',
-      titel: 'Marken und Passform',
-      minuten: 3,
+      titel: 'Marken, Passform und Hallux valgus',
+      minuten: 5,
       text: `
 Jeder Hersteller baut seine Schuhe über eigene **Leisten**. Der Leisten ist die Form, über die ein Schuh gefertigt wird. Er bestimmt, ob ein Schuh eher breit oder schmal ausfällt. Wer die Marken grob einordnen kann, findet schneller den passenden Schuh und muss weniger Paare holen.
 
@@ -163,6 +163,19 @@ Jeder Hersteller baut seine Schuhe über eigene **Leisten**. Der Leisten ist die
 > Tipp: Die Einlegesohle zeigt dir schnell, wohin es geht: Steht der Fuß seitlich über den Rand, brauchst du einen breiteren Leisten.
 
 > Merke: Das ist eine grobe Einordnung. Auch innerhalb einer Marke fallen Modelle unterschiedlich aus. Entscheidend ist immer die Anprobe.
+
+## Hallux valgus
+
+Beim **Hallux valgus** steht die große Zehe schräg in Richtung der anderen Zehen. Dadurch tritt das **Großzehengrundgelenk seitlich als Ballen hervor** (englisch „bunion“). In normalen Schuhen drückt es genau dort, oft schon nach kurzer Zeit.
+
+[bild: leisten-hallux]
+
+- **Hanwag Bunion:** Hanwag hat einen eigenen **Bunion-Leisten**. Er ist **nur an der Großzehenseite breiter** geschnitten, nicht im ganzen Vorfuß. Es gibt ihn in vielen Kategorien, vom Halbschuh bis zum Trekkingstiefel, für Damen und Herren. Zu erkennen an „Bunion“ im Modellnamen, zum Beispiel bei Tatra, Alta, Klarsby oder Banks.
+- **Meindl Comfort Fit:** Der Schnitt ist **rundum breiter**. Für Kunden mit Hallux geht Comfort Fit erfahrungsgemäß immer gut, vor allem wenn der Fuß insgesamt eher breit ist.
+
+> Praxis: Hat der Kunde einen Hallux, aber sonst einen normalen oder eher schmalen Fuß, ist Hanwag Bunion oft die bessere Wahl. Ein rundum breiter Schuh wäre dann an Ferse und Mittelfuß zu weit. Ist der ganze Fuß breit, passt Meindl Comfort Fit.
+
+> Achtung: Bei starken Schmerzen oder einer ausgeprägten Fehlstellung gehört der Fuß zum Orthopäden. Eigene Einlagen immer zur Anprobe mitbringen lassen.
 `,
     },
     {
@@ -403,6 +416,64 @@ Eine Membran hält den Fuß bei Regen und nassem Gras trocken. Dafür ist der Sc
       richtig: 0,
       erklaerung:
         'Hanwag Wide ist breiter als die normalen Hanwag-Modelle, aber nicht so breit wie Meindl Comfort Fit. Eine größere Nummer macht den Schuh vor allem länger, nicht breiter.',
+    },
+    {
+      lektion: 'marken-passform',
+      frage: 'Was ist ein Hallux valgus?',
+      antworten: [
+        'Die große Zehe steht schräg zu den anderen Zehen, das Großzehengrundgelenk tritt seitlich als Ballen hervor',
+        'Eine Entzündung der Ferse',
+        'Ein besonders hoher Spann',
+        'Ein Plattfuß',
+      ],
+      richtig: 0,
+      erklaerung: 'Beim Hallux valgus drückt der seitlich hervorstehende Ballen in normalen Schuhen. Englisch heißt der Ballen „bunion“.',
+    },
+    {
+      lektion: 'marken-passform',
+      frage: 'Was ist das Besondere am Bunion-Leisten von Hanwag?',
+      antworten: [
+        'Er ist nur an der Großzehenseite breiter, nicht im ganzen Vorfuß',
+        'Er ist rundum zwei Nummern größer',
+        'Er hat keine Sohle',
+        'Er ist besonders schmal an den Zehen',
+      ],
+      richtig: 0,
+      erklaerung: 'Der Bunion-Leisten schafft gezielt Platz für den Ballen am Großzehengrundgelenk. Der übrige Schuh bleibt normal geschnitten.',
+    },
+    {
+      lektion: 'marken-passform',
+      situation: 'Eine Kundin hat einen Hallux valgus, ihr Fuß ist sonst aber eher schmal. In normalen Schuhen drückt es am Ballen.',
+      frage: 'Was probierst du zuerst?',
+      antworten: [
+        'Ein Hanwag-Modell mit Bunion-Leisten',
+        'Einen rundum sehr breiten Schuh, auch wenn die Ferse rutscht',
+        'Einen normalen Schuh zwei Nummern größer',
+        'Einen besonders steifen Schuh der Kategorie D',
+      ],
+      richtig: 0,
+      erklaerung: 'Der Bunion-Leisten gibt nur am Ballen mehr Platz. Ein rundum breiter Schuh wäre bei einem schmalen Fuß an Ferse und Mittelfuß zu weit.',
+    },
+    {
+      lektion: 'marken-passform',
+      situation: 'Ein Kunde hat einen Hallux valgus und insgesamt einen breiten Fuß.',
+      frage: 'Welcher Schuh passt erfahrungsgemäß gut?',
+      antworten: ['Meindl Comfort Fit', 'La Sportiva', 'Ein schmaler Kletterschuh', 'Ein Schuh eine Nummer kleiner'],
+      richtig: 0,
+      erklaerung: 'Meindl Comfort Fit ist rundum breiter geschnitten und geht für Kunden mit Hallux erfahrungsgemäß immer gut, besonders bei breiten Füßen.',
+    },
+    {
+      lektion: 'marken-passform',
+      situation: 'Ein Kunde hat starke Schmerzen am Großzehenballen und eine ausgeprägte Fehlstellung.',
+      frage: 'Was rätst du ihm zusätzlich zur Schuhberatung?',
+      antworten: [
+        'Den Fuß orthopädisch abklären lassen und eigene Einlagen zur Anprobe mitbringen',
+        'Die Schmerzen ignorieren, das läuft sich ein',
+        'Möglichst enge Schuhe kaufen, damit der Fuß gerade wird',
+        'Nur noch barfuß wandern',
+      ],
+      richtig: 0,
+      erklaerung: 'Bei starken Beschwerden gehört der Fuß zum Orthopäden. Eigene Einlagen gehören bei der Anprobe immer in den Schuh.',
     },
     {
       lektion: 'passform',
