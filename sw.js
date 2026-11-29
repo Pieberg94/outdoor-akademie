@@ -5,7 +5,7 @@
 // Neue Dateien (z. B. ein neues Modul oder Bilder) hier in DATEIEN eintragen,
 // damit sie schon beim ersten Besuch offline verfügbar sind.
 
-const CACHE = 'outdoor-akademie-v16';
+const CACHE = 'outdoor-akademie-v17';
 const DATEIEN = [
   './',
   'index.html',
@@ -37,8 +37,12 @@ const DATEIEN = [
   'icons/apple-touch-icon.png?v=2',
 ];
 
+// Beim Installieren den Browser-Zwischenspeicher umgehen ('reload'),
+// sonst landen eventuell noch alte Dateien im Offline-Speicher.
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(DATEIEN)));
+  event.waitUntil(
+    caches.open(CACHE).then((c) => c.addAll(DATEIEN.map((url) => new Request(url, { cache: 'reload' })))),
+  );
   self.skipWaiting();
 });
 
@@ -54,8 +58,10 @@ self.addEventListener('fetch', (event) => {
   const anfrage = event.request;
   if (anfrage.method !== 'GET' || new URL(anfrage.url).origin !== location.origin) return;
 
+  // 'no-cache': immer beim Server nachfragen, ob es eine neuere Version gibt
+  // (bei unveränderten Dateien antwortet der Server kurz mit „unverändert“).
   event.respondWith(
-    fetch(anfrage)
+    fetch(anfrage, { cache: 'no-cache' })
       .then((antwort) => {
         const kopie = antwort.clone();
         caches.open(CACHE).then((c) => c.put(anfrage, kopie));
