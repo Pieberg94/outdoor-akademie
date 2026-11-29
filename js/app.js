@@ -1,6 +1,7 @@
 // Hauptlogik der App: Seiten anzeigen, Quiz steuern, Offline-Modus starten.
 
 import { alleModule, gruppen } from '../inhalte/index.js';
+import { gespraeche } from '../inhalte/gespraeche.js';
 import { textZuHtml, esc } from './text.js';
 import * as fortschritt from './fortschritt.js';
 import { pruefcode, normalisiereCode } from './nachweis.js';
@@ -145,6 +146,11 @@ function zeigeStart() {
     ${weiterKarte(staende)}
     ${speicherHinweis()}
     ${gruppenHtml}
+    <section class="gruppe">
+      <h2 class="gruppe-titel">Gesprächstraining</h2>
+      <p class="leise klein-text gruppe-text">Übe echte Kundengespräche: Du wählst die Antworten, der Kunde reagiert.</p>
+      <div class="kacheln">${gespraeche.map(gespraechKachel).join('')}</div>
+    </section>
     ${nachweisListe(staende)}
     <footer class="fuss">
       <p class="leise klein-text">Die Inhalte sind ein Entwurf und noch nicht fachlich geprüft.</p>
@@ -223,6 +229,9 @@ function zeigeModul(m) {
     ${m.status ? '<p class="leise klein-text">Hinweis: Dieses Modul ist ein Entwurf und noch nicht fachlich geprüft.</p>' : ''}
     <h2>Lektionen</h2>
     <ol class="lektionen">${liste}</ol>
+    ${gespraecheFuer(m.id).length ? `
+      <h2>Gesprächstraining</h2>
+      <div class="kacheln modul-gespraeche">${gespraecheFuer(m.id).map(gespraechKachel).join('')}</div>` : ''}
     ${s.quizFrei ? `
     <div class="karte">
       <h2>Quiz</h2>
@@ -384,6 +393,118 @@ function zeigeErgebnis() {
   `, `Ergebnis: ${m.titel}`);
 }
 
+// ---------- Gesprächstraining ----------
+
+const BEWERTUNG = {
+  gut: { punkte: 2, label: 'Gut gemacht' },
+  ok: { punkte: 1, label: 'Geht besser' },
+  schlecht: { punkte: 0, label: 'Lieber nicht' },
+};
+let gespraech = null; // Zustand des laufenden Gesprächs
+
+function gespraechKachel(g) {
+  const beste = fortschritt.gespraechBestwert(g.id);
+  const modul = finde(g.modul);
+  return `
+    <a class="kachel" href="#/gespraech/${g.id}">
+      <span class="kachel-symbol blau" aria-hidden="true">${g.kunde.symbol}</span>
+      <span class="kachel-text">
+        <span class="kachel-titel">${esc(g.titel)}</span>
+        <span class="kachel-kurz">${esc(g.kunde.name)}${modul ? ` · ${esc(modul.titel)}` : ''}</span>
+        <span class="kachel-status ${beste != null && beste >= 0.8 ? 'ok' : ''}">${beste != null ? `Bestes Ergebnis ${prozent(beste)}` : 'Noch nicht geübt'}</span>
+      </span>
+      ${beste != null && beste >= 0.8
+        ? '<span class="kachel-haken" role="img" aria-label="Top beraten">✓</span>'
+        : ring(beste ?? 0, 44, 5, `Gespräch ${g.titel}`)}
+    </a>`;
+}
+
+function gespraecheFuer(modulId) {
+  return gespraeche.filter((g) => g.modul === modulId);
+}
+
+function starteGespraech(g) {
+  const start = g.schritte[g.start];
+  gespraech = {
+    g,
+    schrittId: g.start,
+    optionen: mischen(start.optionen),
+    verlauf: [{ art: 'kunde', text: start.kunde }],
+    punkte: 0,
+    entscheidungen: 0,
+    zaehler: { gut: 0, ok: 0, schlecht: 0 },
+  };
+  zeige(gespraechHtml(), `Gespräch: ${g.titel}`);
+}
+
+function gespraechHtml() {
+  const { g, verlauf, optionen, schrittId } = gespraech;
+  const schritt = g.schritte[schrittId];
+  const zurueck = finde(g.modul) ? `#/modul/${g.modul}` : '#/';
+
+  const chat = verlauf.map((e) => {
+    if (e.art === 'kunde') {
+      return `<div class="chat-zeile kunde"><span class="chat-avatar" aria-hidden="true">${g.kunde.symbol}</span>
+        <p class="blase kunde"><span class="sr-only">${esc(g.kunde.name)}: </span>${esc(e.text)}</p></div>`;
+    }
+    if (e.art === 'ich') return `<div class="chat-zeile ich"><p class="blase ich"><span class="sr-only">Du: </span>${esc(e.text)}</p></div>`;
+    return `<div class="coach ${e.bewertung}"><strong>${BEWERTUNG[e.bewertung].label}</strong><p>${esc(e.text)}</p></div>`;
+  }).join('');
+
+  let unten;
+  if (schritt.ende) {
+    const quote = gespraech.entscheidungen ? gespraech.punkte / (2 * gespraech.entscheidungen) : 0;
+    const urteil = quote >= 0.8 ? 'Top beraten! 🏆' : quote >= 0.5 ? 'Solide Beratung' : 'Da geht noch mehr';
+    const z = gespraech.zaehler;
+    unten = `
+      <div class="karte ergebnis gespraech-ende" role="status">
+        <h2>${urteil}</h2>
+        <div class="zahl">${prozent(quote)}</div>
+        <p class="leise">${z.gut}× gut gemacht · ${z.ok}× geht besser · ${z.schlecht}× lieber nicht</p>
+      </div>
+      <div class="knopfreihe">
+        <a class="knopf zweit" href="${zurueck}">${finde(g.modul) ? 'Zum Modul' : 'Zur Übersicht'}</a>
+        <button type="button" class="knopf" data-aktion="gespraech-neu">Nochmal üben</button>
+      </div>`;
+  } else {
+    unten = `
+      <p class="optionen-frage">Was antwortest du?</p>
+      <div class="optionen">${optionen.map((o, i) => `
+        <button type="button" class="antwort" data-aktion="gespraech-wahl" data-index="${i}">${esc(o.text)}</button>`).join('')}
+      </div>`;
+  }
+
+  return `
+    <a class="zurueck" href="${zurueck}">← Gespräch beenden</a>
+    <p class="leise klein-text">Gesprächstraining</p>
+    <h1>${esc(g.titel)}</h1>
+    <div class="situation"><span class="label">Kundin oder Kunde</span>
+      <p><strong>${g.kunde.symbol} ${esc(g.kunde.name)}:</strong> ${esc(g.kunde.info)}</p></div>
+    <div class="chat">${chat}</div>
+    ${unten}`;
+}
+
+function waehleAntwort(index) {
+  const o = gespraech.optionen[index];
+  if (!o) return;
+  const naechster = gespraech.g.schritte[o.weiter];
+  gespraech.verlauf.push({ art: 'ich', text: o.text });
+  gespraech.verlauf.push({ art: 'coach', bewertung: o.bewertung, text: o.feedback });
+  gespraech.verlauf.push({ art: 'kunde', text: naechster.kunde });
+  gespraech.punkte += BEWERTUNG[o.bewertung].punkte;
+  gespraech.entscheidungen++;
+  gespraech.zaehler[o.bewertung]++;
+  gespraech.schrittId = o.weiter;
+  gespraech.optionen = naechster.ende ? [] : mischen(naechster.optionen);
+  if (naechster.ende) {
+    fortschritt.gespraechErgebnis(gespraech.g.id, gespraech.punkte / (2 * gespraech.entscheidungen));
+  }
+  app.innerHTML = gespraechHtml();
+  const hinweise = app.querySelectorAll('.coach');
+  hinweise[hinweise.length - 1]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  (app.querySelector('.optionen .antwort') || app.querySelector('.gespraech-ende'))?.focus?.({ preventScroll: true });
+}
+
 // ---------- Nachweis ----------
 
 const datumDeutsch = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -527,6 +648,12 @@ app.addEventListener('click', (e) => {
     case 'quiz-neu':
       starteQuiz(quiz.modul);
       break;
+    case 'gespraech-wahl':
+      waehleAntwort(Number(el.dataset.index));
+      break;
+    case 'gespraech-neu':
+      starteGespraech(gespraech.g);
+      break;
     case 'nachweis-drucken':
       window.print();
       break;
@@ -547,6 +674,10 @@ app.addEventListener('click', (e) => {
 function navigiere() {
   const teile = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   if (teile[0] === 'pruefen') return zeigePruefen();
+  if (teile[0] === 'gespraech') {
+    const g = gespraeche.find((x) => x.id === teile[1]);
+    if (g) return starteGespraech(g);
+  }
   if (teile[0] === 'nachweis' && finde(teile[1])) return zeigeNachweis(finde(teile[1]));
 
   const m = teile[0] === 'modul' ? finde(teile[1]) : null;

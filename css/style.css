@@ -346,6 +346,50 @@ a.karte:hover { border-color: var(--akzent); transform: translateY(-1px); }
 .ring-spur { fill: none; stroke: var(--akzent-schwach); }
 .ring-wert { fill: none; stroke: var(--akzent); stroke-linecap: round; transition: stroke-dasharray .4s; }
 
+.kachel-symbol.blau { background: color-mix(in srgb, #3b82c4 18%, var(--flaeche)); }
+.gruppe-text { margin: -4px 4px 10px; }
+.modul-gespraeche { margin-bottom: 20px; }
+
+/* ===== Gesprächstraining ===== */
+.chat { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 20px; }
+.chat-zeile { display: flex; align-items: flex-end; gap: 8px; animation: einblenden .25s ease-out; }
+.chat-zeile.ich { justify-content: flex-end; }
+.chat-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  font-size: 1.1rem;
+}
+.blase { margin: 0; max-width: 84%; padding: 11px 14px; border-radius: 18px; line-height: 1.5; }
+.blase.kunde { background: var(--flaeche); border: 1px solid var(--rand); border-bottom-left-radius: 6px; box-shadow: var(--schatten); }
+.blase.ich { background: var(--akzent); color: var(--akzent-text); border-bottom-right-radius: 6px; }
+.coach {
+  align-self: stretch;
+  margin: 0 0 4px 42px;
+  padding: 10px 14px;
+  border-left: 4px solid;
+  border-radius: 12px;
+  font-size: .92rem;
+  animation: einblenden .25s ease-out;
+}
+.coach strong { display: block; font-size: .8rem; letter-spacing: .02em; }
+.coach p { margin: 2px 0 0; }
+.coach.gut { background: var(--ok-schwach); border-color: var(--ok); }
+.coach.gut strong { color: var(--ok); }
+.coach.ok { background: var(--warn-schwach); border-color: var(--warn); }
+.coach.ok strong { color: var(--warn); }
+.coach.schlecht { background: var(--fehler-schwach); border-color: var(--fehler); }
+.coach.schlecht strong { color: var(--fehler); }
+.optionen-frage { margin: 6px 0 8px; font-weight: 700; }
+.optionen { display: grid; gap: 10px; }
+.gespraech-ende h2 { font-size: 1.4rem; }
+@keyframes einblenden { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
 .fuss { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rand); }
 
 /* ===== Modulseite ===== */

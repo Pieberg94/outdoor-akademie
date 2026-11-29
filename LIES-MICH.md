@@ -54,6 +54,7 @@ Es muss nichts installiert werden: kein Node.js, kein Python. Der Server ist ein
 | `inhalte/winterjacken.js` | Modul „Winterjacken beraten“ |
 | `inhalte/regenhosen.js` | Modul „Regenhosen beraten“ |
 | `inhalte/radtaschen.js` | Modul „Fahrrad- und Bikepackingtaschen“ |
+| `inhalte/gespraeche.js` | Gesprächstraining: Kundengespräche mit Verzweigungen |
 | `js/app.js` | Seiten, Navigation, Quiz |
 | `js/text.js` | Wandelt den Lektionstext in HTML um |
 | `js/bilder.js` | Grafiken für die Lektionen |
@@ -145,6 +146,32 @@ Der Fortschritt liegt im Speicher des Browsers, auf dem jeweiligen Gerät, nicht
 - Die App bittet den Browser nach dem ersten Lesen einer Lektion, die Daten dauerhaft zu behalten (`navigator.storage.persist()`). Bei installierten Apps klappt das meist, sonst entscheidet der Browser selbst.
 - Auf der Startseite erklärt ein Hinweis das kurz. Er verschwindet nach „Verstanden“.
 - Tipp: App installieren und Nachweise als PDF sichern.
+
+## Gesprächstraining
+
+In `inhalte/gespraeche.js` stehen Kundengespräche mit Verzweigungen. Der Kunde sagt etwas, man wählt eine von mehreren Antworten und bekommt sofort eine Rückmeldung („Gut gemacht“, „Geht besser“, „Lieber nicht“). Am Ende gibt es eine Auswertung in Prozent, das beste Ergebnis wird gespeichert. Die Gespräche erscheinen auf der Startseite unter „Gesprächstraining“ und auf der Seite des passenden Moduls.
+
+Aufbau eines Gesprächs:
+
+```js
+{
+  id: 'eindeutige-id',
+  titel: 'Titel des Gesprächs',
+  modul: 'wanderschuhe',            // passendes Modul
+  kunde: { name: 'Sabine', symbol: '👩', info: 'Kurze Beschreibung' },
+  start: 'start',
+  schritte: {
+    start: {
+      kunde: 'Was der Kunde sagt',
+      optionen: [
+        { text: 'Antwort', bewertung: 'gut', feedback: 'Warum', weiter: 'naechster' },
+        // bewertung: 'gut' (2 Punkte), 'ok' (1), 'schlecht' (0)
+      ],
+    },
+    naechster: { kunde: 'Danke!', ende: true },
+  },
+}
+```
 
 ## Schulungsnachweis
 

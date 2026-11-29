@@ -65,6 +65,18 @@ export function nachweisDaten(modul) {
   };
 }
 
+// Gesprächstraining: bestes Ergebnis je Gespräch (0 bis 1)
+export function gespraechErgebnis(id, quote) {
+  if (!stand.gespraeche) stand.gespraeche = {};
+  const bisher = stand.gespraeche[id];
+  if (bisher == null || quote > bisher) stand.gespraeche[id] = quote;
+  sichern();
+}
+
+export function gespraechBestwert(id) {
+  return stand.gespraeche?.[id] ?? null;
+}
+
 // Name für den Nachweis (nur auf diesem Gerät gespeichert)
 const NAME_SCHLUESSEL = 'outdoor-akademie:name';
 
