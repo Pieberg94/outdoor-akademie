@@ -149,7 +149,6 @@ function zeigeStart() {
       </div>
     </section>
     ${weiterKarte(staende)}
-    ${tagesfrageHtml()}
     ${speicherHinweis()}
     ${gruppenHtml}
     <section class="gruppe">
@@ -166,95 +165,6 @@ function zeigeStart() {
       </div>
     </footer>
   `);
-}
-
-// ---------- Frage des Tages ----------
-// Jeden Tag eine andere Frage aus allen Fragenpools. Alle sehen am selben Tag dieselbe Frage.
-
-const TAGESFRAGE_SCHLUESSEL = 'outdoor-akademie:frage-des-tages';
-
-function tagesnummer() {
-  const d = new Date();
-  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
-}
-
-// Zufallszahlen, die bei gleichem Startwert immer gleich sind
-function zufallMitStart(start) {
-  let s = start >>> 0;
-  return () => {
-    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-    return s / 2 ** 32;
-  };
-}
-
-function tagesfrage() {
-  const pool = alleModule.flatMap((m) => m.quiz.map((f) => ({ m, f })));
-  const tag = tagesnummer();
-  const { m, f } = pool[(tag * 7919) % pool.length];
-  const zufall = zufallMitStart(tag);
-  const reihenfolge = f.antworten.map((_, i) => i);
-  for (let i = reihenfolge.length - 1; i > 0; i--) {
-    const j = Math.floor(zufall() * (i + 1));
-    [reihenfolge[i], reihenfolge[j]] = [reihenfolge[j], reihenfolge[i]];
-  }
-  return { tag, m, f, reihenfolge };
-}
-
-let tagesWahl = null; // Ersatz, falls der Browser nichts speichern kann
-
-function tagesAntwort(tag) {
-  let s = tagesWahl;
-  try {
-    s = JSON.parse(localStorage.getItem(TAGESFRAGE_SCHLUESSEL)) ?? tagesWahl;
-  } catch { /* nicht lesbar */ }
-  return s?.tag === tag ? s.wahl : null;
-}
-
-function tagesfrageHtml() {
-  const { tag, m, f, reihenfolge } = tagesfrage();
-  const wahl = tagesAntwort(tag);
-  const beantwortet = wahl != null;
-  const ok = wahl === f.richtig;
-  const quelle = lektionZu(m, f);
-
-  const antworten = reihenfolge.map((idx) => {
-    let klasse = 'antwort';
-    if (beantwortet && idx === f.richtig) klasse += ' richtig';
-    else if (beantwortet && idx === wahl) klasse += ' falsch';
-    return `<button type="button" class="${klasse}" data-aktion="tagesfrage" data-index="${idx}"
-      ${beantwortet ? 'disabled' : ''}>${esc(f.antworten[idx])}</button>`;
-  }).join('');
-
-  const auswertung = beantwortet ? `
-    <div class="rueckmeldung ${ok ? 'ok' : 'nein'}" role="status" tabindex="-1">
-      <strong>${ok ? 'Richtig!' : 'Leider nicht richtig.'}</strong>
-      <p>${esc(f.erklaerung)}</p>
-      ${quelle ? `<p><a href="#/modul/${m.id}/lektion/${quelle.id}">Nachlesen: ${esc(quelle.titel)} →</a></p>` : ''}
-    </div>
-    <p class="klein-text leise tagesfrage-fuss">Morgen gibt es eine neue Frage.</p>` : '';
-
-  return `
-    <section class="karte tagesfrage" id="tagesfrage" aria-labelledby="tagesfrage-titel">
-      <div class="tagesfrage-kopf">
-        <span class="tagesfrage-label">💡 Frage des Tages</span>
-        <span class="tagesfrage-modul">${m.symbol} ${esc(m.titel)}</span>
-      </div>
-      ${f.situation ? `<p class="tagesfrage-situation">${esc(f.situation)}</p>` : ''}
-      <h2 class="tagesfrage-frage" id="tagesfrage-titel">${esc(f.frage)}</h2>
-      <div class="antworten">${antworten}</div>
-      ${auswertung}
-    </section>`;
-}
-
-function beantworteTagesfrage(wahl) {
-  tagesWahl = { tag: tagesnummer(), wahl };
-  try {
-    localStorage.setItem(TAGESFRAGE_SCHLUESSEL, JSON.stringify(tagesWahl));
-  } catch { /* nicht speicherbar: gilt dann nur bis zum Neuladen */ }
-  const alt = document.getElementById('tagesfrage');
-  if (!alt) return;
-  alt.outerHTML = tagesfrageHtml();
-  document.querySelector('#tagesfrage .rueckmeldung')?.focus({ preventScroll: true });
 }
 
 const HINWEIS_SCHLUESSEL = 'outdoor-akademie:hinweis-speicher';
@@ -965,9 +875,6 @@ app.addEventListener('click', (e) => {
       break;
     case 'quiz-neu':
       starteQuiz(quiz.modul);
-      break;
-    case 'tagesfrage':
-      beantworteTagesfrage(Number(el.dataset.index));
       break;
     case 'begriff':
       zeigeBegriff(el.dataset.begriff, el);

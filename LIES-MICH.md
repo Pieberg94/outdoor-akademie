@@ -179,11 +179,7 @@ Aufbau eines Gesprächs:
 
 Jedes Modul ist ein Gipfel auf einer Wanderkarte mit Höhenlinien. Ein bestandenes Quiz heißt „Gipfel erreicht“: Der Gipfel bekommt eine Fahne, der Weg dorthin wird orange und es gibt einen Eintrag mit Datum im Gipfelbuch. Oben stehen erreichte Gipfel, gesammelte Höhenmeter und der höchste Gipfel. Die Seite öffnet sich über den Link „Gipfelbuch“ im Kopfbereich der Startseite und nach einem bestandenen Quiz.
 
-Die Gipfelnamen und Höhen sind erfunden und stehen oben in `js/gipfelbuch.js`.
-
-## Frage des Tages
-
-Auf der Startseite steht jeden Tag eine andere Frage aus allen Fragenpools. Alle sehen am selben Tag dieselbe Frage. Nach dem Antworten gibt es die Erklärung und einen Link zur passenden Lektion. Neue Quizfragen kommen automatisch mit in die Auswahl, es muss nichts eingetragen werden.
+Die Gipfelnamen und Höhen sind erfunden und stehen oben in `js/gipfelbuch.js`. **Bei einem neuen Modul dort einen Eintrag ergänzen**, z. B. `zelte: ['Zeltspitze', 2240],`. Ohne Eintrag heißt der Gipfel wie das Modul und ist 2.000 m hoch.
 
 ## Glossar
 
@@ -201,7 +197,7 @@ Aufbau eines Eintrags:
 }
 ```
 
-Groß- und Kleinschreibung zählt bei `formen`, Endungen wie -n, -en und -s werden mit erkannt. Ohne `lektion` sucht die App die erste Lektion des Moduls, in der der Begriff vorkommt. **Bei einem neuen Modul dort einen Eintrag ergänzen**, z. B. `zelte: ['Zeltspitze', 2240],`. Ohne Eintrag heißt der Gipfel wie das Modul und ist 2.000 m hoch.
+Groß- und Kleinschreibung zählt bei `formen`, Endungen wie -n, -en und -s werden mit erkannt. Ohne `lektion` sucht die App die erste Lektion des Moduls, in der der Begriff vorkommt.
 
 ## Schulungsnachweis
 

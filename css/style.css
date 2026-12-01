@@ -440,19 +440,6 @@ a.karte:hover { border-color: var(--akzent); transform: translateY(-1px); }
 }
 .gipfel-erreicht strong { white-space: nowrap; }
 
-/* ===== Frage des Tages ===== */
-.tagesfrage { border-top: 4px solid var(--warn); }
-.tagesfrage-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
-.tagesfrage-label { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--warn); }
-.tagesfrage-modul { font-size: .85rem; color: var(--leise); }
-.tagesfrage-situation { margin: 0 0 6px; padding: 10px 14px; border-radius: 12px; background: var(--warn-schwach); font-size: .95rem; }
-.tagesfrage-frage { margin: 6px 0 0; font-size: 1.12rem; line-height: 1.35; }
-.tagesfrage .antworten { margin: 14px 0 12px; gap: 8px; }
-.tagesfrage .antwort { padding-top: 11px; padding-bottom: 11px; font-size: .97rem; }
-.tagesfrage .rueckmeldung { margin-bottom: 6px; }
-.tagesfrage .rueckmeldung:focus { outline: none; }
-.tagesfrage-fuss { margin: 6px 0 0; text-align: center; }
-
 /* ===== Glossar ===== */
 .glossar-suche { position: sticky; top: 64px; z-index: 5; margin: 16px 0 10px; }
 .glossar-suche input {
